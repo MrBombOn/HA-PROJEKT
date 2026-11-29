@@ -7,37 +7,41 @@ Ez a dokumentum egy **publikus repóba szánt, szanitizált átadási jegyzék**
 ## 1. Irányadó projektállapot (2026-11-29)
 
 - **Projektazonosító és téma:** `2026-ST-02` — *Hálózati anomáliák felismerése önfelügyelt gépi tanulással* (**JÓVÁHAGYVA**)
-- **Hallgató:** Horváth Ádám (DJLZI4)
+- **Hallgató:** Horváth Ádám (`DJLZI4`)
 - **Témavezető (projektbrief szerint):** Tamás STORCZ
-- **Primer adathalmaz:** **CIC-IDS2017** (**JÓVÁHAGYVA**, Engelen et al. 2021/2022 javított kiadás preferált, szigorú minőségjelentéssel)
-- **Aktív detektor-paradigma:** **Kizárólag önfelügyelt tanulás (SSL)** — klasszikus felügyelet nélküli modellek (Isolation Forest, One-Class SVM, LOF, PCA) aktív modellként és tartalékként is **TILTÁSBAN** (`ADR-003`).
+- **Primer adathalmaz:** **CIC-IDS2017** (**JÓVÁHAGYVA**). Az Engelen et al. (2021/2022) javított kiadás szakmailag **javasolt** a CICFlowMeter hibák elkerülésére, de külön témavezetői jóváhagyásáról nincs rögzített bizonyíték.
+- **Aktív detektor-paradigma:** **Kizárólag önfelügyelt tanulás (SSL)** — klasszikus felügyelet nélküli modellek (Isolation Forest, One-Class SVM, LOF, PCA) aktív modellként és tartalékként is **TILTÁSBAN** (`ADR-003`, `BR-03`).
 - **Aktív modellpár (nincs előre kihirdetett győztes):**
-  1. **Modell A — Masked Denoising Autoencoder (Masked DAE)** (prediktív / rekonstrukciós SSL, PyTorch, MSE + top-5 oszlop-reziduum `FR-19`).
-  2. **Modell B — NeuTraL AD** (Qiu et al., ICML 2021 — $K$ tanult neurális transzformáció + Determinisztikus Kontrasztív Veszteség `DCL`, PyTorch).
-  - **SSL-only tartalékok (csak ADR-rel és témavezetői egyeztetéssel):** SCARF (ICLR 2022), SubTab (NeurIPS 2021).
-- **Szivárgásvédelem és küszöb (`ADR-004`):** Nap/idő-tudatos split; `train_normal` assert 0 támadás (`FR-07`); `Flow ID`/IP/`Timestamp` kizárva (`BR-02`); skálázó `fit` csak `train_normal`-on (`FR-08`); küszöb $\tau$ kizárólag `val_normal`-on rögzített FPR-célból (alapértelmezés: 1% FPR); elsődleges metrikák: **PR-AUC**, **AUROC**, **TPR @ 0,5%/1%/5% FPR**, **LOAFO** (`FR-15`).
-- **Technológiai stack és szervezés (`ADR-005`):** Python 3.11+, PyTorch, `pandas`+Parquet, `scikit-learn` (csak skálázás + metrikák), **Streamlit MVP UI** (4 lépés; CLI+export tartalék), `pytest` + `ruff`, **GitHub Projects** (nem Trello).
+  1. **Modell A — Masked Denoising Autoencoder (Masked DAE):** prediktív / maszkolt rekonstrukciós SSL ($\tilde{x} = (1-m)\odot x + \epsilon$, determinisztikus tiszta inferencia $S_{\text{DAE}}(x)$, top-$k$ oszlop-reziduum `FR-19`).
+  2. **Modell B — NeuTraL AD** (Qiu et al., ICML 2021): $K$ tanult neurális transzformáció + Determinisztikus Kontrasztív Veszteség (`DCL`, hőmérséklet $\tau > 0$), determinisztikus anomáliapontszám negatív minibatch nélkül.
+  - **2. féléves opcionális SSL-bővítmény / tartalékok (csak ADR + témavezetői jóváhagyással):** **MCM** (Yin et al., ICLR 2024 — elsődleges opcionális SSL bővítmény), **SCARF** (ICLR 2022), **SubTab** (NeurIPS 2021).
+- **Szivárgásvédelem, küszöb és metrikák (`ADR-004`):** Nap/idő-tudatos split; `train_normal` hard guard (`assert n_attack == 0`, `FR-07`); `Flow ID`/IP/`Timestamp` kizárva (`BR-02`); skálázó `fit` kizárólag `train_normal`-on (`FR-08`); döntési küszöb **$\gamma = Q_{1-\alpha}(S(\mathcal{D}_{\text{val\_normal}}))$** ($\alpha \in \{0{,}5\%, 1\%, 5\%\}$, riasztás ha $S(x) \ge \gamma$); elsődleges rangsormetrika **Average Precision (AP)** (elkülönítve a trapéz PR-AUC-tól), másodlagos **AUROC**, üzemeltetési metrikák **$\text{TPR}(\gamma)$** és **mért teszt FPR** (elkülönítve a célérték $\alpha$-tól és a ROC-alapú TPR@FPR-től) + **LOAFO** (`FR-15`).
+- **Technológiai stack és szervezés (`ADR-005`):** Python 3.11+, PyTorch, `pandas`+Parquet, `scikit-learn` (csak skálázás + metrikák), 4-nézetes **Streamlit MVP UI** (CLI+export tartalék), `pytest` + `ruff`. Projektmenedzsment: **GitHub Projects javasolt** (`00-project/05-project-2-roadmap.md` teljes `WP-01`–`WP-16` feladatlistával), de **élő tábla még nincs létrehozva**, és a Trello helyettesítése nincs hivatalosan visszaigazolva.
 - **Mérföldkövek:**
-  - **Presentation 1:** 2026-10-21-én bemutatva (`00-project/03-presentation-1.md` érintetlenül megőrizve; átdolgozott SSL-változat: `00-project/03-presentation-1-revised.md`).
-  - **Presentation 2:** 2026-12-02 reggelre előkészítve (`00-project/04-presentation-2.md` + `learning/` csomag).
-  - **2. félév (Projekt 2):** M1–M6 ütemterv (`00-project/05-project-2-roadmap.md`).
+  - **Presentation 1:** `2026-10-21`-én bemutatva (`00-project/03-presentation-1.md` érintetlenül megőrizve; átdolgozott SSL-változat: `00-project/03-presentation-1-revised.md`).
+  - **Presentation 2:** `2026-12-02` reggelre előkészítve (`00-project/04-presentation-2.md`, élő headless Chrome PowerMD render: `No issues found.`).
+  - **Discussant 2 (technikai opponens):** előkészítő ellenőrzőlista a `docs/discussant-2-checklist.md` fájlban (kijelölt peer, dátum, rubrika jelenleg `UNKNOWN`).
+  - **2. félév (Projekt 2):** `M1`–`M6` / `WP-01`–`WP-16` ütemterv (`00-project/05-project-2-roadmap.md`).
 
 ---
 
 ## 2. Frissített repótérkép (amit érdemes átvenni a helyi kontextusba)
 
-- **Projektmag (`00-project/`):** `01-project-outline.md`, `02-specification.md`, `03-presentation-1.md` (történeti), `03-presentation-1-revised.md`, `04-presentation-2.md`, `05-project-2-roadmap.md`, `application/round-2/2026-ST-02.md` (történeti).
-- **Döntések és szakirodalom (`docs/`):** `audit-and-ssl-redesign.md`, `decision-log.md`, `requirements-traceability.md`, `research-review.md`, `references.md`, `decisions/ADR-001..005.md`.
-- **Hallgatói felkészítő (`learning/`):** `README.md`, `study-plan.md`, `01`–`05` modulok (45 védési kérdés), `mathematical-foundations.md`, `common-mistakes.md`, `quick-revision.md`, `slide-by-slide-speaking-guide.md`, `powermd-access-guide.md`, `presentation-1-notes.md`, `presentation-2-notes.md`.
+- **Hivatalos akadémiai dokumentumok (`00-project/` + `docs/`):**
+  - `00-project/00-application.md` (+ történeti `00-project/application/round-2/2026-ST-02.md`)
+  - `00-project/01-project-outline.md`, `00-project/02-specification.md`, `00-project/03-presentation-1.md` (történeti), `00-project/03-presentation-1-revised.md`, `00-project/04-presentation-2.md`, `00-project/05-project-2-roadmap.md`
+  - `docs/decisions/ADR-001..005.md`, `docs/decision-log.md`, `docs/research-review.md`, `docs/references.md` (22 ellenőrzött forrás), `docs/requirements-traceability.md`, `docs/discussant-2-checklist.md`, `docs/audit-and-ssl-redesign.md`.
+- **Hallgatói felkészítő (`learning/`):** `README.md`, `study-plan.md` (2 napos terv), `01`–`05` modulok (45 védési kérdés), `mathematical-foundations.md` (6 ellenőrzött numerikus példa), `common-mistakes.md`, `quick-revision.md`, `slide-by-slide-speaking-guide.md`, `powermd-access-guide.md`, `presentation-1-notes.md`, `presentation-2-notes.md`.
 - **Audit- és validációs jelentések (`reports/`):** `repository-audit.md`, `presentation-validation.md`, `project-handoff.md`, `final-audit.md`.
-- **Szintetikus SSL füstteszt (`poc/`):** `ssl_smoke.py`, `tests/test_ssl_smoke.py`, `requirements.txt`, `README.md` *(kizárólag szintetikus szerződésellenőrzés, nem CIC benchmark)*.
+- **Minimális szintetikus SSL füstteszt (`poc/`):** `ssl_smoke.py`, `tests/test_ssl_smoke.py` (`13/13 pytest`, `0 ruff`), `requirements.txt`, `README.md` *(kizárólag szintetikus szerződésellenőrzés, nem CIC-IDS2017 benchmark)*.
 
 ---
 
-## 3. Nyitott manuális teendők Ádám számára
+## 3. Tulajdonosi manuális teendők (automatizáltan nem elvégezhetők)
 
-1. **PR #1 átnézése és merge-elése `main`-be** (a védés előtt, hogy a `main` nyers PowerMD linkje éljen).
-2. **PowerMD élő főpróba** (`00-project/04-presentation-2.md`) laptopon + telefonon, offline tartalékkal (`learning/presentation-2-notes.md`).
-3. **Felkészülés a `learning/study-plan.md` szerint** 2026-12-02 reggelig.
-4. **GitHub Projects tábla létrehozása / linkelése** az M1–M6 issue-kkal a 2. félév indulásakor.
-5. **Helyi projekt-kontextus fájl frissítése** a fenti 1–2. pont alapján (különösen: Isolation Forest törlése, CIC-IDS2017 jóváhagyása, Masked DAE + NeuTraL AD pár, GitHub Projects).
+1. **PR #1 független átnézése és merge-elése `main`-be** (a védés előtt, hogy a `main` nyers PowerMD linkje éljen — az agent nem merge-el).
+2. **Élő PowerMD + telefonos remote főpróba Ádám saját eszközein** (`00-project/04-presentation-2.md`, `Start remote` → QR → `Approve`, plusz offline tartalék ellenőrzése: `learning/presentation-2-notes.md`).
+3. **2 napos felkészülés a `learning/study-plan.md` alapján** `2026-12-02` reggelig.
+4. **Projektmenedzsment eszköz egyeztetése az oktatóval/témavezetővel** (Trello vs GitHub Projects), majd az élő tábla kézi létrehozása a `00-project/05-project-2-roadmap.md` §5–§6 alapján.
+5. **Discussant 2 (technikai opponens) feladat teljesítése** a `docs/discussant-2-checklist.md` segítségével, amint a kijelölt hallgatótárs, határidő és rubrika ismertté válik.
+6. **Helyi nem-verziókezelt projekt-kontextus frissítése** a fenti 1–2. pont alapján (különösen: Isolation Forest törlése, CIC-IDS2017 jóváhagyása, Engelen-kiadás javasolt státusza, Masked DAE + NeuTraL AD, $\gamma$ vs $\tau$, AP vs trapéz PR-AUC, Trello vs GitHub Projects nyitott státusz).
