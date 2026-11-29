@@ -30,6 +30,7 @@ Masked Denoising Autoencoder · NeuTraL AD · CIC-IDS2017 · PyTorch + Streamlit
 > **MONDD EL:** Köszönj, mutatkozz be röviden, és mondd el: a P1 óta a módszertant kizárólagos SSL-re tisztítottuk, a CIC-IDS2017 pedig jóváhagyásra került.
 > **FOGALMAK:** *SSL (Self-Supervised Learning)* = címke nélküli adatból önmaga képez felügyelt jellegű előfeladatot (pretext task).
 > **FIGYELJ:** Ne olvass fel a diáról; nézz a hallgatóságra!
+> **ÁTVEZETÉS:** „Kezdjük azzal, mi változott pontosan az 1. prezentáció óta.”
 
 ---
 
@@ -78,6 +79,8 @@ Masked Denoising Autoencoder · NeuTraL AD · CIC-IDS2017 · PyTorch + Streamlit
 > **MONDD EL:** Miért jó ez? Mert így nem keverünk össze egy fa-alapú klasszikus modellt egy neurális hálóval; mindkét jelölt valódi önfelügyelt reprezentációt tanul azonos PyTorch pipeline-on.
 > **FOGALMAK:** *ADR* = Architecture Decision Record; *Isolation Forest* = klasszikus fa-alapú outlier detektor (nálunk kizárva).
 > **FIGYELJ:** Az eredeti `03-presentation-1.md` megmaradt történeti fájlként.
+> **ÁTVEZETÉS:** „Nézzük meg a tudományos indoklást: miért pont a kizárólagos önfelügyelt tanulást választjuk táblázatos hálózati flow-kra?”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem tartottátok meg az Isolation Forestet kontrollként?* — A témavezetői és projektirány-döntés alapján kizárólagos SSL-összehasonlítást végzünk; a két eltérő SSL-paradigma önmagában tiszta, fair kísérleti kontrasztot ad (`ADR-003`).
 
 ---
 
@@ -115,6 +118,8 @@ Masked Denoising Autoencoder · NeuTraL AD · CIC-IDS2017 · PyTorch + Streamlit
 > **MONDD EL:** Wang et al. (2024) felmérése alapján a prediktív és kontrasztív irányokat választottuk szét, hogy valóban eltérő indukciós torzítást hasonlítsunk össze.
 > **FOGALMAK:** *Indukciós torzítás* = milyen szerkezeti feltételezéssel tanul a modell (rekonstrukció vs transzformációs invariancia).
 > **FIGYELJ:** Ne állítsd, hogy a mély SSL automatikusan minden feladaton veri a klasszikus módszereket — nálunk a módszertani fókusz a tiszta SSL-összehasonlítás.
+> **ÁTVEZETÉS:** „Tekintsük át a konkrét, ellenőrzött szakirodalmi térképet, amiből a két modellt kiválasztottuk.”
+> **VÁRHATÓ KÉRDÉS:** *A Wang et al. (2024) cikk lektorált publikáció?* — Nem, arXiv preprint (`arXiv:2402.01204`); a taxonómiánkat peer-reviewed főművek (ICML, NeurIPS, ICLR, IEEE TKDE) egészítik ki, ahogy a `docs/references.md` is elkülöníti.
 
 ---
 
@@ -144,6 +149,8 @@ Masked Denoising Autoencoder · NeuTraL AD · CIC-IDS2017 · PyTorch + Streamlit
 > **MONDD EL:** A VIME/SCARF eredetileg osztályozásra készült, míg a NeuTraL AD (ICML 2021) kifejezetten táblázatos és kiberbiztonsági anomáliadetektálásra! A PCAP-alapú transzformerek nyers csomagokat igényelnek, mi viszont CIC flow CSV-kkel dolgozunk.
 > **FOGALMAK:** *SCARF* = feature-csere marginális eloszlásból + InfoNCE. *SubTab* = oszloprészhalmazos rekonstrukció.
 > **FIGYELJ:** Minden idézett szerző és évszám valós publikáció.
+> **ÁTVEZETÉS:** „Lépjünk be először az A modell, a Masked Denoising Autoencoder működésébe.”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem a SCARF-ot vagy a SubTabot választottátok fő modellnek?* — A SCARF osztályozási előtanításra készült (külön anomália-scoring fejet igényelne), a SubTab pedig több párhuzamos részhalmaz-enkóder miatt nagyobb CPU-költségű; mindkettőt dokumentált SSL-tartalékként tartjuk meg.
 
 ---
 
@@ -186,6 +193,8 @@ $$
 > **MONDD EL:** Nem egyszerű „identitás-másoló” AE: a véletlen maszkolás rákényszeríti a hálót, hogy a többi oszlopból következtesse ki a hiányzó flow-értékeket. Bónusz az elemzőnek: megmutatja, melyik 5 feature hibája volt a legnagyobb!
 > **FOGALMAK:** *Bottleneck* = szűkített látens réteg. *Reziduum* = a várt és tényleges érték közötti különbség.
 > **FIGYELJ:** A maszkolás arányát (`p`) és a rejtett méretet kizárólag `val_normal`-on ellenőrizzük.
+> **ÁTVEZETÉS:** „Ezzel szemben a B modellünk egy teljesen más — kontrasztív transzformációs — SSL-elvvel dolgozik.”
+> **VÁRHATÓ KÉRDÉS:** *Tesztidőben is maszkoljátok a bemenetet a Masked DAE-nál?* — Nem; a maszkolás tanítási pretext feladat. Tesztidőben a tiszta normalizált bemeneten mérjük a determinisztikus $\text{MSE}(x, \hat{x})$ hibát, hogy a pontszám ne függjön véletlen seedtől.
 
 ---
 
@@ -227,6 +236,8 @@ $$
 > **MONDD EL:** Ha kérdik, miben más a SCARF-tól vagy SimCLR-től: nem igényel negatív mintákat másik sorokból a tesztidőben, hanem ugyanannak a sornak a $K$ tanult transzformált nézetét veti össze az eredetivel!
 > **FOGALMAK:** *DCL* = Deterministic Contrastive Loss. *Hőmérséklet ($\tau$)* = a koszinusz-hasonlóság élességét szabályozó paraméter.
 > **FIGYELJ:** Szabályosan mondd ki: a magasabb $S(x)$ azt jelenti, hogy a minta sérti a normál forgalmon tanult invarianciát.
+> **ÁTVEZETÉS:** „Tegyük egymás mellé a két SSL-modellt egy áttekintő tervezési mátrixban.”
+> **VÁRHATÓ KÉRDÉS:** *Mi akadályozza meg, hogy a $T_k$ transzformációk mind az identitásra essenek össze?* — A DCL nevezőjében szereplő $\sum_{l \neq k} h(x_k, x_l)$ tag bünteti, ha a különböző transzformált nézetek túl közel kerülnek egymáshoz a látens térben.
 
 ---
 
@@ -258,6 +269,8 @@ $$
 > **MONDD EL:** Pontosan azért érdekes a kísérlet, mert más típusú támadásoknál (pl. volumetrikus DoS vs ritka Web/BruteForce) várhatóan eltérően viselkedik az input-rekonstrukció és a kontrasztív transzformáció.
 > **FOGALMAK:** *Point anomaly* = egyedi kiugró pont; *Volumetric shift* = mennyiségi eltolódás (pl. csomagszám).
 > **FIGYELJ:** Ne jelentsd ki, hogy a NeuTraL AD „biztosan jobb”.
+> **ÁTVEZETÉS:** „Mindkét modell csak annyira megbízható, amennyire tiszta az adathalmaz — nézzük a CIC-IDS2017 ismert hibáit.”
+> **VÁRHATÓ KÉRDÉS:** *Hogyan biztosítjátok a fair összehasonlítást?* — Mindkét modell azonos `train_normal` / `val_normal` / `test` felosztáson, azonos skálázóval, azonos több-seedes protokollal és azonos `val_normal` FPR-küszöbszabállyal fut (`BR-09`).
 
 ---
 
@@ -295,6 +308,8 @@ $$
 > **MONDD EL:** Ez az egyik legerősebb szakmai pont a védésen: ismerjük a CICFlowMeter TCP FIN appendix hibáját (>25% töredék az eredeti adathalmazban), ezért dokumentáljuk a verziót, és szivárgó IP/Timestamp mezőket sosem adunk a modellnek!
 > **FOGALMAK:** *TCP appendix* = idő előtti FIN-zárás miatt keletkező tartalmatlan 2-csomagos töredék flow.
 > **FIGYELJ:** A >25% szám az Engelen et al. (2021) cikkből idézett irodalmi tény, nem saját mérés.
+> **ÁTVEZETÉS:** „Lássuk, hogyan épül fel a szivárgásmentes felosztás és a validációs küszöbkalibrálás.”
+> **VÁRHATÓ KÉRDÉS:** *Miért használjátok mégis a CIC-IDS2017-et, ha hibás?* — Egyrészt jóváhagyott primer benchmark (`ADR-002`), másrészt a javított Engelen-kiadás és a dokumentált minőségjelentés épp a hibák kiküszöbölését biztosítja, miközben az irodalommal összevethető marad.
 
 ---
 
@@ -334,6 +349,8 @@ flowchart LR
 > **MONDD EL:** Kiemelendő kockázat: a hétfői és a kedd–pénteki `BENIGN` forgalom között is lehet eloszláseltolódás (*distribution shift*), ezt a 2. félév M2 fázisában mérjük! A küszöböt FPR-költségvetésből választjuk (pl. 1%), nem találomra.
 > **FOGALMAK:** *Threshold leakage* = amikor a teszt eloszlásához igazítjuk a riasztási határt.
 > **FIGYELJ:** Véletlen sor-split csak végső tartalék figyelmeztetéssel.
+> **ÁTVEZETÉS:** „Ha már rögzítettük a küszöböt, milyen metrikákkal mérjük a két modell teljesítményét?”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem a `train_normal`-on számoljátok a küszöböt?* — A tanítóhalmazon a modell túlilleszkedése miatt alacsonyabbak lehetnek a pontszámok, így a küszöb túl szigorú lenne és sok téves riasztást okozna; ezért kell független `val_normal`.
 
 ---
 
@@ -371,6 +388,8 @@ flowchart LR
 > **MONDD EL:** Az üzemeltető számára az számít, hogy 1% téves riasztási költségkeret mellett a támadások hány százalékát kapjuk el (TPR@1%FPR). A LOAFO méri, mennyire általánosít a modell valóban nem látott támadáscsaládra.
 > **FOGALMAK:** *PR-AUC* = Precision-Recall görbe alatti terület. *LOAFO* = egy teljes támadáscsalád kizárása minden fejlesztői döntésből.
 > **FIGYELJ:** Nincsenek még mért CIC-eredmények!
+> **ÁTVEZETÉS:** „Nézzük meg, hogyan áll össze mindez egy végponttól végpontig futtatható rendszerarchitektúrává.”
+> **VÁRHATÓ KÉRDÉS:** *Ha a tanítás normal-only, miért van értelme a LOAFO-nak?* — Bár a modell súlyai nem látnak támadást, a fejlesztő hajlamos lehet architektúrát vagy hiperparamétert hangolni látott teszteredmények alapján; a LOAFO kizár egy teljes támadáscsaládot a fejlesztői visszacsatolásból.
 
 ---
 
@@ -402,6 +421,8 @@ flowchart LR
 > **MONDD EL:** Kövesd végig a diagramot balról jobbra: bemenet → adatadapter → szivárgásmentes preprocess → két párhuzamos PyTorch SSL-ág → közös `val_normal` küszöb → kiértékelő → Streamlit UI.
 > **FOGALMAK:** *Adapter* = adathalmaz-specifikus beolvasó modul, amely egységes belső formátumra hoz.
 > **FIGYELJ:** Nincs tűzfalszabály-kimenet a diagram végén.
+> **ÁTVEZETÉS:** „Milyen konkrét szoftver-stackkel és 4-lépéses UI-val valósítjuk meg ezt a csővezetéket?”
+> **VÁRHATÓ KÉRDÉS:** *Mi történik, ha az egyik modell futása közben memóriahiba lép fel?* — A két ág elszigetelt artefaktba ment (`NFR-02`), így a sikeresen lefutott modell és a korábbi checkpointok sértetlenek maradnak.
 
 ---
 
@@ -441,6 +462,8 @@ flowchart LR
 > **MONDD EL:** Ha kérdezik, miért nem FastAPI + React: egyfelhasználós kutatási MVP-hez a Streamlit minimális UI-költséggel ad bemutatható felületet; a CLI+CSV export tartalék marad, ha a UI az ML-mérések rovására menne.
 > **FOGALMAK:** *Parquet* = oszlopos bináris formátum, sokkal gyorsabb a CSV-nél nagy flow-tábláknál.
 > **FIGYELJ:** `scikit-learn` csak segédeszköz, nem detektor!
+> **ÁTVEZETÉS:** „Zárásként nézzük a fő kockázatokat, az SSL-tartaléktervet és a 2. féléves ütemtervet.”
+> **VÁRHATÓ KÉRDÉS:** *Van-e már futtatható kódotok?* — Igen, egy minimális szintetikus füstteszt POC (`poc/ssl_smoke.py`) 8/8 zöld `pytest` szerződésteszttel, amely a szivárgásellenes szabályokat és a két PyTorch modellt ellenőrzi — hangsúlyozva, hogy ez nem CIC-benchmark.
 
 ---
 
@@ -478,3 +501,5 @@ flowchart LR
 > **MONDD EL:** Zárd magabiztosan: a funkcionális specifikáció, az 5 ADR, a két SSL-architektúra és a szivárgásmentes kiértékelési protokoll készen áll a 2. féléves implementációra. Köszönd meg a figyelmet és várd a kérdéseket!
 > **FOGALMAK:** *GitHub Projects* = hivatalos feladatkövető táblánk (M1–M6 issue-kkal).
 > **FIGYELJ:** Ne ígérj előre mért CIC-számokat a védésen.
+> **ÁTVEZETÉS:** „Köszönöm a figyelmet! Örömmel válaszolok a kérdésekre — akár az SSL-modellek matematikájáról, akár a CIC-IDS2017 protokollról.”
+> **VÁRHATÓ KÉRDÉS:** *Mi történik, ha az M3-ban túl lassúnak bizonyul a NeuTraL AD?* — Először hiperparaméter-/subset-optimalizálás (kisebb $K$ vagy rejtett dimenzió), végső esetben pedig dokumentált SSL-tartalék (SCARF vagy SubTab) külön ADR-rel és témavezetői jóváhagyással; klasszikus modellre sosem lépünk vissza.

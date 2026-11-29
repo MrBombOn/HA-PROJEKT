@@ -1,35 +1,31 @@
-# Hallgatói felkészítő csomag — 2026-ST-02 (Presentation 2 + SSL-újratervezés)
+# Hallgatói felkészítő csomag — 2026-ST-02 (Horváth Ádám)
 
-**Hallgató:** Horváth Ádám (DJLZI4)  
-**Célhatáridő:** **2026-12-02 reggel** (Presentation 2 — *Kezdeti technikai javaslat*)
-
-Ez a mappa azért készült, hogy az előadás napján **felolvasás nélkül, saját szavaiddal** és magabiztos műszaki háttérrel tudd megvédeni a projekt kizárólagos önfelügyelt (SSL) újratervezését, a CIC-IDS2017 protokollt és a technológiai stacket.
+Ez a könyvtár Ádám teljes magyar nyelvű felkészítő anyaga a **2026-12-02-i 2. prezentációhoz** (*Kezdeti technikai javaslat*) és az átdolgozott 1. prezentációhoz. Minden állítás 100%-ban összhangban van a frissített specifikációval (`00-project/02-specification.md`), az `ADR-001`–`ADR-005` döntésekkel és a `docs/references.md` ellenőrzött irodalomjegyzékével.
 
 ---
 
-## 1. A tananyag felépítése
+## Navigáció a tananyaghoz
 
-| Fájl | Tartalom | Mikor olvasd? |
+| Fájl | Tartalom | Mikor használd? |
 | --- | --- | --- |
-| [`01-ssl-alapok-es-modellek.md`](01-ssl-alapok-es-modellek.md) | SSL vs klasszikus modellek, Masked DAE és NeuTraL AD működése, DCL, miért nincs előre győztes | **1. lépés** |
-| [`02-adat-es-ertekelesi-protokoll.md`](02-adat-es-ertekelesi-protokoll.md) | CIC-IDS2017 hibák (Engelen 2021 / Liu 2022), szivárgásmentes split, ADR-004 küszöb, PR-AUC, LOAFO | **2. lépés** |
-| [`03-technologiai-stack-es-architektura.md`](03-technologiai-stack-es-architektura.md) | PyTorch, `pandas`+Parquet, `sklearn` korlátja, Streamlit MVP, `pytest`/`ruff`, GitHub Projects | **3. lépés** |
-| [`04-fogalomtar.md`](04-fogalomtar.md) | Gyors szótár L1–L3 tudásszintekkel és 1 mondatos szóbeli definíciókkal | Folyamatos ismétléshez |
-| [`05-kerdesbank-es-vedesi-trening.md`](05-kerdesbank-es-vedesi-trening.md) | 30 védési kérdés mintaválaszokkal + 10 perces főpróba + „5 perc indulás előtt” puskázó | **4. lépés + 12-02 reggel** |
+| [`study-plan.md`](study-plan.md) | 3 blokkos felkészülési ütemterv és 15 perces reggeli bemelegítés | **Kezdd itt!** |
+| [`01-ssl-alapok-es-modellek.md`](01-ssl-alapok-es-modellek.md) | Önfelügyelt tanulás elmélete, Masked DAE és NeuTraL AD (DCL) közérthetően | 1. blokk |
+| [`mathematical-foundations.md`](mathematical-foundations.md) | Matematikai képletek **4 kézzel követhető numerikus példával** | 1. blokk |
+| [`02-adat-es-ertekelesi-protokoll.md`](02-adat-es-ertekelesi-protokoll.md) | CIC-IDS2017 hibák (Engelen et al.), szivárgásvédelem, `val_normal` küszöb, LOAFO | 1. blokk |
+| [`03-technologiai-stack-es-architektura.md`](03-technologiai-stack-es-architektura.md) | PyTorch, Parquet, `scikit-learn` korlátozott szerepe, Streamlit 4 nézete, GitHub Projects | 2. blokk |
+| [`04-fogalomtar.md`](04-fogalomtar.md) | 25+ kulcsfogalom magyarul és angolul | Bármikor |
+| [`common-mistakes.md`](common-mistakes.md) | 15 gyakori védési és módszertani hiba + mit mondj helyette | 2. blokk |
+| [`05-kerdesbank-es-vedesi-trening.md`](05-kerdesbank-es-vedesi-trening.md) | **45 védési kérdés és mintaválasz** + 10 perces főpróba-időzítés | 2–3. blokk |
+| [`slide-by-slide-speaking-guide.md`](slide-by-slide-speaking-guide.md) | Diáról diára beszédterv (P2: 13 dia, P1-revised: 8 dia) | 3. blokk |
+| [`powermd-access-guide.md`](powermd-access-guide.md) | PowerMD megnyitási, telefonos `@note` és offline tartalék útmutató | 3. blokk + védés |
+| [`presentation-2-notes.md`](presentation-2-notes.md) | Önálló mobilos előadói jegyzet a Presentation 2-höz (13 dia) | Védés közben (tartalék) |
+| [`presentation-1-notes.md`](presentation-1-notes.md) | Önálló mobilos előadói jegyzet a P1-revised-hez (8 dia) | Tartalék |
+| [`quick-revision.md`](quick-revision.md) | 5–10 perces gyorsismétlő puskázó közvetlenül indulás előttre | **2026-12-02 reggel** |
 
 ---
 
-## 2. Tudásszintek (prioritás)
+## Fő szabályok a védésre
 
-- **L3 (Kötelező szóban, kérdésre azonnal):** Miért nincs Isolation Forest/OCSVM/PCA; mi a Masked DAE és mi a NeuTraL AD; mi az a DCL; miért `train_normal` / `val_normal` / `test`; hogyan választunk küszöböt (`val_normal` 1% FPR cél); miért PR-AUC és TPR@1%FPR; mik a CIC-IDS2017 hibái (Engelen 2021); mi van a hatókörön kívül (nincs blokkolás/támadás).
-- **L2 (Érteni kell és megindokolni):** SCARF / SubTab szerepe tartalékként; PyTorch vs scikit-learn; Parquet előnyei; Streamlit vs CLI; LOAFO általánosítás; hétfői vs kedd–pénteki `BENIGN` eloszláseltolódás.
-- **L1 (Háttértudás, ha rákérdeznek):** Csomag-szekvencia és gráf-SSL (Koukoulis et al., 2025) miért maradt kívül a táblázatos MVP-n; ADR-fájlok szerkezete.
-
----
-
-## 3. PowerMD használat a védésen (projektor + telefon)
-
-1. Nyisd meg böngészőben a [PowerMD](https://powermd.atom-forge.eu/) oldalt.
-2. Válaszd az **Open from a link** opciót, és másold be a `00-project/04-presentation-2.md` nyers GitHub URL-jét (vagy töltsd be helyben a fájlt).
-3. Párosítsd a telefonos távirányítót: a telefonon látszanak a `<!-- @note -->` blokkok (**FŐ MONDAT / MONDD EL / FOGALMAK / FIGYELJ**), a kivetítőn **nem**.
-4. **Aranyszabály:** A dián látható szöveget soha ne olvasd fel! A telefonos `FŐ MONDAT` csak támpont, a közönség felé fordulva beszélj.
+- **Ne olvass fel a diáról:** A kivetítő vázlatot mutat; a telefonos `@note` (vagy a `presentation-2-notes.md`) a súgód.
+- **Tervezett ≠ mért:** Még nincsenek mért CIC-IDS2017 eredményeink (a `poc/` szintetikus szerződés-füstteszt).
+- **Kizárólagos SSL, nincs előre győztes:** Masked DAE és NeuTraL AD azonos PyTorch protokollon; Isolation Forest / OCSVM / LOF / PCA kizárva.

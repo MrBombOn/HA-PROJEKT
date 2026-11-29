@@ -29,6 +29,7 @@ Normál forgalomból tanuló önfelügyelt rendszer · pontszám és lista · ne
 > **MONDD EL:** Ez a 2026-10-21-én bemutatott P1 módszertanilag frissített verziója (az eredeti megőrizve). A különbség: kivezettük az Isolation Forestet, tiszta SSL-összehasonlításra álltunk át.
 > **FOGALMAK:** *SSL (Self-Supervised Learning)* = címke nélküli adatból önmaga generál tanulófeladatot. *Score* = gyanúszám (nagyobb = gyanúsabb).
 > **FIGYELJ:** Ne ígérj blokkolást vagy éles SOC-ot.
+> **ÁTVEZETÉS:** „Nézzük meg röviden, milyen gyakorlati problémát oldunk meg ezzel a megközelítéssel.”
 
 ---
 
@@ -62,6 +63,8 @@ Mennyire sérti meg egy új **flow** a normál forgalom megtanult szerkezetét?
 > **MONDD EL:** Címke csak a végső méréshez kell (`test`), nem a tanítás célváltozója. Anomália ≠ biztos támadás.
 > **FOGALMAK:** *Flow* = egy kétirányú hálózati kapcsolat statisztikai jellemzői. *Anomália* = eltérés a megszokott normáltól.
 > **FIGYELJ:** Ne ígérj 100%-os zero-day védelmet.
+> **ÁTVEZETÉS:** „Ki használja majd ezt a kimenetet, és milyen szerepkörökben?”
+> **VÁRHATÓ KÉRDÉS:** *Ha nincs támadáscímke a tanításkor, honnan tudjuk, hogy jó-e a modell?* — A támadáscímkék kizárólag a szeparált `test` és LOAFO kiértékelésben jelennek meg.
 
 ---
 
@@ -106,7 +109,9 @@ Módszertani tisztaság és hatókör
 > **FŐ MONDAT:** Elemző listát vizsgál · te két SSL-modellt vetsz össze · témavezető a protokollt ellenőrzi.
 > **MONDD EL:** Egyfelhasználós helyi MVP készül a 2. félévben (`Streamlit`). Nincs többfelhasználós portál vagy céges adat.
 > **FOGALMAK:** *Streamlit* = tervezett MVP felület; CLI+export csak tartalék.
-> **FIGYELJ:** Szereplők tisztán elkülönülnek (UC-01..UC-06).
+> **FIGYELJ:** Szereplők tisztán elkülönülnek (`UC-01`–`UC-06`).
+> **ÁTVEZETÉS:** „Ezekből a szerepkörökből következik a szigorúan rögzített hatókörünk is.”
+> **VÁRHATÓ KÉRDÉS:** *Kell-e jogosultságkezelés (RBAC) vagy bejelentkezés?* — Nem, a 2. féléves prototípus helyi, egyfelhasználós elemzői és kutatói MVP.
 
 ---
 
@@ -122,7 +127,7 @@ Módszertani tisztaság és hatókör
 <!-- @bg emerald-950/30 -->
 <!-- @set-align left -->
 
-### Benne (ADR-001, ADR-003)
+### Benne (`ADR-001`, `ADR-003`)
 
 - Jóváhagyott **CIC-IDS2017** benchmark
 - Szivárgásmentes normal-only előfeldolgozás
@@ -134,7 +139,7 @@ Módszertani tisztaság és hatókör
 <!-- @bg rose-950/25 -->
 <!-- @set-align left -->
 
-### Kívül (UC-06, FR-18)
+### Kívül (`UC-06`, `FR-18`)
 
 - Támadásvégrehajtás / exploit
 - Forgalomgenerálás
@@ -145,6 +150,8 @@ Módszertani tisztaság és hatókör
 > **MONDD EL:** Hangosan mondd ki a „kívül” oszlopot! Ez kötelező biztonsági határ a briefben is.
 > **FOGALMAK:** *Kizárólagos SSL* = nincs Isolation Forest, OCSVM vagy PCA aktív modellként.
 > **FIGYELJ:** Semmilyen tűzfalszabály-írás nem készül.
+> **ÁTVEZETÉS:** „Mi alapján mérjük majd, hogy ez a hatókör sikeresen teljesült?”
+> **VÁRHATÓ KÉRDÉS:** *Miért tiltott az automatikus blokkolás?* — A projektbrief kifejezetten passzív elemzői detekciót enged; aktív tűzfal-beavatkozás és forgalomgenerálás hatókörön kívüli (`ADR-001`).
 
 ---
 
@@ -173,6 +180,8 @@ Módszertani tisztaság és hatókör
 > **MONDD EL:** Tervezett ≠ mért! A CIC-IDS2017 erősen kiegyensúlyozatlan, ezért PR-AUC és TPR@1%FPR a mérvadó, nem az accuracy.
 > **FOGALMAK:** *PR-AUC* = Precision–Recall görbe alatti terület. *LOAFO* = Leave-One-Attack-Family-Out (egy támadáscsalád teljesen kimarad a hangolásból).
 > **FIGYELJ:** Soha ne mondj kitalált százalékot!
+> **ÁTVEZETÉS:** „Nézzük meg, melyik két kizárólagos önfelügyelt modellt hasonlítjuk össze ezen a protokollon.”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem accuracy-t használtok?* — Ritka támadáscsaládoknál (<1%) a mindent normálnak jelző dummy modell is ~99% accuracy-t kap, miközben egyetlen támadást sem talál meg.
 
 ---
 
@@ -184,7 +193,7 @@ Módszertani tisztaság és hatókör
 ## Két kizárólagos SSL-irány
 
 <!-- @callout info -->
-> Nincs Isolation Forest / OCSVM / PCA · Győztes csak mérés után (ADR-003)
+> Nincs Isolation Forest / OCSVM / PCA · Győztes csak mérés után (`ADR-003`)
 
 ***
 
@@ -213,6 +222,8 @@ pontszám = közvetlenül a DCL-érték.
 > **MONDD EL:** Az eredeti P1 óta ez a fő módszertani előrelépés: mindkét modell tiszta önfelügyelt neurális háló PyTorch-ban, nincs előre kikiáltott győztes.
 > **FOGALMAK:** *Pretext task* = önfelügyelt segédfeladat (maszk-visszaépítés vs transzformáció-megkülönböztetés). *DCL* = Deterministic Contrastive Loss.
 > **FIGYELJ:** Részletek a Presentation 2-n!
+> **ÁTVEZETÉS:** „Hogyan jut el a nyers CIC-IDS2017 flow-adat eddig a két modellig és az elemzői listáig?”
+> **VÁRHATÓ KÉRDÉS:** *Miért vezettétek ki az Isolation Forestet?* — Nem önfelügyelt reprezentációtanuló módszer; két eltérő SSL-paradigma közös PyTorch protokollon való összevetése módszertanilag tisztább (`ADR-003`).
 
 ---
 
@@ -243,13 +254,15 @@ flowchart LR
 
 - **Adathalmaz:** **CIC-IDS2017** (jóváhagyva, Engelen et al. 2021/2022 hibajavítási tanulságokkal)
 - **Szivárgásvédelem:** `Flow ID`, IP, `Timestamp` tiltva; skálázó csak `train_normal`-on
-- **Küszöb:** `val_normal` FPR-cél alapján (ADR-004)
+- **Küszöb:** `val_normal` FPR-cél alapján (`ADR-004`)
 
 <!-- @note -->
 > **FŐ MONDAT:** CIC-IDS2017 jóváhagyva; szigorú szivárgásmentes pipeline `val_normal` küszöbbel.
 > **MONDD EL:** Mutasd a Mermaid nyilakat: betöltés → tisztítás → normal-only tanítás → validációs küszöb → lista/összehasonlítás.
-> **FOGALMAK:** *Leakage* = teszt- vagy azonosító-információ beszivárgása a tanulásba. *val_normal* = külön normál halmaz a küszöb kalibrálására.
+> **FOGALMAK:** *Leakage* = teszt- vagy azonosító-információ beszivárgása a tanulásba. *`val_normal`* = külön normál halmaz a küszöb kalibrálására.
 > **FIGYELJ:** Nincs automatikus blokkolás a folyamat végén.
+> **ÁTVEZETÉS:** „Végül foglaljuk össze, hol tart a projekt most és mi a következő mérföldkő.”
+> **VÁRHATÓ KÉRDÉS:** *Hogyan választjátok a küszöböt?* — Kizárólag a `val_normal` pontszámeloszlás előre rögzített FPR-kvantiliséből (alapértelmezett 1% FPR), a `test` halmaz érintése nélkül (`ADR-004`).
 
 ---
 
@@ -281,3 +294,5 @@ flowchart LR
 > **MONDD EL:** A feladatkövetés GitHub Projects-ben történik. Minden módszertani döntés ADR-ben dokumentált.
 > **FOGALMAK:** *ADR* = Architecture Decision Record (döntési napló).
 > **FIGYELJ:** Ne találj ki nem létező GitHub Projects URL-t.
+> **ÁTVEZETÉS:** „Köszönöm a figyelmet — a részletes SSL-architektúrát és protokoll-indoklást a Presentation 2 mutatja be; várom a kérdéseket!”
+> **VÁRHATÓ KÉRDÉS:** *Miért maradt meg az eredeti `03-presentation-1.md` is?* — Történeti integritás miatt: a 2026-10-21-én leadott verziót nem írjuk felül, a módszertani frissítés a `03-presentation-1-revised.md`-ben és az ADR-ekben követhető.
