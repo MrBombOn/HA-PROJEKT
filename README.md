@@ -17,8 +17,8 @@ Az alábbi táblázat kizárólag a tantárgyi értékeléshez és szakmai bír�
 | [`00-project/01-project-outline.md`](00-project/01-project-outline.md) | Projektvázlat (*Project Outline*): cél, hatókör, mérföldkövek | Aktuális |
 | [`00-project/02-specification.md`](00-project/02-specification.md) | Aktuális funkcionális és kezdeti technikai specifikáció (`FR-01..20`, `BR-01..12`, `NFR-01..07`, `UC-01..06`) | Aktuális (SSL-újratervezés) |
 | [`00-project/03-presentation-1.md`](00-project/03-presentation-1.md) | 1. funkcionális prezentáció (`2026-10-21`-én bemutatva) | Történeti rekord (érintetlen) |
-| [`00-project/03-presentation-1-revised.md`](00-project/03-presentation-1-revised.md) | 1. funkcionális prezentáció átdolgozott, SSL-tiszta változata (8 dia) | PowerMD élő render validálva (`0` hiba) |
-| [`00-project/04-presentation-2.md`](00-project/04-presentation-2.md) | **2. technikai prezentáció — *Kezdeti technikai javaslat*** (13 dia, `2026-12-02`) | PowerMD élő render validálva (`0` hiba) |
+| [`00-project/03-presentation-1-revised.md`](00-project/03-presentation-1-revised.md) | 1. funkcionális prezentáció átdolgozott, SSL-tiszta változata (8 dia) | PowerMD élő render validálva (`0` hiba, `0` figyelmeztetés, 4 felbontás) |
+| [`00-project/04-presentation-2.md`](00-project/04-presentation-2.md) | **2. technikai prezentáció — *Kezdeti technikai javaslat*** (**pontosan 16 dia**, `2026-12-02`) | PowerMD élő render validálva (`0` hiba, `0` figyelmeztetés, 4 felbontás) |
 | [`docs/decisions/ADR-001-topic-and-scope.md`](docs/decisions/ADR-001-topic-and-scope.md) – [`ADR-005`](docs/decisions/ADR-005-technology-stack-and-ui.md) | Technikai architektúra- és módszertani döntési rekordok (`ADR-001`..`ADR-005`) | Aktuális |
 | [`docs/decision-log.md`](docs/decision-log.md) | Önálló döntési napló (`DEC-01`–`DEC-07` és felülírt korai döntések) | Aktuális |
 | [`docs/research-review.md`](docs/research-review.md) | 9-kritériumos szakirodalmi és SSL-modellválasztási áttekintés | Aktuális |
@@ -66,7 +66,8 @@ Az alábbi mappák a hallgatói védési felkészülést, a belső minőségbizt
 | Dokumentum | Tartalom |
 | --- | --- |
 | [`learning/README.md`](learning/README.md) | Teljes tananyag-navigáció és védési alapszabályok |
-| [`learning/study-plan.md`](learning/study-plan.md) | Koncentrált 2 napos (hétfő–kedd) felkészülési terv + szerda reggeli bemelegítés |
+| [`learning/presentation-2-training.md`](learning/presentation-2-training.md) | **16-fejezetes nulláról tanító P2 kézikönyv** (minden diához A–J oktatói felépítés, ML-előismeret nélkül) |
+| [`learning/study-plan.md`](learning/study-plan.md) | Reális 2 napos (hétfő–kedd) felkészülési terv + szerda reggeli bemelegítés |
 | [`learning/01-ssl-alapok-es-modellek.md`](learning/01-ssl-alapok-es-modellek.md) | Masked DAE és NeuTraL AD közérthető + szakmai magyarázata (10 megértési pont modellenként) |
 | [`learning/mathematical-foundations.md`](learning/mathematical-foundations.md) | Kanonikus jelöléstár ($\gamma$ vs $\tau$) és 6 Python-ellenőrzött numerikus mintapélda (köztük AP vs trapéz PR-AUC) |
 | [`learning/02-adat-es-ertekelesi-protokoll.md`](learning/02-adat-es-ertekelesi-protokoll.md) | CIC-IDS2017 hibák, szivárgásvédelem, $\gamma$ küszöb, célérték vs mért FPR, LOAFO |
@@ -74,11 +75,11 @@ Az alábbi mappák a hallgatói védési felkészülést, a belső minőségbizt
 | [`learning/04-fogalomtar.md`](learning/04-fogalomtar.md) | Magyar–angol fogalomtár (kanonikus jelölésekkel) |
 | [`learning/common-mistakes.md`](learning/common-mistakes.md) | 15 gyakori védési és módszertani hiba + helyes megfogalmazás |
 | [`learning/05-kerdesbank-es-vedesi-trening.md`](learning/05-kerdesbank-es-vedesi-trening.md) | **45 védési kérdés és mintaválasz** + 10 perces főpróba-időzítés |
-| [`learning/slide-by-slide-speaking-guide.md`](learning/slide-by-slide-speaking-guide.md) | Diáról diára beszédterv (Mit mondj / Mit érts / Mit ne állíts / Várható kérdések / Helyes válaszok) |
+| [`learning/slide-by-slide-speaking-guide.md`](learning/slide-by-slide-speaking-guide.md) | Diáról diára beszédterv mind a **16 P2 diára** és **8 P1-revised diára** (5 szempont/dia) |
 | [`learning/quick-revision.md`](learning/quick-revision.md) | 5–10 perces rövid puskázó közvetlenül a védés elé |
 | [`learning/powermd-access-guide.md`](learning/powermd-access-guide.md) | Ellenőrzött PowerMD megnyitási, telefonos remote és offline tartalék útmutató |
 | [`learning/presentation-1-notes.md`](learning/presentation-1-notes.md) | Mobilos tartalékjegyzet a P1-revised 8 diájához (1:1 szinkronban) |
-| [`learning/presentation-2-notes.md`](learning/presentation-2-notes.md) | Mobilos tartalékjegyzet a P2 13 diájához (1:1 szinkronban) |
+| [`learning/presentation-2-notes.md`](learning/presentation-2-notes.md) | Mobilos tartalékjegyzet a P2 **16 diájához** (1:1 szinkronban) |
 
 ### 2. Belső audit- és átadási jelentések (`reports/` és `docs/audit-and-ssl-redesign.md`)
 

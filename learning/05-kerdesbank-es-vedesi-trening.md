@@ -154,13 +154,12 @@ Ez a dokumentum **45 ellenőrzött, témakörönként csoportosított védési k
 
 ---
 
-## B. 10 perces szóbeli főpróba (Presentation 2 — 13 dia)
+## B. 10 perces szóbeli főpróba (Presentation 2 — 16 dia)
 
 | Idő | Diák | Fő üzenet (amit a közönségnek mondasz) |
 | --- | --- | --- |
-| **0:00–0:45** | 1–2 | Üdvözlés, 2026-ST-02 jóváhagyva, CIC-IDS2017 jóváhagyva, P1 óta kivezettük az IF-et → kizárólagos SSL. |
-| **0:45–2:00** | 3–4 | Miért SSL táblázatos flow-n, 2020–2025 lektorált térkép (MCM, NPT-AD, MS-IDS, GraphIDS kontextusával). |
-| **2:00–4:30** | 5–7 | **Masked DAE** ($\tilde{x}=(1-m)\odot x+\epsilon$ + top-5 reziduum) vs **NeuTraL AD** ($K$ transzformáció + DCL, hőmérséklet $\tau$). Nincs előre győztes! |
-| **4:30–6:30** | 8–10 | CIC-IDS2017 (jóváhagyott) + Engelen (ajánlott), szivárgásmentes split, `val_normal` $\gamma$ küszöb, AP vs trapezoid PR-AUC, val vs test FPR, LOAFO. |
-| **6:30–8:30** | 11–12 | Rendszerarchitektúra Mermaid végigkövetése, PyTorch + Parquet + Streamlit 4 lépése, 13/13 zöld szintetikus POC, nulla blokkolás. |
-| **8:30–9:30** | 13 | Kockázatok (SSL-only tartalék!), M1–M6 ütemterv (GitHub Projects javasolt, tábla még nincs), lezárás és kérdések várása. |
+| **0:00–1:50** | 01–04 | Üdvözlés (`2026-ST-02`), változások P1 óta (CIC jóváhagyva, IF kivezetve, saját javaslatok külön), frissített passzív specifikáció és 4-lépéses folyamat + kulcs FR/NFR garanciák. |
+| **1:50–4:35** | 05–08 | Mi az SSL (kitakart szavas példa) és miért 2 eltérő modell; **Masked DAE** ($\tilde{x}=(1-m)\odot x+\epsilon$, tiszta inferencia + top-5 reziduum) vs **NeuTraL AD** ($K$ nézet + DCL, $\tau$ hőmérséklet); összehasonlító tábla — **nincs előre győztes!** |
+| **4:35–6:30** | 09–11 | CIC-IDS2017 (jóváhagyott) + Engelen-kiadás (javasolt, >25% irodalmi hiba), `val_normal` $\gamma$ küszöb (nulla `test`-hangolás), szivárgásmentes split, AP vs trapezoid PR-AUC, cél vs mért FPR, `TPR(γ)` vs ROC `TPR@FPR`, LOAFO. |
+| **6:30–8:40** | 12–14 | 5-modulos rendszerarchitektúra, letisztult stack (`scikit-learn` detektor tiltva; 13/13 zöld szintetikus POC), tervezett 4-füles Streamlit MVP wireframe (helykitöltőkkel!). |
+| **8:40–9:50** | 15–16 | 2. féléves `M1`–`M6` / `WP-01`–`WP-16` ütemterv (kitalált dátum nélkül), fő kockázatok (SSL-only tartalék!), kulcshivatkozások (`docs/references.md`, 22 forrás) és tiszta lezárás. |

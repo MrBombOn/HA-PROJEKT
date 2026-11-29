@@ -1,10 +1,10 @@
 ---
 title: "Presentation 1 (Revised SSL) — 2026-ST-02"
-text-scale: 84%
-h1-scale: 92%
-h2-scale: 86%
-h3-scale: 86%
-quote-scale: 85%
+text-scale: 82%
+h1-scale: 88%
+h2-scale: 84%
+h3-scale: 84%
+quote-scale: 84%
 ---
 
 <!-- @slide Cím -->
@@ -14,63 +14,65 @@ quote-scale: 85%
 
 <!-- @space -->
 
-<!-- @scale 115% -->
 # Hálózati anomáliák felismerése önfelügyelt gépi tanulással
 
 <!-- @gap 2 -->
 
-Horváth Ádám · DJLZI4  
-Témavezető (projektbrief szerint): Tamás STORCZ  
-Projektazonosító: **2026-ST-02** · *P1 átdolgozott, kizárólagos SSL-változat*
+**Horváth Ádám (`DJLZI4`)** · Témavezető: Tamás STORCZ *(brief szerint)*  
+Projekt: **2026-ST-02** · *1. prezentáció — átdolgozott, kizárólagos SSL-változat*
 
 <!-- @gap 1 -->
 
-Normál forgalomból tanuló önfelügyelt rendszer · pontszám és lista · passzív IDS
+Normál forgalomból tanuló passzív rendszer · pontszám és lista · PowerMD: [prmd.atom-forge.eu/docs](https://prmd.atom-forge.eu/docs)
 
 <!-- @space -->
 
 <!-- @note -->
-> **FŐ MONDAT:** Átdolgozott P1: téma és CIC-IDS2017 jóváhagyva, kizárólag önfelügyelt (SSL) modellek.
-> **MONDD EL:** Ez a 2026-10-21-én bemutatott P1 módszertanilag frissített funkcionális változata (az eredeti `03-presentation-1.md` változatlanul megőrizve). A fő változás: kivezettük az Isolation Forestet, és tiszta SSL-összehasonlításra álltunk át.
-> **FOGALMAK:** *SSL (Self-Supervised Learning)* = címke nélküli adatból önmaga generál tanulófeladatot. *Score* = gyanúszám (nagyobb = gyanúsabb).
-> **FIGYELJ:** Ne ígérj blokkolást vagy éles SOC-ot, és ne tarts mélytanulási matek-előadást ezen a funkcionális decken.
-> **ÁTVEZETÉS:** „Nézzük meg röviden, milyen gyakorlati problémát oldunk meg ezzel a megközelítéssel.”
-> **VÁRHATÓ KÉRDÉS:** *Miért van két P1 fájl a repóban?* — Az eredeti 2026-10-21-i beadás történeti megőrzése miatt (`03-presentation-1.md`), míg ez a változat a jóváhagyott SSL-irányt tükrözi.
+> **FŐ MONDAT:** Az 1. prezentáció SSL-tiszta, funkcionális változata: téma és CIC-IDS2017 jóváhagyva, csak önfelügyelt modellek.
+> **MONDD EL:** Ez a 2026-10-21-én bemutatott 1. prezentáció frissített változata (az eredeti `03-presentation-1.md` változatlanul megmaradt). A legfőbb változás, hogy kivezettük az Isolation Forestet, és két önfelügyelt (SSL) megközelítésre fókuszálunk.
+> **FOGALMAK:** *SSL (Self-Supervised Learning)* = címke nélküli adatból önmaga képez tanulófeladatot. *Score* = gyanúszám (nagyobb = gyanúsabb).
+> **FIGYELJ:** Ne ígérj aktív blokkolást vagy éles SOC-rendszert, és ne menj mély matematikába ezen a funkcionális decken.
+> **ÁTVEZETÉS:** „Nézzük meg röviden, milyen gyakorlati problémát old meg a rendszer.”
+> **VÁRHATÓ KÉRDÉS:** *Miért van két 1. prezentáció a repóban?* — Az eredeti 2026-10-21-i beadás történeti megőrzése miatt (`03-presentation-1.md`), míg ez a változat a véglegesített SSL-irányt mutatja.
 
 ---
 
-<!-- @slide Probléma -->
+<!-- @slide Probléma és cél -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AB collapse -->
+<!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
-<!-- @set-width 92% -->
 
-## Probléma és cél
-
-<!-- @gap 1 -->
-
-Szokatlan hálózati mintázatok hibára, konfigurációs gondra vagy támadásra utalhatnak.
-
-A cél: olyan **önfelügyelt** rendszer, amely a **normál** forgalomból tanul reprezentációt, és pontszámmal jelzi az eltérést.
+## Probléma és projektcél
 
 ***
 
-<!-- @set-align left -->
 <!-- @bg slate-900/25 -->
+<!-- @set-align left -->
 
-### A kulcskérdés
+### A probléma
 
-Nem minden hálózati incidenshez van előre címkézett támadóminta.
+- A szokatlan hálózati forgalom hibára vagy támadásra utalhat
+- Új incidensekhez nincs mindig előre címkézett támadóminta
+- A szabályalapú rendszerek nehezen követik az ismeretlen mintázatokat
 
-Mennyire sérti meg egy új **flow** a normál forgalom megtanult szerkezetét?
+***
+
+<!-- @bg cyan-950/30 -->
+<!-- @set-align left -->
+
+### A projekt célja
+
+- **Normál** forgalomból tanuló **önfelügyelt (SSL)** detektorok
+- Minden hálózati flow kap egy **anomáliapontszámot**
+- Az elemző rendezett listában látja a leginkább eltérő eseteket
 
 <!-- @note -->
-> **FŐ MONDAT:** A kérdés a normál szerkezettől való eltérés — támadáscímke nélkül tanulunk.
-> **MONDD EL:** Címke csak a végső méréshez kell (`test`), nem a tanítás célváltozója. Anomália ≠ biztos támadás.
-> **FOGALMAK:** *Flow* = egy kétirányú hálózati kapcsolat statisztikai jellemzői. *Anomália* = eltérés a megszokott normáltól.
+> **FŐ MONDAT:** Támadáscímke nélkül, kizárólag normál forgalomból tanuljuk meg a megszokott viselkedést, és pontszámmal jelezzük az eltérést.
+> **MONDD EL:** A lényeg, hogy a tanításhoz nem kell ember által felcímkézett támadás. A címkéket csak a végső kiértékeléshez (`test`) használjuk, és egy magas pontszám gyanút jelent, nem biztos támadást.
+> **FOGALMAK:** *Flow* = egy kétirányú hálózati kapcsolat összegzett statisztikai rekordja. *Anomália* = eltérés a megtanult normáltól.
 > **FIGYELJ:** Ne ígérj 100%-os zero-day védelmet.
-> **ÁTVEZETÉS:** „Ki használja majd ezt a kimenetet, és milyen szerepkörökben?”
-> **VÁRHATÓ KÉRDÉS:** *Ha nincs támadáscímke a tanításkor, honnan tudjuk, hogy jó-e a modell?* — A támadáscímkék kizárólag a szeparált `test` és LOAFO kiértékelésben jelennek meg.
+> **ÁTVEZETÉS:** „Nézzük meg, kik használják majd ezt a rendszert.”
+> **VÁRHATÓ KÉRDÉS:** *Honnan tudjátok, hogy jó-e a modell, ha tanításkor nincs címke?* — A támadáscímkék kizárólag a szeparált teszthalmazon és a LOAFO vizsgálatban jelennek meg.
 
 ---
 
@@ -83,159 +85,89 @@ Mennyire sérti meg egy új **flow** a normál forgalom megtanult szerkezetét?
 
 ***
 
-<!-- @bg slate-900/20 -->
+<!-- @bg slate-900/25 -->
 <!-- @set-align center -->
 
 ### Elemző
 
-Pontszámos listát és top eltérő jellemzőket néz át.  
-Nincs hálózati beavatkozás.
+Rendezett riasztási listát és top eltérő jellemzőket vizsgál.  
+Nem nyúl a hálózathoz.
 
 ***
 
-<!-- @bg slate-900/20 -->
+<!-- @bg cyan-950/30 -->
 <!-- @set-align center -->
 
 ### Kutató / hallgató
 
-Két **SSL** módszert hasonlít össze  
-azonos PyTorch protokollon.
+Két **SSL** modellt vet össze azonos PyTorch protokollon, reprodukálhatóan.
 
 ***
 
-<!-- @bg slate-900/20 -->
+<!-- @bg slate-900/25 -->
 <!-- @set-align center -->
 
 ### Témavezető
 
-Módszertani tisztaság és hatókör  
-átláthatóságát ellenőrzi.
+Ellenőrzi a módszertani tisztaságot, a hatókört és a dokumentációt.
 
 <!-- @note -->
-> **FŐ MONDAT:** Elemző listát vizsgál · te két SSL-modellt vetsz össze · témavezető a protokollt ellenőrzi.
-> **MONDD EL:** Egyfelhasználós helyi MVP készül a 2. félévben (`Streamlit`). Nincs többfelhasználós portál vagy céges adat.
-> **FOGALMAK:** *Streamlit* = tervezett MVP felület; CLI+export csak tartalék.
-> **FIGYELJ:** Szereplők tisztán elkülönülnek (`UC-01`–`UC-06`).
-> **ÁTVEZETÉS:** „Ezekből a szerepkörökből következik a szigorúan rögzített hatókörünk is.”
-> **VÁRHATÓ KÉRDÉS:** *Kell-e jogosultságkezelés (RBAC) vagy bejelentkezés?* — Nem, a 2. féléves prototípus helyi, egyfelhasználós elemzői és kutatói MVP.
+> **FŐ MONDAT:** Három szerepkör: az elemző listát vizsgál, a hallgató két SSL-modellt hasonlít össze, a témavezető a módszertant ellenőrzi.
+> **MONDD EL:** A 2. félévben helyi, egyfelhasználós MVP felület készül (`Streamlit`). Nincs többfelhasználós céges portál vagy érzékeny éles adat.
+> **FOGALMAK:** *MVP* = minimálisan működőképes, bemutatható prototípus. *Streamlit* = Python-alapú webes elemzői felület.
+> **FIGYELJ:** Ne ígérj jogosultságkezelést (RBAC) vagy felhős üzemeltetést.
+> **ÁTVEZETÉS:** „Ezekből a szerepkörökből fakad a jóváhagyott hatókör és a P1 óta történt frissítés.”
+> **VÁRHATÓ KÉRDÉS:** *Szükséges felhasználói bejelentkezés a prototípushoz?* — Nem, a 2. féléves rendszer helyi, egyfelhasználós oktatási és kutatási MVP.
 
 ---
 
-<!-- @slide Hatókör -->
+<!-- @slide Hatókör és döntések -->
 <!-- @slide-theme slate cyan zinc -->
 <!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
 
-## Jóváhagyott hatókör
+## Jóváhagyott hatókör és frissített döntések
 
 ***
 
 <!-- @bg emerald-950/30 -->
 <!-- @set-align left -->
 
-### Benne (`ADR-001`, `ADR-003`)
+### Hatókörön belül (`ADR-001`–`003`)
 
 - Jóváhagyott **CIC-IDS2017** benchmark
-- Normal-only előfeldolgozás
-- **2 kizárólagos SSL** modell (klasszikus nélkül)
-- Validált $\gamma$ küszöb, metrikák, UI
+- Kizárólagos **SSL**: Isolation Forest kivezetve
+- Szivárgásmentes előfeldolgozás és `val_normal` γ küszöb
+- Elemzői anomálialista és modell-összehasonlítás
 
 ***
 
 <!-- @bg rose-950/25 -->
 <!-- @set-align left -->
 
-### Kívül (`UC-06`, `FR-18`)
+### Hatókörön kívül (`UC-06`, `FR-18`)
 
-- Támadásvégrehajtás / exploit
-- Forgalomgenerálás
-- Automatikus tűzfal-blokkolás
+- Támadásvégrehajtás és exploit
+- Aktív forgalomgenerálás
+- Automatikus tűzfal-blokkolás (IPS)
+- Klasszikus felügyelet nélküli detektorok (IF, OCSVM, LOF, PCA)
 
 <!-- @note -->
-> **FŐ MONDAT:** Benne: CIC-IDS2017 + 2 tiszta SSL modell + metrika + UI. Kívül: támadás és automatikus blokkolás.
-> **MONDD EL:** Hangosan mondd ki a „kívül” oszlopot! Ez kötelező biztonsági határ a briefben is.
-> **FOGALMAK:** *Kizárólagos SSL* = nincs Isolation Forest, OCSVM vagy PCA aktív modellként. *$\gamma$* = validációs döntési küszöb.
-> **FIGYELJ:** Semmilyen tűzfalszabály-írás nem készül.
-> **ÁTVEZETÉS:** „Mi alapján mérjük majd, hogy ez a hatókör sikeresen teljesült?”
-> **VÁRHATÓ KÉRDÉS:** *Miért tiltott az automatikus blokkolás?* — A projektbrief kifejezetten passzív elemzői detekciót enged; aktív tűzfal-beavatkozás és forgalomgenerálás hatókörön kívüli (`ADR-001`).
+> **FŐ MONDAT:** Passzív detekció jóváhagyott CIC-IDS2017 adaton, kizárólag SSL modellekkel; nincs támadás, blokkolás vagy Isolation Forest.
+> **MONDD EL:** Emeld ki a P1 óta történt döntést: a témavezetői visszajelzés és a projektirány alapján a CIC-IDS2017 jóváhagyva, az Isolation Forest pedig teljesen kivezetve. A jobb oszlop kötelező biztonsági határ.
+> **FOGALMAK:** *Passzív IDS* = csak elemez és jelez, nem blokkol forgalmat. *γ küszöb* = validációs döntési határérték.
+> **FIGYELJ:** Különítsd el: a CIC-IDS2017 jóváhagyott, az Engelen-féle javított kiadás szakmailag javasolt.
+> **ÁTVEZETÉS:** „Nézzük meg, hogyan használja majd az elemző az alkalmazást lépésről lépésre.”
+> **VÁRHATÓ KÉRDÉS:** *Miért tiltott az automatikus tűzfal-blokkolás?* — A projektbrief szigorúan passzív, nem beavatkozó elemzői rendszert ír elő (`ADR-001`).
 
 ---
 
-<!-- @slide Sikerkritériumok -->
-<!-- @slide-theme slate cyan zinc -->
-<!-- @set-align left -->
-<!-- @set-width 92% -->
-
-## Mérhető sikerkritériumok
-
-<!-- @set-scale 92% -->
-
-1. CIC-IDS2017 minőségjelentés és hibakezelés (`NaN`, `Inf`, duplikáció)
-2. Tanítás **csak `BENIGN`** forgalmon; szivárgásmentes `val_normal` és `test`
-3. **2 eltérő SSL-paradigma** futtatása azonos PyTorch protokollon
-4. **Average Precision (AP)**, **AUROC**, **TPR @ rögzített FPR** és **LOAFO**
-5. Rendezhető anomálialista validált $\gamma$ küszöbbel (UI)
-
-<!-- @callout tip -->
-> **Állapot:** tervezett mérföldkövek a 2. félévre — még nincsenek mért CIC-számok
-
-<!-- @note -->
-> **FŐ MONDAT:** Öt objektív sikerfeltétel — a valós CIC-számokat kizárólag a 2. félév mérései adják.
-> **MONDD EL:** Tervezett ≠ mért! A CIC-IDS2017 erősen kiegyensúlyozatlan, ezért Average Precision (AP) és TPR@1%FPR a mérvadó, nem az accuracy.
-> **FOGALMAK:** *Average Precision (AP)* = Precision–Recall teljesítmény szabványos összefoglalója. *LOAFO* = Leave-One-Attack-Family-Out (egy támadáscsalád teljesen kimarad a hangolásból).
-> **FIGYELJ:** Soha ne mondj kitalált százalékot!
-> **ÁTVEZETÉS:** „Nézzük meg funkcionális szinten, melyik két kizárólagos önfelügyelt irányt hasonlítjuk össze.”
-> **VÁRHATÓ KÉRDÉS:** *Miért nem accuracy-t használtok?* — Ritka támadáscsaládoknál (<1%) a mindent normálnak jelző dummy modell is ~99% accuracy-t kap, miközben egyetlen támadást sem talál meg.
-
----
-
-<!-- @slide Két SSL módszer -->
-<!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BC/BC/BC collapse -->
-<!-- @set-align left -->
-
-## Két kizárólagos SSL-irány · Nincs IF / OCSVM / PCA (`ADR-003`)
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### A · Masked Denoising AE
-
-**Prediktív / rekonstrukciós SSL.**
-
-Maszkolt flow-jellemzők visszaállítása;  
-pontszám = rekonstrukciós hiba.
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### B · NeuTraL AD (ICML 2021)
-
-**Kontrasztív transzformációs SSL.**
-
-Tanult neurális transzformációk + DCL;  
-pontszám = közvetlenül a DCL-érték.
-
-<!-- @note -->
-> **FŐ MONDAT:** Két független SSL-paradigma: rekonstrukciós Masked DAE és kontrasztív NeuTraL AD — győztes csak mérés után.
-> **MONDD EL:** Funkcionális szinten tartsd röviden: mindkét modell tiszta önfelügyelt neurális háló PyTorch-ban, nincs előre kikiáltott győztes. A matematikai részletek a Presentation 2 témái.
-> **FOGALMAK:** *Pretext task* = önfelügyelt segédfeladat (maszk-visszaépítés vs transzformáció-megkülönböztetés). *DCL* = Deterministic Contrastive Loss.
-> **FIGYELJ:** Ne keveredj mély matematikai levezetésbe P1-en — az a P2-n következik!
-> **ÁTVEZETÉS:** „Hogyan jut el a nyers CIC-IDS2017 flow-adat eddig a két modellig és az elemzői listáig?”
-> **VÁRHATÓ KÉRDÉS:** *Miért vezettétek ki az Isolation Forestet?* — Nem önfelügyelt reprezentációtanuló módszer; két eltérő SSL-paradigma közös PyTorch protokollon való összevetése módszertanilag tisztább (`ADR-003`).
-
----
-
-<!-- @slide Felhasználói út -->
+<!-- @slide Felhasználói folyamat -->
 <!-- @slide-theme slate cyan zinc -->
 <!-- @layout AA/BB/BB/CC/CC collapse -->
 <!-- @set-align left -->
 
-## Fő felhasználói út és adat
+## Felhasználói munkafolyamat és képességek
 
 ***
 
@@ -244,35 +176,115 @@ pontszám = közvetlenül a DCL-érték.
 
 ```mermaid
 flowchart LR
-  A[CIC-IDS2017 betöltés] --> B[Minőség + tisztítás]
-  B --> C[Normal-only SSL tanítás]
-  C --> D[val_normal gamma küszöb]
-  D --> E[Lista + SSL összehasonlítás]
+  A[1. Adatbetöltés] --> B[2. Előfeldolgozás]
+  B --> C[3. SSL futtatás]
+  C --> D[4. Anomáliák listája]
 ```
 
 ***
 
+<!-- @bg slate-900/25 -->
 <!-- @set-align left -->
-<!-- @bg slate-900/20 -->
-<!-- @set-scale 88% -->
 
-- **Adat:** **CIC-IDS2017** (jóváhagyva); Engelen et al. (2021/2022) javított kiadás ajánlott
-- **Szivárgásvédelem:** `Flow ID`, IP, `Timestamp` és címke tiltva; scaler `fit` csak `train_normal`-on
-- **Küszöb:** `val_normal` FPR-cél ($\alpha$) alapján kalibrált $\gamma$ (`ADR-004`)
+- **Adatbetöltés:** CIC-IDS2017 beolvasás és adatminőségi riport
+- **Előfeldolgozás:** `Flow ID` / IP / `Timestamp` tiltása, tisztítás, normal-only split
+- **Futtatás és lista:** 2 SSL modell összevetése, validált γ küszöb, szűrhető riasztások
 
 <!-- @note -->
-> **FŐ MONDAT:** CIC-IDS2017 jóváhagyva (Engelen-kiadás ajánlott); szigorú szivárgásmentes pipeline `val_normal` $\gamma$ küszöbbel.
-> **MONDD EL:** Mutasd a Mermaid nyilakat: betöltés → tisztítás → normal-only tanítás → validációs küszöb → lista/összehasonlítás.
-> **FOGALMAK:** *Leakage* = teszt- vagy azonosító-információ beszivárgása a tanulásba. *`val_normal`* = külön normál halmaz a $\gamma$ küszöb kalibrálására.
-> **FIGYELJ:** Pontosan fogalmazz: a CIC-IDS2017 jóváhagyott, az Engelen-féle javított kiadás szakmailag ajánlott.
-> **ÁTVEZETÉS:** „Végül foglaljuk össze, hol tart a projekt most és mi a következő mérföldkő.”
-> **VÁRHATÓ KÉRDÉS:** *Hogyan választjátok a küszöböt?* — Kizárólag a `val_normal` pontszámeloszlás előre rögzített FPR-kvantiliséből ($\gamma = Q_{1-\alpha}$, alapértelmezett 1% validációs cél-FPR), a `test` halmaz érintése nélkül (`ADR-004`).
+> **FŐ MONDAT:** Négy egyértelmű lépés visz a nyers flow-adattól a rendezett elemzői riasztási listáig.
+> **MONDD EL:** Kövesd végig a négy dobozt: betöltés és hibariport → szivárgásmentes előfeldolgozás → két SSL modell futtatása → riasztások és összehasonlítás áttekintése.
+> **FOGALMAK:** *Leakage* = azonosító- vagy tesztinformáció beszivárgása a tanításba. *`val_normal`* = külön normál validációs halmaz.
+> **FIGYELJ:** Hangsúlyozd, hogy a felület a 2. félévben készül el, most a tervet mutatod be.
+> **ÁTVEZETÉS:** „Milyen konkrét funkcionális követelmények és sikerkritériumok tartoznak ehhez?”
+> **VÁRHATÓ KÉRDÉS:** *Mi történik, ha az adatban `Inf` vagy `NaN` érték van?* — A 2. lépésben automatikusan dokumentáljuk és szivárgásmentesen kezeljük, a `train_normal` csak tiszta `BENIGN` sorokat kaphat.
 
 ---
 
-<!-- @slide Roadmap -->
+<!-- @slide Követelmények -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/BB/CC/CC collapse -->
+<!-- @layout AA/BC/BC/BC collapse -->
+<!-- @set-align left -->
+
+## Fő funkcionális követelmények és sikerkritériumok
+
+***
+
+<!-- @bg slate-900/25 -->
+<!-- @set-align left -->
+
+### Kötelező képességek
+
+- Adatminőségi ellenőrzés (`NaN`, `Inf`, duplikáció)
+- Hard guard: `train_normal` 0 támadás (`FR-07`)
+- Validációs γ küszöb `val_normal`-ról (`FR-12`)
+- Szűrhető anomálialista + top-5 eltérő jellemző (`FR-19`)
+
+***
+
+<!-- @bg cyan-950/30 -->
+<!-- @set-align left -->
+
+### Mérhető siker (2. félév)
+
+- **2 eltérő SSL modell** azonos PyTorch protokollon
+- **Average Precision (AP)**, **AUROC**, **TPR / FPR**
+- **LOAFO** általánosítási teszt ismeretlen támadáscsaládra
+- *Állapot:* tervezett mérések — nincs még CIC-eredmény
+
+<!-- @note -->
+> **FŐ MONDAT:** Szigorú szivárgásvédelem, validációs γ küszöb és kiegyensúlyozatlan metrikák — még nincsenek mért CIC-számok.
+> **MONDD EL:** Fontos őszintén kimondani: ezek a 2. féléves megvalósítás objektív mérőszámai. Ritka támadásoknál az accuracy félrevezető, ezért Average Precision-t és alacsony FPR melletti TPR-t használunk.
+> **FOGALMAK:** *Average Precision (AP)* = Precision–Recall rangsorolási metrika. *LOAFO* = egy támadáscsalád kizárása a hangolásból.
+> **FIGYELJ:** Soha ne mondj kitalált százalékos teljesítményt!
+> **ÁTVEZETÉS:** „Röviden nézzük meg, melyik két önfelügyelt irányt hasonlítjuk össze.”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem jó az accuracy?* — Ha a támadás 1% alatti, a mindent normálnak jelző modell is 99% accuracy-t kap nulla detekcióval.
+
+---
+
+<!-- @slide Két SSL irány -->
+<!-- @slide-theme slate cyan zinc -->
+<!-- @layout AA/BC/BC/BC collapse -->
+<!-- @set-align left -->
+
+## Két kizárólagos önfelügyelt (SSL) irány
+
+***
+
+<!-- @bg slate-900/25 -->
+<!-- @set-align left -->
+
+### A · Masked Denoising Autoencoder
+
+- **Elv:** prediktív / maszkolt rekonstrukció
+- Kitakart flow-jellemzők visszaállítása normál mintából
+- Magas rekonstrukciós hiba → magas anomáliapontszám
+- Közvetlen jellemző-szintű magyarázat (top-5 eltérés)
+
+***
+
+<!-- @bg cyan-950/30 -->
+<!-- @set-align left -->
+
+### B · NeuTraL AD (ICML 2021)
+
+- **Elv:** tanult transzformációs kontrasztív SSL
+- Különböző nézetekbe transzformálja a flow-t, majd összeveti őket
+- Kézi augmentáció és negatív batch nélkül ad pontszámot
+- **Nincs előre kihirdetett győztes** (`ADR-003`)
+
+<!-- @note -->
+> **FŐ MONDAT:** Két eltérő SSL-elv — maszkolt rekonstrukció és kontrasztív transzformáció — győztes hirdetése nélkül.
+> **MONDD EL:** Funkcionális szinten ennyi bőven elég: a két modell két különböző szempontból tanulja meg a normál forgalmat. A matematikai és architekturális részleteket a Presentation 2 tárgyalja.
+> **FOGALMAK:** *Pretext feladat* = az önfelügyelt segédfeladat, amiből a modell címke nélkül tanul.
+> **FIGYELJ:** Ne tarts mélytanulási előadást ezen a funkcionális dián, és ne jelents ki győztest!
+> **ÁTVEZETÉS:** „Zárásként nézzük meg a projekt jelenlegi állapotát és a következő lépéseket.”
+> **VÁRHATÓ KÉRDÉS:** *Miért nem maradt bent az Isolation Forest baseline-nak?* — A végleges projektirány kizárólagos önfelügyelt összehasonlítást követ (`ADR-003`), két tiszta SSL-irány összevetésével.
+
+---
+
+<!-- @slide Következő lépések -->
+<!-- @slide-theme slate cyan zinc -->
+<!-- @layout AA/BB/BB/CC/CC collapse -->
 <!-- @set-align left -->
 
 ## Állapot és következő lépések
@@ -284,24 +296,25 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  P1[P1: 10-21] --> SSL[SSL + ADR] --> P2[P2: 12-02] --> F2[2. félév MVP]
+  P1[P1: 2026-10-21] --> SSL[SSL + ADR]
+  SSL --> P2[P2: 2026-12-02]
+  P2 --> F2[2. félév MVP]
 ```
 
 ***
 
+<!-- @bg slate-900/25 -->
 <!-- @set-align left -->
-<!-- @bg slate-900/20 -->
-<!-- @set-scale 88% -->
 
-- **Alapok:** téma és CIC-IDS2017 jóváhagyva (`00-application.md`, `ADR-001..002`)
-- **Specifikáció + P1-revised:** kizárólagos SSL-irányra frissítve (`ADR-003`)
-- **Feladatkövetés:** **GitHub Projects** javasolt *(élő tábla még nincs; Trello-csere egyeztetésre vár)*
-- **Következő lépés:** **Presentation 2** (`2026-12-02`) és 2. féléves prototípus
+- **Jóváhagyva:** téma (`2026-ST-02`) és CIC-IDS2017 (`ADR-001`–`002`)
+- **Frissítve:** `02-specification.md`, `ADR-001`–`005`, szakirodalom (`22` forrás)
+- **Következő lépés:** **Presentation 2** (`2026-12-02`) — kezdeti technikai javaslat
+- **Projektkövetés:** 2. féléves feladatlista kész; élő tábla még nincs *(Trello vs GitHub Projects egyeztetés alatt)*
 
 <!-- @note -->
-> **FŐ MONDAT:** P1 leadva, SSL újratervezés lezárva, következő állomás a P2 (12.02.) és a 2. féléves prototípus.
-> **MONDD EL:** Minden módszertani döntés ADR-ben dokumentált. A 2. féléves munkacsomagok GitHub Projects-re előkészítve állnak; az élő tábla létrehozása és a Trello kiváltásának egyeztetése manuális lépés.
-> **FOGALMAK:** *ADR* = Architecture Decision Record (döntési napló).
-> **FIGYELJ:** Ne találj ki nem létező GitHub Projects URL-t, és ne állítsd, hogy a Trello kiváltása már hivatalosan megerősített.
-> **ÁTVEZETÉS:** „Köszönöm a figyelmet — a részletes SSL-architektúrát és protokoll-indoklást a Presentation 2 mutatja be; várom a kérdéseket!”
-> **VÁRHATÓ KÉRDÉS:** *Miért maradt meg az eredeti `03-presentation-1.md` is?* — Történeti integritás miatt: a 2026-10-21-én leadott verziót nem írjuk felül, a módszertani frissítés a `03-presentation-1-revised.md`-ben és az ADR-ekben követhető.
+> **FŐ MONDAT:** Az 1. féléves funkcionális alapok és SSL-döntések készen állnak; következő mérföldkő a Presentation 2 (12.02.).
+> **MONDD EL:** Foglald össze röviden: a téma és az adathalmaz jóváhagyott, a specifikáció frissült, a technikai terv a 2. prezentációban következik. Az élő projektkövető tábla létrehozása és a Trello kiváltása oktatói egyeztetésre vár.
+> **FOGALMAK:** *ADR* = Architecture Decision Record (rögzített döntési napló).
+> **FIGYELJ:** Ne állítsd, hogy az élő GitHub Projects tábla már elkészült.
+> **ÁTVEZETÉS:** „Köszönöm a figyelmet — a technikai architektúrát és a modellek részleteit a Presentation 2 mutatja be.”
+> **VÁRHATÓ KÉRDÉS:** *Miért őriztétek meg az eredeti 1. prezentációt is?* — Történeti átláthatóság miatt: a 2026-10-21-én bemutatott fájl érintetlen, a módosításokat ez a változat és az ADR-ek dokumentálják.
