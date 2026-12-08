@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" role="img">
+  <rect width="1240" height="470" fill="#151B26"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="420" y="20" width="400" height="70" rx="14" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="620" y="48" text-anchor="middle" fill="#67E8F9" font-size="18" font-weight="700">Normális hálózati adatok</text>
+    <text x="620" y="72" text-anchor="middle" fill="#94A3B8" font-size="13">Tanítóhalmaz</text>
+    <line x1="620" y1="90" x2="620" y2="120" stroke="#67E8F9" stroke-width="2"/>
+    <rect x="400" y="120" width="440" height="80" rx="14" fill="#222E3E" stroke="#67E8F9" stroke-width="2"/>
+    <text x="620" y="152" text-anchor="middle" fill="#67E8F9" font-size="20" font-weight="700">Önfelügyelt tanulás (SSL)</text>
+    <text x="620" y="178" text-anchor="middle" fill="#94A3B8" font-size="13">Az adatból képzett tanulási feladat</text>
+    <path d="M500 200 L280 250" stroke="#67E8F9" stroke-width="2" fill="none"/>
+    <path d="M740 200 L960 250" stroke="#818CF8" stroke-width="2" fill="none"/>
+    <rect x="80" y="250" width="400" height="120" rx="14" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="280" y="290" text-anchor="middle" fill="#67E8F9" font-size="18" font-weight="700">Masked DAE</text>
+    <text x="280" y="320" text-anchor="middle" fill="#E2E8F0" font-size="14">Helyreállítással tanul</text>
+    <text x="280" y="348" text-anchor="middle" fill="#94A3B8" font-size="13">Rekonstrukciós módszer</text>
+    <rect x="760" y="250" width="400" height="120" rx="14" fill="#312E81" stroke="#818CF8" stroke-width="2"/>
+    <text x="960" y="290" text-anchor="middle" fill="#818CF8" font-size="18" font-weight="700">NeuTraL AD</text>
+    <text x="960" y="320" text-anchor="middle" fill="#E2E8F0" font-size="14">Összehasonlítással tanul</text>
+    <text x="960" y="348" text-anchor="middle" fill="#94A3B8" font-size="13">Kontrasztív módszer</text>
+    <text x="620" y="420" text-anchor="middle" fill="#E2E8F0" font-size="15">A modell normális forgalmi mintákból tanul. · A tanulási cél nem a támadási címke megjóslása.</text>
+    <text x="620" y="450" text-anchor="middle" fill="#E2E8F0" font-size="15">Két különböző önfelügyelt módszer összehasonlítása.</text>
+  </g>
+</svg>

@@ -8,70 +8,70 @@
 ## A) Teljes beszéd (16 rész)
 
 ### 01. Címdia
-Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a technikai megvalósítás tervét mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett rendszer.
+Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a kezdeti technikai javaslatomat mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett alkalmazás.
 
-### 02. Változások az első előadás óta
-Az első előadás óta a témavezető három döntést rögzített: a projekt témája elfogadott, a rendszer kizárólag önfelügyelt tanulással dolgozik, és az Isolation Forest kikerült. A CIC-IDS2017 adathalmazt én választottam primer benchmarknak. Emellett én választottam a két SSL módszert, a Masked DAE-t és a NeuTraL AD-t, és ehhez készítettem el a technikai megvalósítási tervet.
+### 02. A funkcionális tervtől a technikai megvalósításig
+Az első prezentációmban a problémát, a célokat és a funkciókat mutattam be. A témavezetői visszajelzés után a projekt kizárólag önfelügyelt módszerekre szűkült. Ezután modelleket, adatokat és technológiákat választottam. Most a részletes megvalósítási és kiértékelési tervet mutatom be. A CIC-IDS2017-et én választottam primer benchmarknak; ez nem témavezetői jóváhagyásként szerepel.
 
-### 03. Aktualizált specifikáció
-A specifikációm szerint a rendszer CSV vagy Parquet formátumú flow-adatot kap. A feldolgozás során ellenőrzöm és tisztítom az adatot, csak normál mintákon tanítok, majd két SSL modellt futtatok. A kimenet soronkénti anomáliapontszám, megjelölt eseménylista, összehasonlító metrikák és exportálható eredmény. A rendszer passzív: nem blokkol forgalmat.
+### 03. Követelmények és megvalósításuk
+A funkcionális oldalon automatikus adatellenőrzést és tisztítást tervezek, két önfelügyelt modellel végzek anomáliafelismerést, és egységes mérési módszerrel hasonlítom össze őket. A nem-funkcionális oldalon automatizált tesztekkel növeltem a megbízhatóságot, mentett konfigurációkkal a reprodukálhatóságot, és kötegelt feldolgozással az erőforrás-hatékonyságot. Az eredményeket a felületen mutatom be és exportálom.
 
-### 04. Technikai adatfeldolgozási folyamat
-Az adatokat hat lépésben dolgozom fel. Először ellenőrzöm az oszlopokat, majd tisztítom a hiányzó és érvénytelen értékeket. Ezután felosztom a halmazokat, és csak a normál tanítóadatból illesztem a skálázót. A címkéket és az azonosítókat, például IP-címet vagy időbélyeget, nem adom modellbemenetnek. Így csökkentem a szivárgás kockázatát, és csak a tényleges forgalmi jellemzők maradnak.
+### 04. Adathalmaz és előfeldolgozás
+Primer adathalmaznak a CIC-IDS2017-et választottam. Egy hálózati flow egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség. A táblázatban egyszerűsített példasorokat mutatok. A címke a felosztáshoz és a kiértékeléshez kell, de nem kerül a modell bemenetébe. Az érvénytelen és duplikált sorokat tisztítom. A halmazokat szétválasztom, a RobustScaler paramétereit pedig csak a normális tanítóadatokon illesztem.
 
-### 05. Önfelügyelt tanulás
-Az önfelügyelt tanulásban a modell a saját adatából kap feladatot. Egy flow-nál például az időtartam, a csomagszám és az átlagos csomagméret összefüggéseiből tanulok. A benchmark címkéit a normál tanító- és validációs minták kiválasztásához, valamint a teszt kiértékeléséhez használom. A címke nem a SSL célfüggvényének jósolt kimenete.
+### 05. Önfelügyelt tanulás a projektben
+Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
 
-### 06. Masked Denoising Autoencoder
-Az első modellként egy Masked Denoising Autoencodert választottam. A tanítás során a normális hálózati adatok bizonyos értékeit szándékosan eltakarom vagy módosítom. A modell megtanulja helyreállítani az eredeti adatokat. Ehhez először egy belső leírást készít a bemenetről, majd ebből próbálja visszaállítani az eredeti értékeket. A tanítás után már teljes adatokat adok a modellnek. Egy számpéldán mutatom be a helyreállítást: ha a helyreállított és az eredeti adat között nagy az eltérés, az eseményt gyanúsként jelölhetem meg. A hibát átlagos négyzetes hibával mérem.
+### 06. Masked Denoising Autoencoder – Felépítés
+A Masked DAE egy maszkolt, zajmentesítő autoenkóder. A dián a működési elvet mutatom: a bemenet egy része maszkolt, az enkóder tömör belső reprezentációt készít, a dekóder pedig helyreállítja az eredeti adatokat. A helyreállítási hibából anomáliapontszámot számolok. A neuronok száma a dián csak az elvet szemlélteti, nem a végleges hiperparamétereket.
 
-### 07. NeuTraL AD
-A második modellként a NeuTraL AD módszert választottam. Az eredeti flow-adatból több tanulható átalakítást készítek, majd egy közös enkóderrel belső reprezentációkat számolok. A modell azt tanulja meg, hogy az eredeti minta és a saját átalakításai hasonlóak maradjanak, miközben a különböző átalakítások megkülönböztethetők legyenek. Egy számpéldán mutatom be a nézeteket. Ha egy új esemény megsérti ezt a viszonyrendszert, magas anomáliapontszámot kap. Ez nem támadáscímkéken tanuló osztályozó, és nem autoencoderes helyreállítás.
+### 07. Masked DAE – Működés számpéldával
+Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
 
-### 08. Modellválasztás és összehasonlítás
-A Masked DAE-t azért választottam, mert a helyreállítási hiba közvetlenül értelmezhető. A NeuTraL AD-t azért, mert tanult átalakításokkal, címke nélküli összehasonlítással dolgozik. A két megközelítést ugyanazon az adaton és ugyanazokkal a szabályokkal fogom összehasonlítani. Nem hirdetek előre győztest. A várható tulajdonságokat a szakirodalmi áttekintés alapján rögzítettem; a tényleges sorrendet csak a 2. féléves mérések dönthetik el.
+### 08. NeuTraL AD – Felépítés
+A NeuTraL AD az eredeti adatból több tanult átalakítást készít. Az eredeti és az átalakított változatok ugyanazon a közös kódolón mennek át. A modell a belső reprezentációkat hasonlítja össze. Ez nem helyreállító autoenkóder, és nem támadáscímkéken tanuló osztályozó. A szokatlan minták magasabb pontszámot kaphatnak.
 
-### 09. CIC-IDS2017 és konkrét adatok
-Primer benchmarknak a CIC-IDS2017 adathalmazt választottam. Egy sor egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség és átlagos csomagméret. A modellbe csak a numerikus jellemzők mennek be. A címkét a felosztáshoz és a kiértékeléshez használom. A skálázást RobustScalerrel végzem, és a paramétereket csak a normál tanítóhalmazon illesztem. Az adathalmaz ismert korlátait dokumentálom; a javított kiadás szakmai javaslat, nem külön témavezetői jóváhagyás.
+### 09. NeuTraL AD – Működés példával
+Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
 
-### 10. Anomáliapontszám és küszöbérték
-Mindkét modellhez saját anomáliapontszámot számolok. A Masked DAE-nél a helyreállítási hiba, a NeuTraL AD-nél a kontrasztív pontszám a döntés alapja. A két skála különböző, ezért mindkét modellhez külön küszöböt kalibrálok a normál validációs mintákon. Egy számpéldán mutatom be: az A és B esemény a 0.50-es küszöb alatt marad, a C felette van, ezért megjelölöm. A pontszám nem támadási valószínűség. A cél-FPR a validációs beállítás, a mért FPR pedig a teszthalmazon derül ki.
+### 10. Modellek összehasonlítása és kiértékelése
+Mindkét modellt a tanítóhalmazon tanítom, a validációs halmazon kalibrálom a küszöböt, és a független teszthalmazon értékelem. A Recall azt mutatja, mennyi támadást ismerek fel. Az FPR azt, mennyi normális eseményt jelölök meg tévesen; a nevező a tényleges normál minták száma. Az AUROC és az AP a szeparációt és a rangsorolást méri; az AP nem azonos a trapéz PR-AUC-val. A teljesítmény az időt és az erőforrást nézi. Modellenként külön küszöböt használok, de közös a mérési módszertan.
 
-### 11. Tudományos kiértékelés
-A tanítóhalmazon tanítom a modelleket, a validációs halmazon állítom a küszöböt, és a független teszthalmazon mérek. Ha például 100 támadásból 80-at találok meg, a recall 80 százalék. Emellett nézem a téves pozitív arányt, az AUROC-ot és az Average Precisiont. Az accuracy önmagában félrevezető lehet ritka támadásnál. A teszthalmaz nem befolyásolhatja a modellválasztást vagy a küszöbkalibrálást.
+### 11. Az alkalmazás technikai felépítése
+Három rétegre bontom az alkalmazást. Az adatkezelési réteg betölti, ellenőrzi, tisztítja és skálázza az adatot. A gépi tanulási réteg tanít, felismer és kiértékel. A megjelenítési réteg az eredményeket, a szűrést és az exportot adja. A rétegek elkülönítettek, ezért külön fejleszthetők és tesztelhetők.
 
-### 12. Moduláris rendszerarchitektúra
-A tervezett rendszer moduláris. Az adatok CSV vagy Parquet tárból jönnek, majd validálom és előkészítem őket. Ezután párhuzamosan futtatható a két PyTorch modell. A pontszámokat, küszöböket és metrikákat külön kiértékelő modul kezeli, végül a Streamlit felületen jelennek meg az eredmények. Elmentem az előfeldolgozási konfigurációt, a modellparamétereket és a kalibrált küszöböket. A tanítás és a következtetés felelősségét szétválasztom.
+### 12. Rendszerarchitektúra
+A tervezett architektúrában a hálózati adatok CSV vagy Parquet formában érkeznek. Az adatfeldolgozó modul pandas, NumPy és RobustScaler eszközökkel dolgozik. Ezután párhuzamosan futhat a Masked DAE és a NeuTraL AD PyTorchban. A kiértékelési modul a pontszámokat, küszöböket és metrikákat kezeli, végül a Streamlit felület jeleníti meg az eredményeket. Ez tervezett felépítés.
 
-### 13. Technológiák és indoklásuk
-A Python azért alkalmas, mert az egész folyamatot egy nyelven tartom. A pandas és a NumPy a táblás és numerikus műveletekhez kell. A Parquet hatékonyan tárolja a nagy flow-táblákat. A PyTorchot azért választottam, mert mindkét SSL modell ugyanazon a kereten megvalósítható. A scikit-learn csak skálázásra és metrikákra szolgál, nem Isolation Forest vagy hasonló detektorra. A Streamlit gyors elemzői felületet ad, a pytest a szerződéseket ellenőrzi, a GitHub pedig a verziókezelést.
+### 13. Technológiai döntések
+A Pythont az egységes fejlesztés miatt választottam. A pandas és a NumPy az adatfeldolgozáshoz kell. A PyTorch az egyedi neurális modellekhez. A scikit-learn csak skálázásra és metrikákra szolgál, nem klasszikus anomáliadetektorokra. A Parquet hatékony tárolást ad. A Streamlit gyors elemzőfelületet, a pytest automatikus teszteket, a GitHub pedig verziókezelést biztosít.
 
-### 14. Tényleges felületi vázlat
-A tervezett felületen oldalsávból választom az adatkészletet, az előfeldolgozást, a modellfuttatást és a riasztásokat. A fő nézeten látom a betöltött fájlt, a pontszámtáblát, a szűrést és a rövid összefoglaló metrikákat. Ezt egy számpéldán mutatom be. A Streamlit alkalmazást a 2. félévben készítem el.
+### 14. Az alkalmazás felületi terve
+A tervezett felületen négy fő nézetet készítek. Az adathalmaz nézeten töltöm be és előnézem az adatot. Az előfeldolgozás nézeten követem a tisztítást, a felosztást és a skálázást. A modellek nézeten futtatom és összehasonlítom a Masked DAE-t és a NeuTraL AD-t. Az anomáliák nézeten szűröm a listát és exportálom az eredményeket. Ez tervezett felület; az alkalmazás a 2. félévben készül el.
 
-### 15. Második féléves fejlesztési terv
-A következő félévben hat mérföldkő mentén dolgozom. Először beszerzem és auditálom az adatot, majd reprodukálható előfeldolgozást készítek. Ezután implementálom és tanítom a modelleket, lefuttatom a kísérleteket, majd integrálom az alkalmazást. Végül tesztelést és dokumentációt készítek. A lépések egymásra épülnek. Pontos naptári dátumokat most nem találok ki.
+### 15. A megvalósítás lépései
+A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
 
 ### 16. Kockázatok és összefoglalás
-A fő kockázatokat már most kezelem a tervben: az adatminőséget auditálással, a szivárgást független felosztással, a téves riasztásokat validációs küszöbbel, a gyenge általánosítást külön támadásértékeléssel, a számítást pedig méret- és időméréssel. A specifikáció és a technikai terv elkészült. A szintetikus POC a működési elvet igazolta. A teljes CIC-IDS2017 kísérlet és a felhasználói felület a 2. félév feladata. Köszönöm a figyelmet.
+A fő kockázatokat már a tervben kezelem: az adatminőséget ellenőrzéssel, a szivárgást elkülönített halmazokkal, a téves riasztásokat validációs küszöbbel, az erőforrásigényt méréssel, az ismeretlen támadásokat pedig általánosítási vizsgálattal. A projektem célja egy működő hálózati anomáliafelismerő alkalmazás, két önfelügyelt modell tudományos összehasonlításával. Győztest nem hirdetek előre. Köszönöm a figyelmet.
 
 ---
 
 ## B) Vészhelyzeti rövid változat
 
-1. Technikai tervet mutatok: adat, két SSL modell, ellenőrzés, architektúra.
-2. Témavezető: téma, kizárólagos SSL, IF kivezetése. CIC-t én választottam.
-3. Bemenet → feldolgozás → pontszám, lista, metrikák.
-4. Hat lépéses előfeldolgozás, leakage ellen.
-5. SSL: tanulójel az adatból; címke felosztáshoz/értékeléshez.
-6. Masked DAE: maszk → helyreállítás → hiba = pontszám.
-7. NeuTraL AD: tanult átalakítások → hasonlóság → pontszám.
-8. Két elv, nincs előre győztes.
-9. CIC flow jellemzők + RobustScaler csak train_normal-on.
-10. Számpélda a küszöbre; külön kalibrálás modelleként.
-11. train / val / test; AP, TPR, FPR, AUROC.
-12. Moduláris tervezett architektúra + mentett artefaktok.
-13. Python/PyTorch stack indoklással.
-14. Tervezett UI képernyővázlat.
-15. M1–M6 függőségekkel.
-16. Kockázatok + állapot + köszönés.
+1. Kezdeti technikai javaslat: adat, két SSL modell, ellenőrzés, alkalmazás.
+2. P1 → SSL-szűkítés → technikai választás → részletes terv; CIC-t én választottam.
+3. Funkcionális és nem-funkcionális követelmények → megoldások.
+4. CIC flow-példa + tisztítás / felosztás / skálázás; címke nem bemenet.
+5. SSL: tanulási cél az adatból; címke felosztáshoz/értékeléshez.
+6. Masked DAE felépítés: maszk → enkóder → dekóder → hiba.
+7. MSE = 2 számpélda; tanítás vs. következtetés.
+8. NeuTraL AD: tanult átalakítások + közös kódoló.
+9. NeuTraL példa: összehasonlítás; pontszámok külön eseményekre.
+10. train / val / test; Recall, FPR, AUROC, AP; külön küszöb.
+11. Három réteg: adatkezelés, gépi tanulás, megjelenítés.
+12. Tervezett moduláris architektúra.
+13. Python / PyTorch / Streamlit stack indoklással.
+14. Négy tervezett UI képernyő.
+15. Négy második féléves lépés; M1–M6 a roadmapben.
+16. Kockázatok + cél + köszönés.

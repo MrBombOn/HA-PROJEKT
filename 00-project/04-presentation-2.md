@@ -4,8 +4,7 @@ text-scale: 76%
 h1-scale: 84%
 h2-scale: 78%
 h3-scale: 78%
-table-scale: 68%
-code-scale: 72%
+table-scale: 70%
 quote-scale: 78%
 math-scale: 82%
 ---
@@ -13,706 +12,342 @@ math-scale: 82%
 <!-- @slide 01 Címdia -->
 <!-- @slide-theme slate cyan zinc -->
 <!-- @set-align center -->
-<!-- @set-width 88% -->
+<!-- @set-width 90% -->
 
 <!-- @space -->
+<!-- @space -->
 
-# Hálózati anomáliák felismerése önfelügyelt gépi tanulással
+# Hálózati anomáliák felismerése
+# önfelügyelt gépi tanulással
 
 <!-- @gap 2 -->
 
-**Kezdeti technikai javaslat — Presentation 2**
+![separator](assets/presentation-2/slide-01-separator.svg)
 
-<!-- @gap 1 -->
+<!-- @gap 2 -->
 
-Horváth Ádám (`DJLZI4`) · Projekt: **2026-ST-02**  
-Témavezető: Tamás STORCZ *(brief szerint)*
+### Kezdeti technikai javaslat
 
-<!-- @gap 1 -->
+<!-- @gap 2 -->
 
-1. prezentáció leadva: **2026-10-21** · Ma: a technikai megvalósítás terve
+Horváth Ádám · `DJLZI4`
+
+**2026-ST-02**
+
+Témavezető: Tamás STORCZ *(projektbrief szerint)*
 
 <!-- @space -->
 
+
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a technikai megvalósítás tervét mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett rendszer.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás
-> **ÁTVEZETÉS:** Először azt mutatom meg, mi változott az első előadás óta.
+> **1. ELMONDANDÓ SZÖVEG:** Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a kezdeti technikai javaslatomat mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett alkalmazás.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás
+> **3. ÁTVEZETÉS:** Először azt mutatom meg, hogyan jutottam el a funkcionális tervtől a technikai megvalósításig.
 
 ---
 
-<!-- @slide 02 Változások -->
+<!-- @slide 02 Fejlődés -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/CD/CD/CD collapse -->
 <!-- @set-align left -->
 
-## Változások az első előadás óta
+## A funkcionális tervtől a technikai megvalósításig
 
-***
+![Négy lépéses fejlődés](assets/presentation-2/slide-02-timeline.svg)
 
-<!-- @contain -->
-<!-- @set-align center -->
+Két önfelügyelt modell összehasonlítása passzív hálózati elemzéshez.
 
-<!-- @scale 82% -->
+<!-- @note -->
+> **1. ELMONDANDÓ SZÖVEG:** Az első prezentációmban a problémát, a célokat és a funkciókat mutattam be. A témavezetői visszajelzés után a projekt kizárólag önfelügyelt módszerekre szűkült. Ezután modelleket, adatokat és technológiákat választottam. Most a részletes megvalósítási és kiértékelési tervet mutatom be. A CIC-IDS2017-et én választottam primer benchmarknak; ez nem témavezetői jóváhagyásként szerepel.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Isolation Forest — klasszikus fa-alapú detektor, kizárva
+> **3. ÁTVEZETÉS:** Nézzük, hogyan kapcsolódnak a követelmények a tervezett megoldásokhoz.
 
-| Korábbi terv | Jelenlegi terv |
+---
+
+<!-- @slide 03 Követelmények -->
+<!-- @slide-theme slate cyan zinc -->
+<!-- @set-align left -->
+
+## Követelmények és megvalósításuk
+
+| Követelmény | Tervezett megoldás |
 | --- | --- |
-| Isolation Forest is | Csak önfelügyelt modellek |
-| Általános funkcionális kép | Konkrét adat- és modellterv |
+| **Funkcionális** | |
+| Adatfeldolgozás | Automatikus ellenőrzés és tisztítás |
+| Anomáliafelismerés | Két önfelügyelt modell |
+| Összehasonlítás | Egységes mérési módszer |
+| **Nem-funkcionális** | |
+| Megbízhatóság | Automatizált tesztek és adatellenőrzés |
+| Reprodukálhatóság | Mentett konfigurációk |
+| Erőforrás-hatékonyság | Kötegelt adatfeldolgozás |
 
-***
-
-<!-- @bg emerald-950/30 -->
-<!-- @set-align left -->
-
-### Témavezetői döntések
-
-- Elfogadott projekt téma
-- Kizárólagos önfelügyelt tanulás
-- Isolation Forest eltávolítása
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Saját technikai döntéseim
-
-- **CIC-IDS2017** primer benchmark
-- Masked DAE + NeuTraL AD
-- Teljes technikai megvalósítási terv
+Eredmények bemutatása és exportja a tervezett felületen.
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Az első előadás óta a témavezető három döntést rögzített: a projekt témája elfogadott, a rendszer kizárólag önfelügyelt tanulással dolgozik, és az Isolation Forest kikerült. A CIC-IDS2017 adathalmazt én választottam primer benchmarknak. Emellett én választottam a két SSL módszert, a Masked DAE-t és a NeuTraL AD-t, és ehhez készítettem el a technikai megvalósítási tervet.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Isolation Forest — klasszikus fa-alapú anomáliadetektor · CIC-IDS2017 — nyilvános hálózati forgalmi adathalmaz
-> **ÁTVEZETÉS:** Nézzük az aktualizált specifikáció bemenetét, feldolgozását és kimenetét.
+> **1. ELMONDANDÓ SZÖVEG:** A funkcionális oldalon automatikus adatellenőrzést és tisztítást tervezek, két önfelügyelt modellel végzek anomáliafelismerést, és egységes mérési módszerrel hasonlítom össze őket. A nem-funkcionális oldalon automatizált tesztekkel növeltem a megbízhatóságot, mentett konfigurációkkal a reprodukálhatóságot, és kötegelt feldolgozással az erőforrás-hatékonyságot. Az eredményeket a felületen mutatom be és exportálom.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · POC — Proof of Concept — működési elvet igazoló prototípus
+> **3. ÁTVEZETÉS:** Most az adathalmazt és az előfeldolgozást mutatom meg.
 
 ---
 
-<!-- @slide 03 Specifikáció -->
-<!-- @slide-theme slate cyan zinc -->
-<!-- @layout AAA/BCD/BCD/BCD collapse -->
-<!-- @set-align left -->
-
-## Aktualizált specifikáció
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Bemenet
-
-- CSV / Parquet flow-tábla
-- Numerikus forgalmi jellemzők
-- Címkeoszlop a felosztáshoz
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Feldolgozás
-
-- Ellenőrzés és tisztítás
-- Normal-only tanítás
-- Két betanított SSL modell
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Kimenet
-
-- Anomáliapontszámok
-- Megjelölt események
-- Összehasonlító metrikák
-- Exportálható eredmények
-
-<!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A specifikációm szerint a rendszer CSV vagy Parquet formátumú flow-adatot kap. A feldolgozás során ellenőrzöm és tisztítom az adatot, csak normál mintákon tanítok, majd két SSL modellt futtatok. A kimenet soronkénti anomáliapontszám, megjelölt eseménylista, összehasonlító metrikák és exportálható eredmény. A rendszer passzív: nem blokkol forgalmat.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** FR — Functional Requirement — funkcionális követelmény · NFR — Non-Functional Requirement — nem-funkcionális követelmény · Parquet — oszlopalapú táblázatos fájlformátum
-> **ÁTVEZETÉS:** Most a konkrét adatfeldolgozási lépéseket mutatom meg.
-
----
-
-<!-- @slide 04 Adatfeldolgozás -->
+<!-- @slide 04 Adathalmaz -->
 <!-- @slide-theme slate cyan zinc -->
 <!-- @layout AA/BB/BB/CC/CC collapse -->
 <!-- @set-align left -->
 
-## Technikai adatfeldolgozási folyamat
+## Adathalmaz és előfeldolgozás
 
 ***
 
 <!-- @contain -->
 <!-- @set-align center -->
 
-<!-- @scale 82% -->
-```mermaid
-flowchart LR
-  A[Nyers adatok] --> B[Oszlopellenőrzés]
-  B --> C[Adattisztítás]
-  C --> D[Felosztás]
-  D --> E[Skálázás]
-  E --> F[Modellbemenet]
-```
+<!-- @scale 88% -->
+
+| Időtartam (µs) | Csomagok | Bájtok | Címke |
+| --- | --- | --- | --- |
+| 120 000 | 10 | 850 | <span style="color:#86EFAC">Normál</span> |
+| 155 000 | 12 | 1 020 | <span style="color:#86EFAC">Normál</span> |
+| 80 000 | 950 | 85 000 | <span style="color:#FCA5A5">Támadás</span> |
 
 ***
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
+<!-- @scale 92% -->
 
-- Hiányzó / érvénytelen értékek kezelése
-- Duplikátumok szűrése
-- Címke és azonosítók kizárása a modellbemenetből
-- Csak numerikus jellemzők maradnak
-- Skálázó `fit` csak a normál tanítóhalmazon
+![Előfeldolgozási lépések](assets/presentation-2/slide-04-pipeline.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Az adatokat hat lépésben dolgozom fel. Először ellenőrzöm az oszlopokat, majd tisztítom a hiányzó és érvénytelen értékeket. Ezután felosztom a halmazokat, és csak a normál tanítóadatból illesztem a skálázót. A címkéket és az azonosítókat, például IP-címet vagy időbélyeget, nem adom modellbemenetnek. Így csökkentem a szivárgás kockázatát, és csak a tényleges forgalmi jellemzők maradnak.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** Leakage — adatszivárgás a tanításba · RobustScaler — medián és IQR alapú skálázó · fit — paraméterillesztés a tanítóadaton
-> **ÁTVEZETÉS:** Ehhez meg kell érteni, mit jelent az önfelügyelt tanulás a gyakorlatban.
+> **1. ELMONDANDÓ SZÖVEG:** Primer adathalmaznak a CIC-IDS2017-et választottam. Egy hálózati flow egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség. A táblázatban egyszerűsített példasorokat mutatok. A címke a felosztáshoz és a kiértékeléshez kell, de nem kerül a modell bemenetébe. Az érvénytelen és duplikált sorokat tisztítom. A halmazokat szétválasztom, a RobustScaler paramétereit pedig csak a normális tanítóadatokon illesztem.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** CIC-IDS2017 — nyilvános hálózati forgalmi adathalmaz · RobustScaler — medián és IQR alapú skálázó
+> **3. ÁTVEZETÉS:** Nézzük, mit jelent az önfelügyelt tanulás ebben a projektben.
 
 ---
 
 <!-- @slide 05 SSL -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
 
-## Önfelügyelt tanulás
+## Önfelügyelt tanulás a projektben
 
-***
+<!-- @scale 88% -->
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Hálózati példa
-
-- Egy flow: időtartam, csomagszám, átlagos csomagméret
-- A modell a jellemzők közti összefüggést tanulja
-- A tanulójel az adatból keletkezik, nem támadáscímkéből
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Három irány röviden
-
-- **Felügyelt:** támadáscímkét jósol
-- **Klasszikus felügyelet nélküli:** sűrűség / izoláció
-- **Önfelügyelt (SSL):** saját feladat az adatból
-- Itt az SSL-t választom, mert a tanítási cél a forgalomból jön
+![SSL elágazás](assets/presentation-2/slide-05-ssl-branch.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a modell a saját adatából kap feladatot. Egy flow-nál például az időtartam, a csomagszám és az átlagos csomagméret összefüggéseiből tanulok. A benchmark címkéit a normál tanító- és validációs minták kiválasztásához, valamint a teszt kiértékeléséhez használom. A címke nem a SSL célfüggvényének jósolt kimenete.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Flow — hálózati kapcsolat összefoglalója · Label — címke a felosztáshoz és kiértékeléshez
-> **ÁTVEZETÉS:** Az első konkrét modellem a Masked Denoising Autoencoder.
+> **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
+> **3. ÁTVEZETÉS:** Az első módszer a Masked Denoising Autoencoder felépítése.
 
 ---
 
-<!-- @slide 06 Masked DAE -->
+<!-- @slide 06 Masked DAE felépítés -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/CD/CD/CD collapse -->
 <!-- @set-align left -->
 
-## Masked Denoising Autoencoder
+## Masked Denoising Autoencoder – Felépítés
 
-***
+*Maszkolt, zajmentesítő autoenkóder*
 
-<!-- @contain -->
-<!-- @set-align center -->
+<!-- @scale 90% -->
 
-<!-- @scale 78% -->
-```mermaid
-flowchart LR
-  A[Eredeti] --> B[Maszk / zaj]
-  B --> C[Enkóder]
-  C --> D[Belső rep.]
-  D --> E[Dekóder]
-  E --> F[Helyreállítás]
-```
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Számpélda
-
-| | Értékek |
-| --- | --- |
-| Eredeti | `[12, 80, 34]` |
-| Korrumpált | `[12, 0, 34]` |
-| Helyreállított | `[13, 78, 33]` |
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Tanítás vs következtetés
-
-- Tanítás: rontott bemenet, tiszta cél
-- Következtetés: tiszta bemenet
-- Pontszám: helyreállítási hiba
-- Teljes vektor visszaállítása
+![Masked DAE háló](assets/presentation-2/slide-06-dae-architecture.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Az első modellként egy Masked Denoising Autoencodert választottam. A tanítás során a normális hálózati adatok bizonyos értékeit szándékosan eltakarom vagy módosítom. A modell megtanulja helyreállítani az eredeti adatokat. Ehhez először egy belső leírást készít a bemenetről, majd ebből próbálja visszaállítani az eredeti értékeket. A tanítás után már teljes adatokat adok a modellnek. Egy számpéldán mutatom be a helyreállítást: ha a helyreállított és az eredeti adat között nagy az eltérés, az eseményt gyanúsként jelölhetem meg. A hibát átlagos négyzetes hibával mérem.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** AE — Autoencoder — automatikus kódoló · Masked DAE — Masked Denoising Autoencoder — maszkolt zajálló autoencoder · MSE — Mean Squared Error — átlagos négyzetes hiba · Enkóder / Dekóder — tömörítő / visszaállító háló
-> **ÁTVEZETÉS:** A második modellem egészen más elven dolgozik.
+> **1. ELMONDANDÓ SZÖVEG:** A Masked DAE egy maszkolt, zajmentesítő autoenkóder. A dián a működési elvet mutatom: a bemenet egy része maszkolt, az enkóder tömör belső reprezentációt készít, a dekóder pedig helyreállítja az eredeti adatokat. A helyreállítási hibából anomáliapontszámot számolok. A neuronok száma a dián csak az elvet szemlélteti, nem a végleges hiperparamétereket.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** DAE — Denoising Autoencoder — zajmentesítő autoenkóder · Masked DAE — Masked Denoising Autoencoder — maszkolt zajmentesítő autoenkóder
+> **3. ÁTVEZETÉS:** Nézzük ugyanezt számpéldával.
 
 ---
 
-<!-- @slide 07 NeuTraL AD -->
+<!-- @slide 07 Masked DAE működés -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/CD/CD/CD collapse -->
 <!-- @set-align left -->
 
-## NeuTraL AD
+## Masked DAE – Működés számpéldával
 
-***
+*Tanulás az adatok helyreállításával*
 
-<!-- @contain -->
-<!-- @set-align center -->
+<!-- @scale 86% -->
 
-<!-- @scale 78% -->
-```mermaid
-flowchart LR
-  A[Eredeti x] --> B[Tanult átalakítások]
-  B --> C[Közös enkóder]
-  C --> D[Reprezentációk]
-  D --> E[Hasonlóság]
-  E --> F[Pontszám]
-```
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Nézetek
-
-| Nézet | Vektor |
-| --- | --- |
-| Eredeti | `[0.2, 0.8]` |
-| Átalakítás 1 | `[0.3, 0.7]` |
-| Átalakítás 2 | `[0.1, 0.9]` |
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Működési elv
-
-- Több tanulható átalakítás
-- Közös neurális kódoló
-- Eredeti és változatok összevetése
-- Pontszám a hasonlóságokból
-- Nem rekonstrukciós modell
+![DAE számpélda MSE=2](assets/presentation-2/slide-07-dae-numeric.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A második modellként a NeuTraL AD módszert választottam. Az eredeti flow-adatból több tanulható átalakítást készítek, majd egy közös enkóderrel belső reprezentációkat számolok. A modell azt tanulja meg, hogy az eredeti minta és a saját átalakításai hasonlóak maradjanak, miközben a különböző átalakítások megkülönböztethetők legyenek. Egy számpéldán mutatom be a nézeteket. Ha egy új esemény megsérti ezt a viszonyrendszert, magas anomáliapontszámot kap. Ez nem támadáscímkéken tanuló osztályozó, és nem autoencoderes helyreállítás.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség · Cosine similarity — koszinusz-hasonlóság
-> **ÁTVEZETÉS:** Nézzük meg, miért pont ezt a két módszert hasonlítom össze.
+> **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** MSE — Mean Squared Error — átlagos négyzetes hiba · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
+> **3. ÁTVEZETÉS:** A második módszer a NeuTraL AD felépítése.
 
 ---
 
-<!-- @slide 08 Modellválasztás -->
+<!-- @slide 08 NeuTraL felépítés -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AB/CC collapse -->
 <!-- @set-align left -->
 
-## Modellválasztás és összehasonlítás
+## NeuTraL AD – Felépítés
 
-***
+*Neural Transformation Learning for Anomaly Detection*
 
-<!-- @contain -->
-<!-- @set-align center -->
+<!-- @scale 90% -->
 
-<!-- @scale 80% -->
-
-| Szempont | Masked DAE | NeuTraL AD |
-| --- | --- | --- |
-| Tanulási cél | helyreállítás | átalakítás + hasonlóság |
-| Pontszám | rekonstrukciós hiba | kontrasztív pontszám |
-| Magyarázhatóság | jellemzőnkénti eltérés | geometriai illeszkedés |
-| Várható költség | közepes | közepes–magasabb |
-| Fő korlát | maszkérzékenység | több nézet tanítása |
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Összehasonlítási szabály
-
-- Két eltérő SSL-elv, azonos adat és szabályok
-- Nincs előre győztes; a mérés dönt
-- Bonyolultabb architektúrát nem választok automatikusan
+![NeuTraL AD elágazás](assets/presentation-2/slide-08-neutral-branch.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A Masked DAE-t azért választottam, mert a helyreállítási hiba közvetlenül értelmezhető. A NeuTraL AD-t azért, mert tanult átalakításokkal, címke nélküli összehasonlítással dolgozik. A két megközelítést ugyanazon az adaton és ugyanazokkal a szabályokkal fogom összehasonlítani. Nem hirdetek előre győztest. A várható tulajdonságokat a szakirodalmi áttekintés alapján rögzítettem; a tényleges sorrendet csak a 2. féléves mérések dönthetik el.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · POC — Proof of Concept — működési elvet igazoló prototípus
-> **ÁTVEZETÉS:** Most a konkrét adathalmazt és a skálázást mutatom meg.
+> **1. ELMONDANDÓ SZÖVEG:** A NeuTraL AD az eredeti adatból több tanult átalakítást készít. Az eredeti és az átalakított változatok ugyanazon a közös kódolón mennek át. A modell a belső reprezentációkat hasonlítja össze. Ez nem helyreállító autoenkóder, és nem támadáscímkéken tanuló osztályozó. A szokatlan minták magasabb pontszámot kaphatnak.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség
+> **3. ÁTVEZETÉS:** Nézzük a működést egy számpéldán.
 
 ---
 
-<!-- @slide 09 CIC-IDS2017 -->
+<!-- @slide 09 NeuTraL működés -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/CD/CD/CD collapse -->
 <!-- @set-align left -->
 
-## CIC-IDS2017 és konkrét adatok
+## NeuTraL AD – Működés példával
 
-***
+*Tanulás az adatok összehasonlításával*
 
-<!-- @contain -->
-<!-- @set-align center -->
-
-<!-- @scale 68% -->
-
-| Jellemző | Példa | Egység |
-| --- | --- | --- |
-| Flow Duration | `120000` | µs |
-| Total Packets | `48` | db |
-| Total Bytes | `3200` | B |
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Modellbemenet
-
-- Numerikus jellemzők
-- Címke: felosztás / kiértékelés
-- IP, Flow ID, Timestamp: kizárva
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Skálázás
-
-- **RobustScaler**
-- Paraméterek csak `train_normal`-on
-- Ismert adatkorlátok dokumentálva
+![NeuTraL számpélda](assets/presentation-2/slide-09-neutral-numeric.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Primer benchmarknak a CIC-IDS2017 adathalmazt választottam. Egy sor egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség és átlagos csomagméret. A modellbe csak a numerikus jellemzők mennek be. A címkét a felosztáshoz és a kiértékeléshez használom. A skálázást RobustScalerrel végzem, és a paramétereket csak a normál tanítóhalmazon illesztem. Az adathalmaz ismert korlátait dokumentálom; a javított kiadás szakmai javaslat, nem külön témavezetői jóváhagyás.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** CIC-IDS2017 — nyilvános IDS benchmark adathalmaz · RobustScaler — medián/IQR skálázó · Feature — bemeneti jellemző
-> **ÁTVEZETÉS:** A pontszámból döntési küszöböt kell képeznem.
+> **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség
+> **3. ÁTVEZETÉS:** Most a két modell összehasonlítását és a kiértékelést mutatom meg.
 
 ---
 
-<!-- @slide 10 Pontszám és küszöb -->
+<!-- @slide 10 Összehasonlítás -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BB/BB/CD/CD/CD collapse -->
 <!-- @set-align left -->
 
-## Anomáliapontszám és küszöbérték
+## Modellek összehasonlítása és kiértékelése
 
-***
+![Kiértékelési folyamat](assets/presentation-2/slide-10-evaluation.svg)
 
-<!-- @contain -->
-<!-- @set-align center -->
-
-<!-- @scale 84% -->
-
-| Esemény | Pontszám | Küszöb `0.50` | Döntés |
-| --- | --- | --- | --- |
-| A | `0.12` | alatt | normál |
-| B | `0.24` | alatt | normál |
-| C | `0.83` | felett | **megjelölve** |
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Kétféle pontszám
-
-- DAE: helyreállítási hiba
-- NeuTraL: kontrasztív pontszám
-- Külön skála → külön küszöb
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Kalibrálás
-
-- Küszöb: külön `val_normal`
-- Tervezett cél-FPR a validáción
-- Mért FPR a független teszten
-- A pontszám nem valószínűség
+Modellenként külön küszöbérték, közös mérési módszertan.
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Mindkét modellhez saját anomáliapontszámot számolok. A Masked DAE-nél a helyreállítási hiba, a NeuTraL AD-nél a kontrasztív pontszám a döntés alapja. A két skála különböző, ezért mindkét modellhez külön küszöböt kalibrálok a normál validációs mintákon. Egy számpéldán mutatom be: az A és B esemény a 0.50-es küszöb alatt marad, a C felette van, ezért megjelölöm. A pontszám nem támadási valószínűség. A cél-FPR a validációs beállítás, a mért FPR pedig a teszthalmazon derül ki.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** FPR — False Positive Rate — téves pozitív arány · Threshold — küszöbérték · val_normal — külön normál validációs halmaz
-> **ÁTVEZETÉS:** Nézzük, hogyan ellenőrzöm tudományosan a teljesítményt.
+> **1. ELMONDANDÓ SZÖVEG:** Mindkét modellt a tanítóhalmazon tanítom, a validációs halmazon kalibrálom a küszöböt, és a független teszthalmazon értékelem. A Recall azt mutatja, mennyi támadást ismerek fel. Az FPR azt, mennyi normális eseményt jelölök meg tévesen; a nevező a tényleges normál minták száma. Az AUROC és az AP a szeparációt és a rangsorolást méri; az AP nem azonos a trapéz PR-AUC-val. A teljesítmény az időt és az erőforrást nézi. Modellenként külön küszöböt használok, de közös a mérési módszertan.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** TPR — True Positive Rate — valódi pozitív arány · FPR — False Positive Rate — téves pozitív arány · AUROC — Area Under the ROC Curve — az ROC-görbe alatti terület · AP — Average Precision — a precision–recall kapcsolat összefoglaló mérőszáma
+> **3. ÁTVEZETÉS:** Nézzük az alkalmazás technikai rétegeit.
 
 ---
 
-<!-- @slide 11 Kiértékelés -->
+<!-- @slide 11 Rétegek -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AAA/BCD/BCD/BCD collapse -->
 <!-- @set-align left -->
 
-## Tudományos kiértékelés
+## Az alkalmazás technikai felépítése
 
-***
+![Három réteg](assets/presentation-2/slide-11-layers.svg)
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Adatszerepek
-
-- **Tanítóhalmaz** → modelltanítás
-- **Validáció** → küszöbkalibrálás
-- **Független teszt** → végső mérés
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Metrikák
-
-- Recall / TPR
-- FPR
-- AUROC
-- Average Precision
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Szabályok
-
-- Teszt ≠ hangolás
-- Accuracy kevés
-- AP ≠ trapéz PR-AUC
-- Időalapú split tervezett
+Elkülönített, önállóan fejleszthető és tesztelhető rétegek. · Python · GitHub · pytest
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A tanítóhalmazon tanítom a modelleket, a validációs halmazon állítom a küszöböt, és a független teszthalmazon mérek. Ha például 100 támadásból 80-at találok meg, a recall 80 százalék. Emellett nézem a téves pozitív arányt, az AUROC-ot és az Average Precisiont. Az accuracy önmagában félrevezető lehet ritka támadásnál. A teszthalmaz nem befolyásolhatja a modellválasztást vagy a küszöbkalibrálást.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** TPR — True Positive Rate — valódi pozitív arány · AP — Average Precision — átlagos precision · AUROC — Area Under ROC Curve — ROC-görbe alatti terület · PR-AUC — Precision–Recall AUC — PR-görbe alatti terület
-> **ÁTVEZETÉS:** Most a moduláris rendszerarchitektúrát mutatom meg.
+> **1. ELMONDANDÓ SZÖVEG:** Három rétegre bontom az alkalmazást. Az adatkezelési réteg betölti, ellenőrzi, tisztítja és skálázza az adatot. A gépi tanulási réteg tanít, felismer és kiértékel. A megjelenítési réteg az eredményeket, a szűrést és az exportot adja. A rétegek elkülönítettek, ezért külön fejleszthetők és tesztelhetők.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatizált tesztkeretrendszer
+> **3. ÁTVEZETÉS:** Most a moduláris rendszerarchitektúrát mutatom meg.
 
 ---
 
 <!-- @slide 12 Architektúra -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AB/CC collapse -->
 <!-- @set-align left -->
 
-## Moduláris rendszerarchitektúra
+## Rendszerarchitektúra
 
-***
+*Tervezett*
 
-<!-- @contain -->
-<!-- @set-align center -->
-
-<!-- @scale 70% -->
-```mermaid
-flowchart LR
-  A[CSV/Parquet] --> B[Validáció]
-  B --> C[Preprocess]
-  C --> D[Masked DAE]
-  C --> E[NeuTraL AD]
-  D --> F[Score / küszöb]
-  E --> F
-  F --> G[Streamlit UI]
-```
-
-***
-
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Mentett artefaktok · **TERVEZETT**
-
-- Előfeldolgozási konfiguráció
-- Modellparaméterek (PyTorch)
-- Kalibrált küszöbök
-- Tanítás ≠ következtetés
-- Eredményexport
+![Rendszerarchitektúra](assets/presentation-2/slide-12-architecture.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A tervezett rendszer moduláris. Az adatok CSV vagy Parquet tárból jönnek, majd validálom és előkészítem őket. Ezután párhuzamosan futtatható a két PyTorch modell. A pontszámokat, küszöböket és metrikákat külön kiértékelő modul kezeli, végül a Streamlit felületen jelennek meg az eredmények. Elmentem az előfeldolgozási konfigurációt, a modellparamétereket és a kalibrált küszöböket. A tanítás és a következtetés felelősségét szétválasztom.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · PyTorch — mélytanuló keretrendszer · Streamlit — Python webes felületkészítő
-> **ÁTVEZETÉS:** Nézzük, milyen technológiákat és miért választottam.
+> **1. ELMONDANDÓ SZÖVEG:** A tervezett architektúrában a hálózati adatok CSV vagy Parquet formában érkeznek. Az adatfeldolgozó modul pandas, NumPy és RobustScaler eszközökkel dolgozik. Ezután párhuzamosan futhat a Masked DAE és a NeuTraL AD PyTorchban. A kiértékelési modul a pontszámokat, küszöböket és metrikákat kezeli, végül a Streamlit felület jeleníti meg az eredményeket. Ez tervezett felépítés.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · PyTorch — mélytanuló keretrendszer
+> **3. ÁTVEZETÉS:** Nézzük a technológiai döntéseket.
 
 ---
 
 <!-- @slide 13 Technológiák -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
 
-## Technológiák és indoklásuk
+## Technológiai döntések
 
-***
+| Technológia | Feladata és előnye |
+| --- | --- |
+| **Python** | Egységes fejlesztési környezet |
+| **pandas / NumPy** | Hatékony adatfeldolgozás |
+| **PyTorch** | Egyedi neurális hálózatok |
+| **scikit-learn** | Skálázás és kiértékelés |
+| **Parquet** | Hatékony adattárolás |
+| **Streamlit** | Egyszerű elemzőfelület |
+| **pytest** | Automatizált tesztelés |
+| **GitHub** | Verziókezelés és dokumentáció |
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Adat és tanulás
-
-- **Python** — egységes fő nyelv
-- **pandas / NumPy** — tábla- és tömbműveletek
-- **Parquet** — hatékony tárolás
-- **PyTorch** — mindkét SSL modell
-- **scikit-learn** — skálázás és metrikák
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Felület és minőség
-
-- **Streamlit** — gyors elemzői UI
-- **pytest** — automatikus tesztek
-- **GitHub** — verziókezelés
-- scikit-learn: **nem** klasszikus detektor
+Adatfeldolgozás → Modellek → Kiértékelés → Felület
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A Python azért alkalmas, mert az egész folyamatot egy nyelven tartom. A pandas és a NumPy a táblás és numerikus műveletekhez kell. A Parquet hatékonyan tárolja a nagy flow-táblákat. A PyTorchot azért választottam, mert mindkét SSL modell ugyanazon a kereten megvalósítható. A scikit-learn csak skálázásra és metrikákra szolgál, nem Isolation Forest vagy hasonló detektorra. A Streamlit gyors elemzői felületet ad, a pytest a szerződéseket ellenőrzi, a GitHub pedig a verziókezelést.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatikus tesztkeretrendszer · NumPy — numerikus tömbkönyvtár
-> **ÁTVEZETÉS:** Mutatom a tervezett felhasználói felület tényleges vázlatát.
+> **1. ELMONDANDÓ SZÖVEG:** A Pythont az egységes fejlesztés miatt választottam. A pandas és a NumPy az adatfeldolgozáshoz kell. A PyTorch az egyedi neurális modellekhez. A scikit-learn csak skálázásra és metrikákra szolgál, nem klasszikus anomáliadetektorokra. A Parquet hatékony tárolást ad. A Streamlit gyors elemzőfelületet, a pytest automatikus teszteket, a GitHub pedig verziókezelést biztosít.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatizált tesztkeretrendszer
+> **3. ÁTVEZETÉS:** Mutatom a tervezett felhasználói felület négy képernyőjét.
 
 ---
 
-<!-- @slide 14 Felületi vázlat -->
+<!-- @slide 14 Felület -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AB/CC collapse -->
 <!-- @set-align left -->
 
-## Tényleges felületi vázlat
+## Az alkalmazás felületi terve
 
-***
+<!-- @scale 82% -->
 
-<!-- @bg slate-950/40 -->
-<!-- @set-align left -->
+![Négy képernyős felületi vázlat](assets/presentation-2/slide-14-ui-wireframes.svg)
 
-### Menü
-
-- Adatkészlet
-- Előfeldolgozás
-- Modellek
-- Riasztások
-- Export
-
-***
-
-<!-- @bg cyan-950/25 -->
-<!-- @set-align left -->
-
-### TERVEZETT FELHASZNÁLÓI FELÜLET
-
-`CIC-IDS2017_sample.parquet` · 2 modell
-
-<!-- @scale 74% -->
-
-| ID | Pontszám | Jelölés |
-| --- | --- | --- |
-| 1042 | 0.83 | gyanús |
-| 1043 | 0.21 | normál |
-| 1044 | 0.77 | gyanús |
+Tervezett felhasználói felület · Streamlit
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A tervezett felületen oldalsávból választom az adatkészletet, az előfeldolgozást, a modellfuttatást és a riasztásokat. A fő nézeten látom a betöltött fájlt, a pontszámtáblát, a szűrést és a rövid összefoglaló metrikákat. Ezt egy számpéldán mutatom be. A Streamlit alkalmazást a 2. félévben készítem el.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · MVP — Minimum Viable Product — első használható változat · AP — Average Precision — átlagos precision
-> **ÁTVEZETÉS:** Nézzük a második féléves fejlesztési tervet.
+> **1. ELMONDANDÓ SZÖVEG:** A tervezett felületen négy fő nézetet készítek. Az adathalmaz nézeten töltöm be és előnézem az adatot. Az előfeldolgozás nézeten követem a tisztítást, a felosztást és a skálázást. A modellek nézeten futtatom és összehasonlítom a Masked DAE-t és a NeuTraL AD-t. Az anomáliák nézeten szűröm a listát és exportálom az eredményeket. Ez tervezett felület; az alkalmazás a 2. félévben készül el.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · Streamlit — gyors Python felületkészítő
+> **3. ÁTVEZETÉS:** Nézzük a második féléves megvalósítás lépéseit.
 
 ---
 
-<!-- @slide 15 Fejlesztési terv -->
+<!-- @slide 15 Megvalósítás -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
 
-## Második féléves fejlesztési terv
+## A megvalósítás lépései
 
-***
+*Második féléves terv*
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
-
-### Mérföldkövek
-
-1. **M1** Adatbeszerzés és audit
-2. **M2** Reprodukálható előfeldolgozás
-3. **M3** Modellimplementáció és tanítás
-4. **M4** Kísérletek és kiértékelés
-5. **M5** Alkalmazásintegráció
-6. **M6** Tesztelés és dokumentáció
-
-***
-
-<!-- @bg cyan-950/30 -->
-<!-- @set-align left -->
-
-### Függőségek
-
-- M2 ← M1
-- M3 ← M2
-- M4 ← M3
-- M5 ← M3 + M4
-- M6 ← M5
-- Nincs kitalált naptári határidő
+![Négy mérföldkő](assets/presentation-2/slide-15-roadmap.svg)
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A következő félévben hat mérföldkő mentén dolgozom. Először beszerzem és auditálom az adatot, majd reprodukálható előfeldolgozást készítek. Ezután implementálom és tanítom a modelleket, lefuttatom a kísérleteket, majd integrálom az alkalmazást. Végül tesztelést és dokumentációt készítek. A lépések egymásra épülnek. Pontos naptári dátumokat most nem találok ki.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** Milestone — mérföldkő · Roadmap — megvalósítási ütemterv
-> **ÁTVEZETÉS:** Zárásként a kockázatokat és az összefoglalót mondom el.
+> **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** POC — Proof of Concept — működési elvet igazoló prototípus
+> **3. ÁTVEZETÉS:** Zárásként a kockázatokat és a projekt célját foglalom össze.
 
 ---
 
 <!-- @slide 16 Kockázatok -->
 <!-- @slide-theme slate cyan zinc -->
-<!-- @layout AA/BC/BC/BC collapse -->
 <!-- @set-align left -->
 
 ## Kockázatok és összefoglalás
 
-***
+<!-- @scale 88% -->
 
-<!-- @bg rose-950/25 -->
-<!-- @set-align left -->
+![Kockázatok és kezelésük](assets/presentation-2/slide-16-risks.svg)
 
-### Kockázat → válasz
+<!-- @bg cyan-950/30 -->
+<!-- @set-align center -->
 
-- Adatminőség → audit és tisztítás
-- Szivárgás → független felosztás
-- Téves riasztás → validációs küszöb
-- Gyenge általánosítás → külön támadásértékelés
-- Számítás → méret- és időmérés
+### A projekt végső célja
 
-***
+Egy működő hálózati anomáliafelismerő alkalmazás, két önfelügyelt modell tudományos összehasonlításával.
 
-<!-- @bg slate-900/25 -->
-<!-- @set-align left -->
+<!-- @gap 1 -->
 
-### Állapot
-
-- Kész: specifikáció és technikai terv
-- Igazolva: szintetikus POC
-- Hátra: CIC-kísérlet és UI
-- Források: `docs/references.md`
+**Köszönöm a figyelmet!**
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A fő kockázatokat már most kezelem a tervben: az adatminőséget auditálással, a szivárgást független felosztással, a téves riasztásokat validációs küszöbbel, a gyenge általánosítást külön támadásértékeléssel, a számítást pedig méret- és időméréssel. A specifikáció és a technikai terv elkészült. A szintetikus POC a működési elvet igazolta. A teljes CIC-IDS2017 kísérlet és a felhasználói felület a 2. félév feladata. Köszönöm a figyelmet.
-> **FOGALMAK ÉS RÖVIDÍTÉSEK:** POC — Proof of Concept — működési elvet igazoló prototípus · FPR — False Positive Rate — téves pozitív arány
-> **ÁTVEZETÉS:** Várom a kérdéseket.
+> **1. ELMONDANDÓ SZÖVEG:** A fő kockázatokat már a tervben kezelem: az adatminőséget ellenőrzéssel, a szivárgást elkülönített halmazokkal, a téves riasztásokat validációs küszöbbel, az erőforrásigényt méréssel, az ismeretlen támadásokat pedig általánosítási vizsgálattal. A projektem célja egy működő hálózati anomáliafelismerő alkalmazás, két önfelügyelt modell tudományos összehasonlításával. Győztest nem hirdetek előre. Köszönöm a figyelmet.
+> **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** FPR — False Positive Rate — téves pozitív arány · SSL — Self-Supervised Learning — önfelügyelt tanulás
+> **3. ÁTVEZETÉS:** Várom a kérdéseket.

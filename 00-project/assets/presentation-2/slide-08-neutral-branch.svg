@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" viewBox="0 0 1240 570" role="img">
+<rect width="1240" height="570" fill="#151B26"/>
+
+  <rect x="470" y="20" width="300" height="60" rx="12" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+  <text x="620" y="56" text-anchor="middle" fill="#67E8F9" font-size="18" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Eredeti adat</text>
+<path d="M620 80 L190 130" stroke="#67E8F9" stroke-width="2" fill="none"/><rect x="80" y="130" width="220" height="70" rx="12" fill="#111827" stroke="#475569" stroke-width="2"/><text x="190" y="172" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">Változatlan</text><path d="M620 80 L470 130" stroke="#67E8F9" stroke-width="2" fill="none"/><rect x="360" y="130" width="220" height="70" rx="12" fill="#312E81" stroke="#818CF8" stroke-width="2"/><text x="470" y="172" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">Átalakítás 1</text><path d="M620 80 L750 130" stroke="#67E8F9" stroke-width="2" fill="none"/><rect x="640" y="130" width="220" height="70" rx="12" fill="#312E81" stroke="#818CF8" stroke-width="2"/><text x="750" y="172" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">Átalakítás 2</text><path d="M620 80 L1030 130" stroke="#67E8F9" stroke-width="2" fill="none"/><rect x="920" y="130" width="220" height="70" rx="12" fill="#312E81" stroke="#818CF8" stroke-width="2"/><text x="1030" y="172" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">Átalakítás 3</text>
+  <path d="M190 200 L620 250" stroke="#67E8F9" stroke-width="2" fill="none"/>
+  <path d="M470 200 L620 250" stroke="#67E8F9" stroke-width="2" fill="none"/>
+  <path d="M750 200 L620 250" stroke="#67E8F9" stroke-width="2" fill="none"/>
+  <path d="M1030 200 L620 250" stroke="#67E8F9" stroke-width="2" fill="none"/>
+  <rect x="470" y="250" width="300" height="60" rx="12" fill="#312E81" stroke="#818CF8" stroke-width="2"/>
+  <text x="620" y="286" text-anchor="middle" fill="#818CF8" font-size="17" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Közös kódoló</text>
+  <line x1="620" y1="310" x2="620" y2="340" stroke="#67E8F9" stroke-width="2"/>
+  <rect x="470" y="340" width="300" height="55" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+  <text x="620" y="374" text-anchor="middle" fill="#67E8F9" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Összehasonlítás</text>
+  <line x1="620" y1="395" x2="620" y2="425" stroke="#67E8F9" stroke-width="2"/>
+  <rect x="470" y="425" width="300" height="55" rx="12" fill="#222E3E" stroke="#67E8F9" stroke-width="2"/>
+  <text x="620" y="459" text-anchor="middle" fill="#E2E8F0" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Anomáliapontszám</text>
+
+
+  <text x="620" y="528" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">Az eredeti adatból több átalakított változat készül. · A modell összehasonlítja a belső reprezentációkat.</text>
+  <text x="620" y="556" text-anchor="middle" fill="#E2E8F0" font-size="15" font-family="Segoe UI,Arial,sans-serif">A szokatlan minták magasabb pontszámot kaphatnak.</text>
+
+</svg>

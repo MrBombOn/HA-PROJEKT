@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img">
+  <rect width="1280" height="620" fill="#151B26"/>
+
+  <!-- Screen 1 -->
+  <rect x="20" y="16" width="610" height="288" rx="14" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="16" width="610" height="42" rx="14" fill="#111827"/>
+  <rect x="20" y="42" width="610" height="16" fill="#111827"/>
+  <text x="40" y="44" fill="#67E8F9" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">1 · Adathalmaz</text>
+  <rect x="40" y="76" width="260" height="90" rx="10" fill="#111827" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="170" y="118" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Segoe UI,Arial,sans-serif">CSV / Parquet feltöltés</text>
+  <text x="170" y="140" text-anchor="middle" fill="#67E8F9" font-size="13" font-family="Segoe UI,Arial,sans-serif" font-weight="700">CIC-IDS2017</text>
+  <rect x="320" y="76" width="290" height="90" rx="10" fill="#111827" stroke="#475569"/>
+  <text x="340" y="100" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Oszlopáttekintés</text>
+  <text x="340" y="124" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">FlowDuration · TotPkts · TotBytes</text>
+  <text x="340" y="146" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">Label · Protocol · …</text>
+  <rect x="40" y="184" width="570" height="100" rx="10" fill="#111827" stroke="#475569"/>
+  <text x="56" y="208" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Előnézeti tábla</text>
+  <text x="56" y="236" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">120000 · 10 · 850 · Normál</text>
+  <text x="56" y="258" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">80000 · 950 · 85000 · Támadás</text>
+
+  <!-- Screen 2 -->
+  <rect x="650" y="16" width="610" height="288" rx="14" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+  <rect x="650" y="16" width="610" height="42" rx="14" fill="#111827"/>
+  <rect x="650" y="42" width="610" height="16" fill="#111827"/>
+  <text x="670" y="44" fill="#67E8F9" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">2 · Előfeldolgozás</text>
+  <rect x="670" y="76" width="270" height="44" rx="8" fill="#111827" stroke="#0891B2"/>
+  <text x="690" y="103" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Oszlopellenőrzés ✓</text>
+  <rect x="960" y="76" width="280" height="44" rx="8" fill="#111827" stroke="#0891B2"/>
+  <text x="980" y="103" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Adattisztítás ✓</text>
+  <rect x="670" y="134" width="270" height="44" rx="8" fill="#111827" stroke="#0891B2"/>
+  <text x="690" y="161" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Duplikációk kezelése ✓</text>
+  <rect x="960" y="134" width="280" height="44" rx="8" fill="#111827" stroke="#0891B2"/>
+  <text x="980" y="161" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Adathalmaz felosztása ✓</text>
+  <rect x="670" y="192" width="270" height="44" rx="8" fill="#111827" stroke="#0891B2"/>
+  <text x="690" y="219" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Skálázás (RobustScaler) ✓</text>
+  <rect x="960" y="192" width="280" height="90" rx="8" fill="#111827" stroke="#475569"/>
+  <text x="980" y="224" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Feldolgozási összefoglaló</text>
+  <text x="980" y="248" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">train / val / test kész</text>
+
+  <!-- Screen 3 -->
+  <rect x="20" y="320" width="610" height="280" rx="14" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="320" width="610" height="42" rx="14" fill="#111827"/>
+  <rect x="20" y="346" width="610" height="16" fill="#111827"/>
+  <text x="40" y="348" fill="#67E8F9" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">3 · Modellek</text>
+  <rect x="40" y="380" width="270" height="120" rx="10" fill="#111827" stroke="#0891B2" stroke-width="2"/>
+  <text x="60" y="412" fill="#67E8F9" font-size="15" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Masked DAE</text>
+  <text x="60" y="440" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Helyreállítási pontszám</text>
+  <rect x="60" y="456" width="110" height="28" rx="6" fill="#164E63" stroke="#0891B2"/>
+  <text x="115" y="475" text-anchor="middle" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">Futtatás</text>
+  <rect x="330" y="380" width="280" height="120" rx="10" fill="#111827" stroke="#818CF8" stroke-width="2"/>
+  <text x="350" y="412" fill="#818CF8" font-size="15" font-family="Segoe UI,Arial,sans-serif" font-weight="700">NeuTraL AD</text>
+  <text x="350" y="440" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Összehasonlító pontszám</text>
+  <rect x="350" y="456" width="110" height="28" rx="6" fill="#312E81" stroke="#818CF8"/>
+  <text x="405" y="475" text-anchor="middle" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">Futtatás</text>
+  <rect x="40" y="516" width="570" height="64" rx="10" fill="#111827" stroke="#475569"/>
+  <text x="60" y="544" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Összehasonlító diagramhely · nincs kitalált eredmény</text>
+  <text x="60" y="566" fill="#E2E8F0" font-size="12" font-family="Segoe UI,Arial,sans-serif">Recall · FPR · AUROC / AP · futási idő</text>
+
+  <!-- Screen 4 -->
+  <rect x="650" y="320" width="610" height="280" rx="14" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+  <rect x="650" y="320" width="610" height="42" rx="14" fill="#111827"/>
+  <rect x="650" y="346" width="610" height="16" fill="#111827"/>
+  <text x="670" y="348" fill="#67E8F9" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="700">4 · Anomáliák</text>
+  <rect x="670" y="380" width="360" height="36" rx="8" fill="#111827" stroke="#475569"/>
+  <text x="690" y="403" fill="#94A3B8" font-size="13" font-family="Segoe UI,Arial,sans-serif">Keresés / szűrés…</text>
+  <rect x="1045" y="380" width="195" height="36" rx="8" fill="#164E63" stroke="#0891B2"/>
+  <text x="1142" y="403" text-anchor="middle" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Export</text>
+  <rect x="670" y="432" width="570" height="148" rx="10" fill="#111827" stroke="#475569"/>
+  <text x="690" y="460" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Eseménylista · Anomáliapontszám</text>
+  <text x="690" y="492" fill="#E2E8F0" font-size="14" font-family="Segoe UI,Arial,sans-serif">Flow-01 · 0,94</text>
+  <text x="690" y="520" fill="#E2E8F0" font-size="14" font-family="Segoe UI,Arial,sans-serif">Flow-02 · 0,87</text>
+  <text x="690" y="548" fill="#E2E8F0" font-size="14" font-family="Segoe UI,Arial,sans-serif">Flow-03 · 0,76</text>
+</svg>
