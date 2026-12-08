@@ -20,19 +20,19 @@ A funkcionális oldalon automatikus adatellenőrzést és tisztítást tervezek,
 Primer adathalmaznak a CIC-IDS2017-et választottam. Egy hálózati flow egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség. A táblázatban egyszerűsített példasorokat mutatok. A címke a felosztáshoz és a kiértékeléshez kell, de nem kerül a modell bemenetébe. Az érvénytelen és duplikált sorokat tisztítom. A halmazokat szétválasztom, a RobustScaler paramétereit pedig csak a normális tanítóadatokon illesztem.
 
 ### 05. Önfelügyelt tanulás a projektben
-Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
+Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de az SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
 
 ### 06. Masked Denoising Autoencoder – Felépítés
 A Masked DAE egy maszkolt, zajmentesítő autoenkóder. A dián a működési elvet mutatom: a bemenet egy része maszkolt, az enkóder tömör belső reprezentációt készít, a dekóder pedig helyreállítja az eredeti adatokat. A helyreállítási hibából anomáliapontszámot számolok. A neuronok száma a dián csak az elvet szemlélteti, nem a végleges hiperparamétereket.
 
 ### 07. Masked DAE – Működés számpéldával
-Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
+Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Kiértékeléskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
 
 ### 08. NeuTraL AD – Felépítés
 A NeuTraL AD az eredeti adatból több tanult átalakítást készít. Az eredeti és az átalakított változatok ugyanazon a közös kódolón mennek át. A modell a belső reprezentációkat hasonlítja össze. Ez nem helyreállító autoenkóder, és nem támadáscímkéken tanuló osztályozó. A szokatlan minták magasabb pontszámot kaphatnak.
 
 ### 09. NeuTraL AD – Működés példával
-Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
+Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A hasonlósági viszonyokat a közös kódoló reprezentációin vizsgálom.
 
 ### 10. Modellek összehasonlítása és kiértékelése
 Mindkét modellt a tanítóhalmazon tanítom, a validációs halmazon kalibrálom a küszöböt, és a független teszthalmazon értékelem. A Recall azt mutatja, mennyi támadást ismerek fel. Az FPR azt, mennyi normális eseményt jelölök meg tévesen; a nevező a tényleges normál minták száma. Az AUROC és az AP a szeparációt és a rangsorolást méri; az AP nem azonos a trapéz PR-AUC-val. A teljesítmény az időt és az erőforrást nézi. Modellenként külön küszöböt használok, de közös a mérési módszertan.
@@ -50,7 +50,7 @@ A Pythont az egységes fejlesztés miatt választottam. A pandas és a NumPy az 
 A tervezett felületen négy fő nézetet készítek. Az adathalmaz nézeten töltöm be és előnézem az adatot. Az előfeldolgozás nézeten követem a tisztítást, a felosztást és a skálázást. A modellek nézeten futtatom és összehasonlítom a Masked DAE-t és a NeuTraL AD-t. Az anomáliák nézeten szűröm a listát és exportálom az eredményeket. Ez tervezett felület; az alkalmazás a 2. félévben készül el.
 
 ### 15. A megvalósítás lépései
-A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
+A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. A részletes M1–M6 ütemterv a projekt roadmapjében szerepel.
 
 ### 16. Kockázatok és összefoglalás
 A fő kockázatokat már a tervben kezelem: az adatminőséget ellenőrzéssel, a szivárgást elkülönített halmazokkal, a téves riasztásokat validációs küszöbbel, az erőforrásigényt méréssel, az ismeretlen támadásokat pedig általánosítási vizsgálattal. A projektem célja egy működő hálózati anomáliafelismerő alkalmazás, két önfelügyelt modell tudományos összehasonlításával. Győztest nem hirdetek előre. Köszönöm a figyelmet.

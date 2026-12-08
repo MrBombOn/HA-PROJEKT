@@ -1,8 +1,10 @@
-# Prezentáció 2 — Mobil előadói jegyzetek (16 dia)
+# Prezentáció 2 — Mobil előadói jegyzetek
 
-> **Használat:** PowerMD Presenter Mode vagy ez a fájl telefonon. Csak három mező: ELMONDANDÓ SZÖVEG, FOGALMAK ÉS RÖVIDÍTÉSEK, ÁTVEZETÉS.
->
-> **Teljes szöveg:** [`complete-presentation-2-script.md`](complete-presentation-2-script.md) · **Tananyag:** [`presentation-2-training.md`](presentation-2-training.md)
+> **Kanonikus forrás:** [`presentation-2-mobile-notes.md`](presentation-2-mobile-notes.md)  
+> A PowerMD beágyazott `@note` blokkok ezzel a fájllal egyeznek.
+
+> Ez az egyetlen kanonikus notes fájl. A beágyazott PowerMD `@note` blokkok ezzel egyeznek.
+
 
 ---
 
@@ -40,7 +42,7 @@
 
 ## 05. dia — Önfelügyelt tanulás a projektben
 
-- **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
+- **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de az SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
 - **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
 - **3. ÁTVEZETÉS:** Az első módszer a Masked Denoising Autoencoder felépítése.
 
@@ -56,7 +58,7 @@
 
 ## 07. dia — Masked DAE – Működés számpéldával
 
-- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
+- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Kiértékeléskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
 - **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** MSE — Mean Squared Error — átlagos négyzetes hiba · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
 - **3. ÁTVEZETÉS:** A második módszer a NeuTraL AD felépítése.
 
@@ -72,7 +74,7 @@
 
 ## 09. dia — NeuTraL AD – Működés példával
 
-- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
+- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A hasonlósági viszonyokat a közös kódoló reprezentációin vizsgálom.
 - **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség
 - **3. ÁTVEZETÉS:** Most a két modell összehasonlítását és a kiértékelést mutatom meg.
 
@@ -120,7 +122,7 @@
 
 ## 15. dia — A megvalósítás lépései
 
-- **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
+- **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. A részletes M1–M6 ütemterv a projekt roadmapjében szerepel.
 - **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** POC — Proof of Concept — működési elvet igazoló prototípus
 - **3. ÁTVEZETÉS:** Zárásként a kockázatokat és a projekt célját foglalom össze.
 
