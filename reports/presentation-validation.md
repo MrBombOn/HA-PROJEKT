@@ -27,3 +27,11 @@ Jegyzetek a kivetített diákon **nem** látszanak (`notesOnAny: false`).
 
 PowerMD `/render` újraellenőrzés (1920×1080): `Rendered 16 slide(s), 0 issue(s), 0 warning(s)`.
 A slide SVG-k változatlanok; a `@note` blokkok az owner végleges szövegét tartalmazzák; a jegyzetek a kivetített diákon nem látszanak.
+
+
+## 2026-12-08 — owner notes validation round (PR #7)
+
+- Szövegazonosság: 16/16 verbatim (owner ↔ `@note` ↔ mobile notes).
+- PowerMD remote mobil viewportok 360×800 / 390×844 / 412×915: 16/16 spoken+glossary+transition, 0 horizontal overflow (böngészős párosítás; fizikai telefon nem).
+- Vizuális regresszió: SVG SHA = main@05bbe7f; render PNG hash = meglévő preview 16/16; 0 issue/0 warning.
+- Részletek: `reports/presentation-2-notes-validation.md`, időtartam: `reports/presentation-2-notes-duration.md`.

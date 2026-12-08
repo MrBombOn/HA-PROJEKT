@@ -1,0 +1,832 @@
+{
+  "play": "https://powermd.atomforge.eu/play?src=https%3A%2F%2Fraw.githubusercontent.com%2FMrBombOn%2FHA-PROJEKT%2Fcursor%2Fp2-owner-final-notes-082c%2F00-project%2F04-presentation-2.md",
+  "physical_phone": false,
+  "viewports": {
+    "360x800": {
+      "mode": "powermd_paired_remote_browser_viewport_resize",
+      "physical_phone": false,
+      "paired_remote": true,
+      "prev_control_present": true,
+      "slides": [
+        {
+          "slide": 1,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 2,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 3,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 4,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 5,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 6,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 7,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 8,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 9,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 10,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 11,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        }
+      ],
+      "summary": {
+        "spoken": 16,
+        "last": 16,
+        "fog": 16,
+        "atv": 16,
+        "overflow": 0,
+        "wrap_fail": 0
+      }
+    },
+    "390x844": {
+      "mode": "powermd_paired_remote_browser_viewport_resize",
+      "physical_phone": false,
+      "paired_remote": true,
+      "prev_control_present": true,
+      "slides": [
+        {
+          "slide": 1,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 2,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 3,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 4,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 5,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 6,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 7,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 8,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 9,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 10,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 11,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        }
+      ],
+      "summary": {
+        "spoken": 16,
+        "last": 16,
+        "fog": 16,
+        "atv": 16,
+        "overflow": 0,
+        "wrap_fail": 0
+      }
+    },
+    "412x915": {
+      "mode": "powermd_paired_remote_browser_viewport_resize",
+      "physical_phone": false,
+      "paired_remote": true,
+      "prev_control_present": true,
+      "slides": [
+        {
+          "slide": 1,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 2,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 3,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 4,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 5,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 6,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 7,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 8,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 9,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 10,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 11,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": true,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "spoken_found": true,
+          "last_spoken_reachable": true,
+          "glossary_heading": true,
+          "glossary_entry": true,
+          "transition_ok": true,
+          "horizontal_overflow": false,
+          "wrap_ok": true,
+          "focus": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        }
+      ],
+      "summary": {
+        "spoken": 16,
+        "last": 16,
+        "fog": 16,
+        "atv": 16,
+        "overflow": 0,
+        "wrap_fail": 0
+      }
+    }
+  },
+  "limitations": [],
+  "projected_notes_visible": {
+    "hasSziasztok": false,
+    "hasElmondando": false,
+    "hasFogalmak": false
+  },
+  "remote_url_present": true,
+  "paired_notes_visible": true,
+  "host_next": false,
+  "host_prev": true
+}

@@ -1,0 +1,91 @@
+{
+  "identical_slides": 16,
+  "issues": [],
+  "words": [
+    {
+      "slide": 1,
+      "words": 46
+    },
+    {
+      "slide": 2,
+      "words": 87
+    },
+    {
+      "slide": 3,
+      "words": 105
+    },
+    {
+      "slide": 4,
+      "words": 238
+    },
+    {
+      "slide": 5,
+      "words": 105
+    },
+    {
+      "slide": 6,
+      "words": 120
+    },
+    {
+      "slide": 7,
+      "words": 190
+    },
+    {
+      "slide": 8,
+      "words": 137
+    },
+    {
+      "slide": 9,
+      "words": 169
+    },
+    {
+      "slide": 10,
+      "words": 225
+    },
+    {
+      "slide": 11,
+      "words": 123
+    },
+    {
+      "slide": 12,
+      "words": 124
+    },
+    {
+      "slide": 13,
+      "words": 154
+    },
+    {
+      "slide": 14,
+      "words": 129
+    },
+    {
+      "slide": 15,
+      "words": 100
+    },
+    {
+      "slide": 16,
+      "words": 147
+    }
+  ],
+  "total_words": 2199,
+  "svg_same": true,
+  "svg_hashes": {
+    "slide-01.svg": "3212082f96b9fc63b64f7c66c6a9e125213175a3500933a74d17e73ac630b53b",
+    "slide-02.svg": "45967beaed34bb3517af2bcb993196e83e31a527924b3c97dc3520deac745a71",
+    "slide-03.svg": "73ffa824f8960e0045f1c0fc41cbf07c1cb61e71b4e7cc0f9f9193a839528a18",
+    "slide-04.svg": "7dbb4e9cc0f87759359dc024fad67389356379331539fb0f9c2ece12c5a4571f",
+    "slide-05.svg": "75e730347cacd1479f929cfffd8c55aaf41d67d64c441e03b0f2fdb2d9090496",
+    "slide-06.svg": "2710c6259b258538a45afccf98683256d9afc48d4e9209970706e4d38b51d4b4",
+    "slide-07.svg": "e5354b0549ce1da85e9360d1ecb75bfc4524e8775efd8e509a16c0621f81bdcc",
+    "slide-08.svg": "f8571dd072611cf3def7815adb7c6b17a6498d16d851a8cca86807356fd41927",
+    "slide-09.svg": "364556279510188949034890827a4a82e28f5999ddab4bf3192d7a18b288961b",
+    "slide-10.svg": "6c09c52b0ae2e03242c1834dd3a18d5152bd4269c2ad6bd4e45f331f3b1c8351",
+    "slide-11.svg": "577d6fe2b7ce03e7d37535a70e87e5eb2fbefa680151ab76ab949007bf18beef",
+    "slide-12.svg": "11bd51ab758e903bc0dca7bd8c993fbfcbe06dc4a6294fbb6d28d8d9fb8fbfbf",
+    "slide-13.svg": "a0e0f866bea9cb4c150db04fb42c52909cf079b3af63fb069a5bd285832a6ed5",
+    "slide-14.svg": "a1bf8858043ebdbc91060ff6158d8c4e5d9f2b25b9eed49ff9cd3a5e72471b2f",
+    "slide-15.svg": "c57e8d1d4bebc4ef8e05da14979a353bfe7b6c6151b4b6b761da03036c347ef0",
+    "slide-16.svg": "470457b5707caf11eb71577c83b8e86bdc2d82a345baf7b6a945e2219871a3bb"
+  },
+  "forbidden_hits": []
+}
