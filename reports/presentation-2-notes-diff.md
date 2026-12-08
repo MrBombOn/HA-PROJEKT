@@ -1,88 +1,88 @@
-# Presentation 2 — jegyzetváltozások (owner véglegesített szöveg)
+# Presentation 2 — jegyzetváltozások (owner rövid v2 = hivatalos)
 
-**Forrás:** owner véglegesített jegyzetek (`p1-p2-owner-final-notes.md`). A szöveg szó szerint beépítve; nem szerkesztve.
+**Új mérvadó szöveg:** `p1-p2-owner-notes-v2-short.md` (rövid).
+**Elvetett:** `p1-p2-owner-final-notes.md` (hosszú) — többé nem hivatalos.
 
-## Összefoglaló
+## Fő változások
 
-- Mind a 16 dia elmondandó szövege, fogalomlistája (és ahol van: átvezetése) lecserélődött az owner végleges változatára.
-- Az 01. és 16. dián **nincs ÁTVEZETÉS** (owner szerint).
-- A korábbi rövid, 3 mezős tömör jegyzetek helyett hosszabb, többbekezdéses előadói szöveg került be.
+- Minden dián **nincs ÁTVEZETÉS** (szándékos).
+- Szekciócímek: félkövér sorok `**ELMONDANDÓ SZÖVEG**` / `**FOGALMAK ÉS RÖVIDÍTÉSEK**` (kettőspont nélkül).
+- A szöveg rövidebb, beszélt hangvételű; a 04. dia listaelemei (`- ...`) megmaradtak.
+- **KÖVETKEZŐ DIÁK** (01–15): a jóváhagyott szövegen **kívüli** tartalék, mert a PowerMD remote natívan csak **1** következő diát mutat (`NEXT SLIDE`). Nincs natív „2 dia előrevetítés” beállítás/direktíva a docs szerint.
 
-## Diaonkénti eltérés (röviden)
+## Diaonként (röviden)
 
-### 01. Címdia
-- **Változás:** Új köszönés/bevezető; ML fogalom hozzáadva; nincs átvezetés.
-- **Hossz:** régi jegyzetblokk ~581 karakter → új ~534 karakter.
+### 01
+- Rövidebb címdia-köszönés; ML/SSL fogalmak.
+- Beszédszavak (ELMONDANDÓ): 24
 
-### 02. A funkcionális tervtől a technikai megvalósításig
-- **Változás:** Részletesebb fejlődési narratíva; ML fogalom; új átvezetés a követelményekhez.
-- **Hossz:** régi jegyzetblokk ~650 karakter → új ~948 karakter.
+### 02
+- Átdolgozott fejlődési narratíva; nincs átvezetés.
+- Beszédszavak (ELMONDANDÓ): 82
 
-### 03. Követelmények és megvalósításuk
-- **Változás:** PC/kötegelt feldolgozás hangsúly; FR/NFR/Reproducibility/Batch fogalmak.
-- **Hossz:** régi jegyzetblokk ~658 karakter → új ~1429 karakter.
+### 03
+- PC / kötegelt feldolgozás; FR/NFR fogalmak bővebb magyarázattal.
+- Beszédszavak (ELMONDANDÓ): 92
 
-### 04. Adathalmaz és előfeldolgozás
-- **Változás:** Flow vs Packet magyarázat; RobustScaler/IQR/leakage bővebben; CIC-IDS2017 CIC névvel.
-- **Hossz:** régi jegyzetblokk ~665 karakter → új ~2768 karakter.
+### 04
+- Packet/Flow + 4 lépéses lista (tisztítás/felosztás/skálázás/tanítás); címke-leakage.
+- Beszédszavak (ELMONDANDÓ): 222
 
-### 05. Önfelügyelt tanulás a projektben
-- **Változás:** Két módszer elágazása bővebben; Reconstruction/Contrastive fogalmak.
-- **Hossz:** régi jegyzetblokk ~647 karakter → új ~1353 karakter.
+### 05
+- SSL elágazás Masked DAE vs NeuTraL.
+- Beszédszavak (ELMONDANDÓ): 79
 
-### 06. Masked Denoising Autoencoder – Felépítés
-- **Változás:** Maszkolás + enkóder/dekóder pedagógiai magyarázat; Latent/Reconstruction Error.
-- **Hossz:** régi jegyzetblokk ~600 karakter → új ~1480 karakter.
+### 06
+- Maszkolás + enkóder/dekóder.
+- Beszédszavak (ELMONDANDÓ): 109
 
-### 07. Masked DAE – Működés számpéldával
-- **Változás:** MSE számolás lépésről lépésre; Training/Inference megkülönböztetés.
-- **Hossz:** régi jegyzetblokk ~656 karakter → új ~1749 karakter.
+### 07
+- MSE=2 példa, inference maszkolás nélkül.
+- Beszédszavak (ELMONDANDÓ): 167
 
-### 08. NeuTraL AD – Felépítés
-- **Változás:** NeuTraL AD elv vs DAE; DCL/Shared Encoder.
-- **Hossz:** régi jegyzetblokk ~632 karakter → új ~1556 karakter.
+### 08
+- NeuTraL vs rekonstrukció; DCL.
+- Beszédszavak (ELMONDANDÓ): 99
 
-### 09. NeuTraL AD – Működés példával
-- **Változás:** Szemléltető 0,15 / 1,80 pontszámok hangsúlyozva; Threshold fogalom.
-- **Hossz:** régi jegyzetblokk ~694 karakter → új ~1647 karakter.
+### 09
+- 0,15 / 1,80 szemléltető pontszámok.
+- Beszédszavak (ELMONDANDÓ): 128
 
-### 10. Modellek összehasonlítása és kiértékelése
-- **Változás:** Recall/FPR/AUROC/AP/RAM/VRAM részletes magyarázat; TP/TN/FP/FN.
-- **Hossz:** régi jegyzetblokk ~852 karakter → új ~2701 karakter.
+### 10
+- Recall/FPR/AUROC/AP + erőforrás.
+- Beszédszavak (ELMONDANDÓ): 140
 
-### 11. Az alkalmazás technikai felépítése
-- **Változás:** Három réteg felelősségei; Modular Architecture.
-- **Hossz:** régi jegyzetblokk ~523 karakter → új ~1238 karakter.
+### 11
+- Három réteg + Python alap.
+- Beszédszavak (ELMONDANDÓ): 72
 
-### 12. Rendszerarchitektúra
-- **Változás:** CSV/Parquet → modulok → Streamlit folyamat; PyTorch/UI.
-- **Hossz:** régi jegyzetblokk ~572 karakter → új ~1389 karakter.
+### 12
+- CSV/Parquet → modulok → Streamlit.
+- Beszédszavak (ELMONDANDÓ): 94
 
-### 13. Technológiai döntések
-- **Változás:** Tech indoklások bővebben (GPU, autodiff, Parquet, Streamlit).
-- **Hossz:** régi jegyzetblokk ~600 karakter → új ~2129 karakter.
+### 13
+- Tech indoklások (pandas/NumPy/Parquet/sklearn/PyTorch/Streamlit).
+- Beszédszavak (ELMONDANDÓ): 123
 
-### 14. Az alkalmazás felületi terve
-- **Változás:** Négy képernyő részletes elmondása; UX/Wireframe/Dashboard.
-- **Hossz:** régi jegyzetblokk ~605 karakter → új ~1334 karakter.
+### 14
+- Négy képernyő terv; még nem kész app.
+- Beszédszavak (ELMONDANDÓ): 70
 
-### 15. A megvalósítás lépései
-- **Változás:** Négy lépés + UI/UX véglegesítés; Implementation/Integration.
-- **Hossz:** régi jegyzetblokk ~510 karakter → új ~1144 karakter.
+### 15
+- Négy megvalósítási lépés.
+- Beszédszavak (ELMONDANDÓ): 66
 
-### 16. Kockázatok és összefoglalás
-- **Változás:** Kockázatok bővebb kezelése; nincs átvezetés; záró köszönés.
-- **Hossz:** régi jegyzetblokk ~624 karakter → új ~1587 karakter.
+### 16
+- Kockázatok + záró köszönés; nincs következő dia.
+- Beszédszavak (ELMONDANDÓ): 118
 
-## Állítások, amelyek a dián csak részben / példaként látszanak
+## PowerMD előrevetítés vizsgálat
 
-- **09. dia:** A jegyzet kiemeli, hogy a 0,15 és 1,80 pontszámok **szemléltető** értékek, és a tényleges döntés küszöbértéken alapul. A dián a két kártya „Példa” címkével szerepel.
-- **14. dia:** A jegyzet a **négy képernyőt** (adathalmaz, előfeldolgozás, modellek, anomáliák) részletesen elmondja; a dián a 2×2 wireframe ezt mutatja, tervezett felületként.
-- **04. dia:** A jegyzet Packet vs Flow magyarázatot ad; a dián a példa tábla + pipeline látszik, a Packet fogalom csak a jegyzetben hangzik el.
-- **07. dia:** A jegyzet részletezi a súlyok módosítását és a cél (normál vs rendellenes különbség); a dián az MSE=2 példa és a két alsó panel van.
-- **10. dia:** A jegyzet TP/TN/FP/FN és RAM/VRAM részleteket mond; a dián a négy metrikakártya és a train/val/test folyamat látszik.
+- Docs (`prmd.atom-forge.eu/docs` / `syntax.md`): `@note` = speaker-only; **nincs** direktíva/beállítás 2 következő dia preview-ra.
+- Valódi remote UI: van natív **`NEXT SLIDE`** blokk, de **csak 1** következő dia címével; a Remote control panelben nincs preview-szám mező.
+- Ezért 01–15 `@note` végén **`KÖVETKEZŐ DIÁK`** lista (max 2 cím) — owner elfogadására vár.
 
-## Megjegyzések (nem módosítottam a szöveget)
+## Dia vs jegyzet (nem szövegjavítás)
 
-- A 03. dia fogalmainál „nem funkcionális” írásmód kötőjel nélkül szerepel az elmondandóban, a fogalomlistában pedig „Non-functional” — owner szöveg, változatlanul hagyva.
-- A 16. dia zárása „Köszönöm szépen a figyelmet!” (a dián: „Köszönöm a figyelmet!”) — eltérés jelezve, szöveg nem igazítva.
+- 09: 0,15 / 1,80 szemléltető.
+- 14: négy képernyő a wireframe-en.
