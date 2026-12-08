@@ -1,45 +1,48 @@
-# 04 — Projekt-fogalomtár (L1–L3 tudásszintekkel)
+# Fogalomtár — Presentation 2
 
-Minden fogalom mellett szerepel a tudásszint: **L3** = védésen biztosan tudni kell szóban; **L2** = érteni és indokolni kell; **L1** = háttértudás.
+Minden fontos rövidítésnél: **angol teljes név**, **rövidítés**, **magyar jelentés**, **kezdő magyarázat**, **projektpélda**, **kiejtés** (ha hasznos).
 
-| Fogalom | Szint | 1 mondatos szóbeli definíció (projekt-kontextusban) |
-| --- | --- | --- |
-| **Önfelügyelt tanulás (SSL)** | **L3** | Olyan tanulási paradigma, amely támadáscímkék nélkül, magából a normál forgalmi adatból képez segédfeladatot (*pretext task*) reprezentációtanuláshoz. |
-| **Pretext task (előfeladat)** | **L3** | A modell által megoldott önfelügyelt segédfeladat (pl. kitakart oszlopok visszaépítése vagy transzformációk megkülönböztetése), amelynek nincs szüksége emberi címkére. |
-| **Masked Denoising Autoencoder (Masked DAE)** | **L3** | Olyan rekonstrukciós SSL-modell, amely tanításkor maszkolt/zajos flow-vektorból ($\tilde{x}=(1-m)\odot x+\epsilon$) építi vissza az eredeti tiszta flow-t, tesztidőben pedig maszk nélküli MSE-vel pontoz. |
-| **NeuTraL AD** | **L3** | Qiu et al. (ICML 2021) táblázatos és idősoros SSL-anomáliadetektora, amely $K$ tanulható neurális transzformációval és Determinisztikus Kontrasztív Veszteséggel (DCL, hőmérséklet $\tau$) pontoz. |
-| **DCL (Deterministic Contrastive Loss)** | **L3** | A NeuTraL AD veszteségfüggvénye és egyben közvetlen anomáliapontszáma $S_{\text{NeuTraL}}(x)$: egy minta transzformált nézeteit közel húzza az eredetihez, de elválasztja a többi transzformációtól. |
-| **Anomáliapontszám ($S(x)$)** | **L3** | Folytonos valós szám minden flow-hoz, ahol nálunk következetesen a **nagyobb érték jelent gyanúsabb forgalmat**. |
-| **Anomália ≠ Támadás** | **L3** | Az anomália a megszokott normál mintázattól való eltérés; lehet támadás, de lehet hálózati hiba vagy új konfiguráció is. |
-| **Normal-only tanítás (`train_normal`)** | **L3** | A modell tanítóhalmazában kizárólag `BENIGN` (normál) flow-k szerepelhetnek (`0` támadás), a támadáscímkék csak a kiértékelésben jelennek meg. |
-| **Validációs halmaz (`val_normal`)** | **L3** | A tanításból kihagyott, kizárólag normál flow-kból álló részhalmaz, amelyen az early stopping és a $\gamma$ küszöbkalibrálás történik. |
-| **Validáció-alapú $\gamma$ küszöb (`ADR-004`)** | **L3** | A riasztási határt ($\gamma = Q_{1-\alpha}(S(\text{val\_normal}))$) a `val_normal` pontszámokból választjuk előre rögzített validációs cél-FPR ($\alpha = 1\%$) alapján, riasztás ha $S(x) \ge \gamma$; soha nem hangoljuk `test`-en. |
-| **Hőmérséklet ($\tau > 0$)** | **L3** | A NeuTraL AD DCL koszinusz-hasonlóságát élesítő hiperparaméter ($h(a,b)=\exp(\mathrm{sim}/\tau)$) — szigorúan megkülönböztetve a $\gamma$ döntési küszöbtől! |
-| **Adatszivárgás (*Data Leakage*)** | **L3** | Amikor a teszthalmazból, jövőbeli időablakból, címkeoszlopból vagy azonosító mezőkből (`Flow ID`, IP, `Timestamp`) származó információ beszivárog a tanításba vagy a skálázó illesztésébe. |
-| **Threshold leakage** | **L3** | A kiértékelés eltorzítása azzal, hogy a riasztási $\gamma$ küszöböt a címkézett teszthalmaz eredményeihez igazítjuk. |
-| **`fit` vs `transform`** | **L3** | A skálázó és imputáló statisztikákat kizárólag a `train_normal` halmazon számoljuk ki (`fit`), a `val_normal` és a `test` csak megkapja ugyanezt az átalakítást (`transform`). |
-| **Average Precision (AP)** | **L3** | Elsődleges rangsorolási metrikánk (`average_precision_score`, lépcsős PR-összeg); Davis & Goadrich (ICML 2006) alapján nem használ torzító lineáris interpolációt. |
-| **Trapezoid PR-AUC** | **L2** | A Precision–Recall görbe alatti terület trapezoid szabállyal (`auc(recall, precision)`); eltér az AP-tól, ezért külön oszlopban riportáljuk. |
-| **AUROC** | **L3** | A ROC-görbe alatti terület; azt méri, mennyire jól rangsorolja a modell a támadásokat a normál forgalom elé minden lehetséges küszöb mellett. |
-| **Validációs cél-FPR ($\alpha$) vs. Megfigyelt teszt FPR** | **L3** | Az $\alpha$ a `val_normal`-on beállított cél (pl. 1%); a teszten drift miatt a ténylegesen mért $\text{FPR}_{\text{test}}(\gamma)$ eltérhet ettől, ezért mindkettőt riportáljuk. |
-| **$\text{TPR}(\gamma)$ vs. ROC-alapú TPR@FPR** | **L2** | Az előbbi a kalibrált $\gamma$ küszöbnél mért találati arány; az utóbbi a teszt ROC-görbéről olvasott ideális TPR az adott FPR-szinten. |
-| **CIC-IDS2017** | **L3** | Témavezető által jóváhagyott 5 napos hálózati flow benchmark (Sharafaldin et al., 2018), ~2,83M flow-val; az Engelen et al. (2021/2022) javított kiadás szakmailag ajánlott. |
-| **TCP appendix (Engelen et al., 2021)** | **L3** | Az eredeti CICFlowMeter hibája miatt az első `FIN` csomagnál levágott, tartalmatlan 1–2 csomagos töredék flow (>25% az eredeti CIC-IDS2017-ben). |
-| **Passzív hatókör (`ADR-001`)** | **L3** | A rendszer csak pontoz és listáz; nem hajt végre támadást, nem generál forgalmat és nem ír tűzfalszabályt. |
-| **Isolation Forest / OCSVM / PCA tiltás** | **L3** | Klasszikus felügyelet nélküli / lineáris módszerek, amelyek `ADR-003` és `BR-03` alapján nem használhatók aktív detektorként. |
-| **LOAFO (*Leave-One-Attack-Family-Out*)** | **L2** | Általánosítási teszt (`FR-15`), ahol egy teljes támadáscsaládot kizárunk minden fejlesztői finomhangolásból, és csak a végső teszten mérjük rajta a modellt. |
-| **Distribution shift (eloszláseltolódás)** | **L2** | A forgalmi statisztikák eltérése eltérő napok (pl. hétfő vs kedd–péntek `BENIGN`) vagy eltérő hálózatok között. |
-| **MCM (ICLR 2024)** | **L2** | Yin et al. (ICLR 2024) *Masked Cell Modeling* — tanult maszkolású modern táblázatos SSL AD, nálunk elsődleges 2. féléves opcionális bővítés. |
-| **NPT-AD (ICML 2024)** | **L2** | Thimonier et al. (ICML 2024) nem-parametrikus transformer AD; nagy inferencia- és referenciakészlet-költsége miatt kizártuk a 2. féléves MVP-ből. |
-| **SCARF / SubTab / VIME** | **L2** | Meghatározó táblázatos SSL-módszerek (ICLR 2022 / NeurIPS 2021 / NeurIPS 2020); SCARF és SubTab dokumentált SSL-tartalékok, VIME a Masked DAE előfutára. |
-| **Oszlopreziduum $r_j(x)$ (`FR-19`)** | **L2** | A Masked DAE-nél az egyes flow-jellemzők külön négyzetes hibája $(x_j - \hat{x}_j)^2$, amelyből a top-5 gyanús jellemző kiemelhető. |
-| **Indukciós torzítás (*Inductive bias*)** | **L2** | Egy modell felépítéséből fakadó szerkezeti előfeltevés arról, milyen mintázatokat tekint normálnak (rekonstrukció vs transzformációs invariancia). |
-| **Bottleneck** | **L2** | Az autoencoder szűkített központi látens rétege, amely kényszeríti a tömörítést. |
-| **Flow** | **L2** | Ötös (`src_ip, dst_ip, src_port, dst_port, proto`) és időablak alapján összesített kétirányú csomagstatisztika egy sorban. |
-| **Parquet** | **L2** | Oszlopos bináris adatformátum (`pyarrow`), gyorsabb és típustartóbb, mint a CSV. |
-| **Streamlit MVP** | **L2** | Python-alapú interaktív webes felület a 2. félévhez (4 nézet: Dataset, Preprocess, Run/Compare, Alerts). |
-| **GitHub Projects** | **L2** | Javasolt feladatkövető rendszerünk (`05-project-2-roadmap.md` `WP-01..16` sablonnal; élő tábla még nincs létrehozva, Trello-csere oktatói egyeztetésre vár). |
-| **ADR (*Architecture Decision Record*)** | **L2** | Rövid, verziókezelt döntési napló (`docs/decisions/`), amely rögzíti a miérteket és az elvetett alternatívákat. |
-| **Label noise (címkezaj)** | **L1** | A benchmark címkézési pontatlanságai (pl. CICFlowMeter időablak-tévedések, `Attempted` flow-k). |
-| **GraphIDS (NeurIPS 2025) / MS-IDS (2025)** | **L1** | Friss NIDS SSL kutatások: GraphIDS (gráf-alapú, hatókörön kívül), MS-IDS (maszkolt flow SSL, megerősíti a Masked DAE irányát). |
-| **Wall-clock idő és csúcs-RAM** | **L1** | A valós futási idő és memóriafogyasztás mérése ugyanazon a hardveren a két SSL-modell gyakorlati költségének összevetéséhez. |
+Csak bevett fordításokat használunk. Ha nincs stabil magyar szakszó, az angol marad, és magyarázzuk.
+
+| Angol / rövidítés | Magyar | Kezdő jelentés | Projektpélda | Kiejtés |
+| --- | --- | --- | --- | --- |
+| Artificial Intelligence (**AI**) | mesterséges intelligencia | Számítógépes rendszerek, amelyek adatból tanulnak vagy döntést támogatnak. | A projekt ML/SSL részei az AI tágabb területébe tartoznak. | éj-áj |
+| Machine Learning (**ML**) | gépi tanulás | A modell példákból tanul szabályokat. | Anomáliapontszám tanulása forgalmi adatokból. | em-el |
+| Deep Learning (**DL**) | mélytanulás | Többrétegű neurális hálókkal tanul. | Masked DAE és NeuTraL AD neurális hálók. | dí-el |
+| Self-Supervised Learning (**SSL**) | önfelügyelt tanulás | A tanulófeladatot az adat maga adja. | Hiányos oszlop helyreállítása vagy változatok összehasonlítása. | esz-esz-el |
+| Autoencoder (**AE**) | automatikus kódoló | Tömörít, majd visszaállít. | A Masked DAE alapja. | autóenkóder |
+| Denoising Autoencoder (**DAE**) | zajálló autoencoder | Szándékosan rontott adatot állít helyre. | Tanításkor maszk/zaj, ellenőrzéskor tiszta bemenet. | dí-é-í / autóenkóder |
+| Masked Denoising Autoencoder (**Masked DAE**) | maszkolt zajálló autoencoder | Egyes jellemzőket kitakar, majd helyreállít. | Modell A a projektben. | maszkt DAE |
+| NeuTraL AD | Neural Transformation Learning for Anomaly Detection | Tanult módosítások összehasonlításából ad pontszámot. | Modell B a projektben. | njú-tröl éj-dí |
+| Deterministic Contrastive Loss (**DCL**) | determinisztikus kontrasztív veszteség | Összehasonlító hibamérték negatív batch nélkül. | NeuTraL AD pontszámának alapja (részlet a matek guide-ban). | dí-szí-el |
+| Intrusion Detection System (**IDS**) | behatolásjelző rendszer | Gyanús hálózati eseményeket jelez. | A projekt passzív IDS jellegű elemző. | áj-dí-esz |
+| Network flow | hálózati flow / kapcsolat-összefoglaló | Egy kapcsolat statisztikai sora. | Időtartam, bájt, csomag CIC-IDS2017-ben. | fló |
+| Anomaly score | anomáliapontszám | A gyanú mértékét jelző szám. | Magasabb pontszám = gyanúsabb esemény. | szkór |
+| Threshold | küszöbérték | A vonal, amely felett riasztunk. | Validációs normál adatból állítjuk. | tresold |
+| False Positive Rate (**FPR**) | téves riasztási arány | Normál esetek gyanúsként jelölésének aránya. | Cél-FPR vs mért FPR szétválasztva. | ef-pí-ár |
+| True Positive Rate (**TPR**) | találati arány | Megtalált valódi támadások aránya. | A küszöb feletti támadások aránya. | tí-pí-ár |
+| Area Under ROC Curve (**AUROC**) | ROC-görbe alatti terület | Rangsorolási minőség egyik mutatója. | 2. féléves összehasonlításban szerepel. | órok / áj-jú-rok |
+| Average Precision (**AP**) | átlagos precízió | Rangsor minőségét mérő elsődleges mutató. | Ritka támadásoknál fontosabb, mint az accuracy. | éj-pí |
+| Precision–Recall AUC (**PR-AUC**) | PR-görbe alatti terület | Másik rangsor-metrika; a trapéz közelítés ≠ AP. | A matek guide külön példán mutatja. | pí-ár ók |
+| Mean Squared Error (**MSE**) | átlagos négyzetes hiba | Átlagos négyzetes eltérés. | Masked DAE rekonstrukciós hibájához kapcsolódik. | em-esz-í |
+| User Interface (**UI**) | felhasználói felület | Amit a felhasználó lát és kezel. | Tervezett Streamlit nézetek. | jú-áj |
+| Minimum Viable Product (**MVP**) | minimálisan működő termék | Első használható változat. | 2. féléves Streamlit MVP. | em-ví-pí |
+| Proof of Concept (**POC**) | koncepcióigazolás | Kis ellenőrző próba, nem teljes kísérlet. | `poc/` szintetikus füstteszt. | pí-ó-szí |
+| Central Processing Unit (**CPU**) | processzor | Általános számító egység. | Hallgatói gépes futtathatóság. | szí-pí-jú |
+| Graphics Processing Unit (**GPU**) | grafikus processzor | Gyors párhuzamos számítás. | Opcionális gyorsítás tanításhoz. | dzsí-pí-jú |
+| Random Access Memory (**RAM**) | memória | Gyorsan elérhető munkamemória. | Nagy táblák betöltésének korlátja. | rem |
+| Video RAM (**VRAM**) | videomemória | GPU saját memóriája. | Nagy modelleknél lehet szűk keresztmetszet. | ví-rem |
+| CIC-IDS2017 | — | Nyilvános hálózati forgalmi adathalmaz. | Jóváhagyott primer benchmark. | szík-áj-dí-esz 2017 |
+| Isolation Forest | — | Klasszikus fa-alapú anomáliadetektor. | Kivezetve, mert nem SSL. | ájszoléjsön foreszt |
+| PyTorch | — | Mélytanuló keretrendszer. | Mindkét SSL modell ehhez igazodik. | pájtórcs |
+| pandas | — | Táblázatos adatkezelő könyvtár. | CSV/Parquet előkészítés. | pendesz |
+| Parquet | — | Hatékony táblázatos fájlformátum. | Feldolgozott adatok tárolása. | parkvé |
+| Streamlit | — | Gyors Python webes felületkészítő. | Tervezett 4 nézetes MVP. | sztrímlit |
+| pytest | — | Automatikus tesztkeretrendszer. | `poc/tests` szerződés-tesztek. | pájteszt |
+| GitHub | — | Kódverzió-kezelő és publikációs felület. | A projekt nyilvános repója. | git-háb |
+
+## Gyors emlékeztető
+
+- **γ (gamma):** döntési küszöb a validációs normál pontszámokból.
+- **τ (tau):** NeuTraL AD hőmérséklet-paraméter; **nem** a riasztási küszöb.
+- **train / val / test:** tanítás / küszöbállítás / független ellenőrzés.

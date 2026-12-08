@@ -1,182 +1,183 @@
 # Prezentáció 2 — Mobil előadói jegyzetek (16 dia)
 
-> **Használat telefonon:** Nyisd meg közvetlenül a GitHub mobilnézetben, vagy használd a PowerMD Presenter Mode-ot (`00-project/04-presentation-2.md`). Ez a fájl **1:1-ben szinkronizált** a 16 dia `<!-- @note -->` blokkjaival!
+> **Használat telefonon:** Nyisd meg közvetlenül GitHubon, vagy használd a PowerMD Presenter Mode-ot (`00-project/04-presentation-2.md`). Ez a fájl **1:1-ben szinkronizált** a 16 dia `<!-- @note -->` blokkjaival.
 >
-> **Mélyebb magyarázat nulláról (A–J felkészítő kézikönyv):** [`learning/presentation-2-training.md`](presentation-2-training.md)  
-> **45+ tanári Q&A:** [`learning/05-kerdesbank-es-vedesi-trening.md`](05-kerdesbank-es-vedesi-trening.md)
+> **Teljes elmondandó szöveg:** [`complete-presentation-2-script.md`](complete-presentation-2-script.md)  
+> **16 fejezetes tananyag:** [`presentation-2-training.md`](presentation-2-training.md)  
+> **45+ védési kérdés:** [`05-kerdesbank-es-vedesi-trening.md`](05-kerdesbank-es-vedesi-trening.md)
 
 ---
 
-## 01. dia — Címdia
+## 01. dia — Hálózati anomáliák felismerése önfelügyelt gépi tanulással
 
-- **FŐ MONDAT:** 2026-ST-02 kezdeti technikai javaslat: két kizárólagos önfelügyelt modell összehasonlítása CIC-IDS2017 adaton.
-- **MONDD EL:** Köszönj röviden, mondd el a projekt címét és hogy ma a 2. féléves megvalósítás technikai tervét mutatod be. Nézz a hallgatóságra, ne olvass fel!
-- **FOGALMAK:** *Önfelügyelt tanulás (SSL)* = címke nélküli adatból önmaga generál tanulófeladatot.
-- **FIGYELJ:** Ne állítsd, hogy már kész vagy lemért a 2. féléves alkalmazás.
-- **ÁTVEZETÉS:** „Kezdjük azzal, mi változott pontosan az 1. prezentáció óta.”
-- **VÁRHATÓ KÉRDÉS:** *Ez már egy lefutott, mért rendszer?* — Nem, ez az 1. féléves kezdeti technikai javaslat; a teljes CIC-IDS2017 kísérlet és a felhasználói felület a 2. félév feladata.
-
----
-
-## 02. dia — Változások P1 óta
-
-- **FŐ MONDAT:** P1 óta kivezettük az Isolation Forestet, rögzítettük a CIC-IDS2017-et és tiszta SSL-specifikációra álltunk át.
-- **MONDD EL:** Tudatosan válaszd szét a két oldalt: bal oldalon a rögzített/jóváhagyott alapok vannak, jobb oldalon a saját technikai javaslataink (pl. a két konkrét SSL modell és az Engelen-kiadás ajánlása).
-- **FOGALMAK:** *ADR* = Architecture Decision Record (indokolt döntési napló). *Isolation Forest* = klasszikus fa-alapú detektor, nem SSL.
-- **FIGYELJ:** Ne keverd össze: a CIC-IDS2017 jóváhagyott, az Engelen-kiadás javasolt; élő GitHub Projects tábla még nincs.
-- **ÁTVEZETÉS:** „Nézzük meg, mit mond pontosan a frissített specifikáció.”
-- **VÁRHATÓ KÉRDÉS:** *Miért nem tartottátok meg az Isolation Forestet kontrollként?* — A végleges projektirány kizárólagos SSL-összehasonlítást tűz ki, így két eltérő SSL-paradigmát vetünk össze azonos PyTorch alapon (`ADR-003`).
+- **MIT MONDJAK EL?:** Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ma a kezdeti technikai javaslatomat mutatom be: mit fog tudni a rendszer, hogyan tanul két modell, és mi a következő félév terve.
+- **EGYSZERŰEN EZT JELENTI:** Ez még nem egy kész, lemért alkalmazás. Ez a megvalósítás technikai terve.
+- **FONTOS FOGALMAK:** *Self-Supervised Learning (SSL)* — önfelügyelt tanulás: a modell a saját adatából készít tanulófeladatot. Kiejtés: esz-esz-el.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Ez már le is van mérve?* — Nem. Ez az 1. féléves technikai javaslat; a teljes CIC-IDS2017 kísérlet a 2. félév feladata.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a rendszer már kész, vagy hogy már van teljes CIC-IDS2017 eredményünk.
+- **ÁTVEZETÉS:** Kezdjük azzal, mi változott az első előadás óta.
 
 ---
 
-## 03. dia — Aktualizált specifikáció
+## 02. dia — Mi változott az első előadás óta?
 
-- **FŐ MONDAT:** Az alkalmazás hálózati flow-kból számol SSL anomáliapontszámot és riasztási listát, szigorúan passzív hatókörben.
-- **MONDD EL:** Foglald össze négy szóban: flow be → tisztítás és SSL → pontszám és lista ki. Hangsúlyozd, hogy semmilyen hálózati beavatkozás vagy blokkolás nincs a rendszerben.
-- **FOGALMAK:** *Flow-tábla* = egy-egy hálózati kapcsolat statisztikai jellemzői soronként. *Top-5 jellemző* = mely 5 oszlop tért el leginkább.
-- **FIGYELJ:** Ne ígérj valós idejű PCAP-szippantást vagy éles vállalati SOC integrációt.
-- **ÁTVEZETÉS:** „Lássuk, milyen lépéseken megy végig a felhasználó, és mely követelmények a legfontosabbak.”
-- **VÁRHATÓ KÉRDÉS:** *Miben tér el az új specifikáció a P1-ben bemutatottól?* — Teljesen kikerültek belőle a klasszikus baseline-ok, bekerült a CIC-IDS2017 hibakezelés (`BR-12`), a validációs γ küszöb (`FR-12`) és a LOAFO protokoll (`FR-15`).
-
----
-
-## 04. dia — Felhasználói folyamatok és követelmények
-
-- **FŐ MONDAT:** Négy lépéses elemzői munkafolyamat, szigorú szivárgásmentes (`FR-07`, `FR-08`) és reprodukálható (`NFR-01`) garanciákkal.
-- **MONDD EL:** Mutass rá a 4 dobozra, majd emelj ki 2–2 kulcskövetelményt: ne sorold fel mind a 20 FR-t! A legfontosabb a zéró támadás a tanítóhalmazban és a reprodukálható seed.
-- **FOGALMAK:** *Hard guard* = futásidejű ellenőrzés, amely hibával leáll, ha támadás kerül a tanítóhalmazba. *Reprodukálhatóság* = azonos seeddel azonos futás.
-- **FIGYELJ:** Ne olvasd fel a teljes specifikációt; maradj a kiemelt garanciáknál.
-- **ÁTVEZETÉS:** „Most lépjünk be a módszertan szívébe: mit jelent pontosan az önfelügyelt tanulás?”
-- **VÁRHATÓ KÉRDÉS:** *Miért olyan kritikus a `NFR-04` erőforrás-korlát?* — Mert a CIC-IDS2017 több millió sort tartalmaz; olyan SSL modelleket választottunk, amelyek 2. félévben átlagos gépen is megbízhatóan lefuttathatók.
+- **MIT MONDJAK EL?:** Az első előadás óta két fontos dolog történt. A témavezető jóváhagyta a CIC-IDS2017 adathalmazt, és kivettük az Isolation Forestet. Most már csak önfelügyelt modellekkel dolgozunk. Emellett mi magunk javasoltuk a két konkrét SSL modellt és a frissített technikai tervet.
+- **EGYSZERŰEN EZT JELENTI:** Ami jóváhagyott, azt nem találjuk ki újra. Ami saját javaslat, azt világosan megjelöljük.
+- **FONTOS FOGALMAK:** *Isolation Forest* — klasszikus fa-alapú anomáliadetektor, nem önfelügyelt tanulás. *CIC-IDS2017* — nyilvános hálózati forgalmi adathalmaz.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Miért került ki az Isolation Forest?* — Mert a végleges irány kizárólag önfelügyelt modelleket vár el, és az Isolation Forest nem ilyen.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy az Isolation Forest rossz. Azt mondjam: módszertanilag nem illik a kizárólagos SSL irányhoz.
+- **ÁTVEZETÉS:** Nézzük meg, mit fog tudni az alkalmazás.
 
 ---
 
-## 05. dia — Önfelügyelt tanulás és modellválasztás
+## 03. dia — Mit fog tudni az alkalmazás?
 
-- **FŐ MONDAT:** Az SSL címke nélkül, önmagából képzett feladattal tanulja a normál forgalmat; két eltérő SSL-elvet hasonlítunk össze.
-- **MONDD EL:** Használd a kitakart szavas hasonlatot — azonnal érthetővé teszi, miben más az SSL! Utána mondd el, hogy azért kell két eltérő SSL-elv, mert így valódi tudományos összevetést kapunk.
-- **FOGALMAK:** *Pretext feladat* = a kitakarás vagy transzformáció, amiből a modell tanul. *Indukciós torzítás* = milyen mintázatra érzékeny a modell.
-- **FIGYELJ:** Ne mondd, hogy az Isolation Forest „rossz” — módszertanilag nem SSL, ezért marad ki.
-- **ÁTVEZETÉS:** „Nézzük meg először az A modellt: a Masked Denoising Autoencodert.”
-- **VÁRHATÓ KÉRDÉS:** *Miért nem csak egyetlen SSL modellt implementáltok?* — A projektbrief legalább két megközelítés módszertani összehasonlítását várja el; két eltérő SSL-család ad valódi kontrasztot.
-
----
-
-## 06. dia — Masked Denoising Autoencoder
-
-- **FŐ MONDAT:** A Masked DAE kitakart normál flow-oszlopok visszaépítéséből tanul; tesztidőben tiszta bemeneten a rekonstrukciós hiba adja a pontszámot.
-- **MONDD EL:** Kövesd a felső folyamatábrát! Tanításkor kitakarunk oszlopokat, hogy ne másoljon csak egyszerűen át értékeket. Tesztidőben már nincs maszk és zaj, ezért teljesen determinisztikus a pontszám, ráadásul oszloponként megmutatja, hol volt a legnagyobb eltérés.
-- **FOGALMAK:** *Enkóder/Dekóder* = tömörítő és visszaállító háló. *Reziduum* = egy adott jellemző négyzetes hibája `(x_j − x̂_j)²`.
-- **FIGYELJ:** Kiemelendő: tesztidőben NEM maszkolunk!
-- **ÁTVEZETÉS:** „Ezzel szemben a B modell egy egészen más, kontrasztív elvvel dolgozik.”
-- **VÁRHATÓ KÉRDÉS:** *Miért kell a maszkolás, miért nem elég egy sima autoencoder?* — Egy sima autoencoder túl bő szűk keresztmetszettel egyszerűen bemásolhatja a bemenetet; a maszkolás rákényszeríti a jellemzők közti összefüggések megtanulására.
+- **MIT MONDJAK EL?:** Az alkalmazás hálózati adatokat vesz át, megtanulja a megszokott forgalmat, majd megjelöli a szokatlan eseményeket. Két modellt hasonlít össze. Fontos: passzív elemző eszköz. Nem kapcsol ki forgalmat, és nem dönt automatikusan a hálózat nevében.
+- **EGYSZERŰEN EZT JELENTI:** Segít észrevenni a gyanús mintákat, de nem tűzfal.
+- **FONTOS FOGALMAK:** *Anomália* — szokatlan esemény a megszokott forgalomhoz képest. *Passzív elemzés* — csak figyel és jelez, nem avatkozik be.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Blokkól majd a rendszer?* — Nem. Csak pontszámot és listát ad az elemzőnek.
+- **MIT NE ÁLLÍTSAK?:** Ne ígérjek valós idejű védelmi rendszert vagy automatikus blokkolást.
+- **ÁTVEZETÉS:** Most nézzük meg, hogyan használjuk majd.
 
 ---
 
-## 07. dia — NeuTraL AD
+## 04. dia — Hogyan használjuk majd?
 
-- **FŐ MONDAT:** A NeuTraL AD kézi augmentáció helyett K tanult nézetet hoz létre, és a DCL veszteség közvetlenül adja a determinisztikus anomáliapontszámot.
-- **MONDD EL:** Táblázatos flow-adatnál nem lehet „képet elforgatni”, ezért tanulja meg maga a háló a transzformációkat. Ha egy új minta támadás, megsérti ezt a tanult geometriát, így nagy lesz a DCL-értéke. Figyelj: τ a hőmérséklet, a döntési küszöbünk pedig γ!
-- **FOGALMAK:** *DCL* = Deterministic Contrastive Loss. *τ > 0* = hőmérséklet-paraméter a koszinusz-hasonlóság élességéhez.
-- **FIGYELJ:** Ne keverd össze τ-t (hőmérséklet) és γ-t (riasztási küszöb)! A teljes levezetés a tananyagban van.
-- **ÁTVEZETÉS:** „Tegyük egymás mellé a két SSL-modellt egy tömör összehasonlító táblában.”
-- **VÁRHATÓ KÉRDÉS:** *Mi akadályozza meg, hogy a K transzformáció ugyanazt adja vissza?* — A nevezőben lévő `l ≠ k` tag bünteti, ha a különböző transzformált nézetek egymásra esnek a látens térben.
-
----
-
-## 08. dia — A két modell összehasonlítása
-
-- **FŐ MONDAT:** Két eltérő indukciós torzítású, CPU-n is futtatható SSL-modell — előre kihirdetett győztes nélkül.
-- **MONDD EL:** Pont az a kísérlet lényege, hogy más támadástípuson (pl. volumetrikus DoS vs finom Web/BruteForce) más lehet az erősebb. A Masked DAE nagy előnye a natív top-5 oszlopmagyarázat, a NeuTraL AD-é a tanult nézet-invariancia.
-- **FOGALMAK:** *Bottleneck* = szűk látens réteg. *Transzformáció-összeomlás* = ha a `T_k` nézetek nem válnak el egymástól.
-- **FIGYELJ:** Soha ne mondd, hogy a NeuTraL AD „modernebb, ezért jobb lesz”.
-- **ÁTVEZETÉS:** „Mindkét modell eredménye az adaton áll vagy bukik — nézzük a CIC-IDS2017-et és az előfeldolgozást.”
-- **VÁRHATÓ KÉRDÉS:** *Miért nem egy 2024-es Transformer modellt (pl. NPT-AD) választottatok?* — Az NPT-AD cross-sample figyelemköltsége túl magas CIC-IDS2017 CPU-futtatáshoz; a 2024-es MCM-et opcionális 2. féléves bővítésként tartjuk nyilván (`docs/research-review.md`).
+- **MIT MONDJAK EL?:** A felhasználó négy lépésben dolgozik: betölti az adatot, előkészíti, lefuttatja a modelleket, majd átnézi a gyanús eseményeket. A funkcionális elvárás azt mondja meg, mit csináljon a rendszer. A nem-funkcionális azt, hogy hogyan: reprodukálhatóan, ellenőrizhetően, és lehetőleg átlagos gépen.
+- **EGYSZERŰEN EZT JELENTI:** Először az adat, aztán a modellek, végül a lista.
+- **FONTOS FOGALMAK:** *Funkcionális követelmény* — mit tud a rendszer. *Nem-funkcionális követelmény* — milyen minőségben működik.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Mi a legfontosabb szabály a tanításnál?* — A tanítóhalmazban ne legyen támadás.
+- **MIT NE ÁLLÍTSAK?:** Ne soroljam fel az összes FR és NFR kódot. A lényeget mondjam el.
+- **ÁTVEZETÉS:** Ehhez meg kell érteni, mi az önfelügyelt tanulás.
 
 ---
 
-## 09. dia — CIC-IDS2017 és adatfeldolgozás
+## 05. dia — Mi az önfelügyelt tanulás?
 
-- **FŐ MONDAT:** A CIC-IDS2017 jóváhagyott benchmark, amelynek ismert CICFlowMeter hibáit tudatos tisztítással és az Engelen-kiadás javaslatával kezeljük.
-- **MONDD EL:** Ez erős szakmai pont: ismerjük az eredeti adathalmaz >25%-os TCP appendix hibáját (irodalmi adat, nem saját mérés), ezért javasoljuk az Engelen-kiadást, és minden futáshoz minőségjelentést készítünk. Azonosítókat (IP, Timestamp) sosem adunk a modellnek!
-- **FOGALMAK:** *TCP appendix* = hibás bontás miatt létrejövő csonka 2-csomagos flow. *`RobustScaler`* = medián és IQR alapú skálázó.
-- **FIGYELJ:** A CIC-IDS2017 jóváhagyott, az Engelen-kiadás javasolt — ne mosd össze a kettőt, és ne mondj saját CIC-számot!
-- **ÁTVEZETÉS:** „Ha tiszta a bemenet, hogyan lesz a modell kimenetéből konkrét riasztási döntés?”
-- **VÁRHATÓ KÉRDÉS:** *Miért tiltjátok ki az IP-címet és az időbélyeget?* — Mert a modell nem viselkedést tanulna, hanem bemagolná, melyik támadó gép melyik órában indult (adatszivárgás).
-
----
-
-## 10. dia — Anomáliapontszám és küszöbérték
-
-- **FŐ MONDAT:** A folyamatos anomáliapontszámból kizárólag a `val_normal` kvantilise (γ) alapján képzünk riasztást, nulla `test`-hangolással.
-- **MONDD EL:** Magyarázd el a felső skálát: a normál pontok balra, a gyanúsak jobbra esnek, a γ határvonalat pedig úgy húzzuk meg a `val_normal`-on, hogy ott pl. csak 1% legyen téves riasztás. A teszthalmazt nem szabad ehhez megnézni!
-- **FOGALMAK:** *γ (gamma)* = validációs küszöb. *α (alfa)* = célzott validációs tévesriasztási arány (pl. 1%). *Threshold leakage* = küszöb-szivárgás.
-- **FIGYELJ:** Ne találj ki konkrét küszöbszámot CIC-re, és ne keverd össze γ-t a NeuTraL AD τ hőmérsékletével!
-- **ÁTVEZETÉS:** „Lássuk a teljes adatfelosztást és a kiértékelési metrikákat.”
-- **VÁRHATÓ KÉRDÉS:** *Mi van, ha a teszten a tényleges FPR magasabb lesz, mint a validációs 1%?* — A napok közti eloszláseltolódás (drift) miatt eltérhet; ezért a cél-FPR-t és a ténylegesen mért teszt FPR-t mindig külön riportáljuk.
+- **MIT MONDJAK EL?:** Az önfelügyelt tanulás azt jelenti, hogy a modell a saját adatából készít magának feladatot. Olyan ez, mintha egy mondatból kitakarnánk egy szót, és a környezetből kellene kitalálni. Hálózati adatnál ugyanez történik a forgalmi jellemzőkkel. Fontos: a benchmark címkéit a későbbi ellenőrzéshez használjuk, de a modell tanításához nem kell támadáscímke.
+- **EGYSZERŰEN EZT JELENTI:** A modell magából az adatból tanul, nem ember által felcímkézett támadásokból.
+- **FONTOS FOGALMAK:** *Self-Supervised Learning (SSL)* — önfelügyelt tanulás. *Címke* — ember által megadott helyes válasz, például „támadás” vagy „normál”.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Akkor a címkéket soha nem használjátok?* — Tanításkor nem. A teszthalmazon igen, hogy megmérjük, mennyire jó a rendszer.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a projektben sehol sincsenek címkék. A kiértékeléshez kellenek.
+- **ÁTVEZETÉS:** Nézzük az első modellt.
 
 ---
 
-## 11. dia — Kiértékelési és tesztelési stratégia
+## 06. dia — Első modell: tanulás hiányos adatokból
 
-- **FŐ MONDAT:** Szigorú `train_normal` / `val_normal` / `test` + LOAFO felosztás; AP, AUROC, Precision/Recall és külön cél vs mért FPR.
-- **MONDD EL:** Röviden emelj ki két tudományos finomságot: (1) az Average Precision és a trapezoid PR-AUC eltérő képletű (Davis & Goadrich, 2006), ezért nem keverjük; (2) a több-seedes mérés (42, 43, 44) átlag ± szórást ad.
-- **FOGALMAK:** *Precision* = a riasztások hány százaléka valódi támadás. *Recall (TPR)* = a valódi támadások hány százalékát találtuk meg. *LOAFO* = Leave-One-Attack-Family-Out.
-- **FIGYELJ:** A szintetikus POC füstteszt számait sosem mutatjuk be CIC-IDS2017 eredményként!
-- **ÁTVEZETÉS:** „Nézzük meg, hogyan épül fel mindez egy letisztult szoftver-architektúrában.”
-- **VÁRHATÓ KÉRDÉS:** *Mi a különbség a `TPR(γ)` és a ROC-alapú `TPR@FPR` között?* — A `TPR(γ)` a validációból hozott éles küszöb teljesítményét méri (drift mellett is), a ROC-alapú érték pedig az ideális rangsorolást mutatja rögzített teszt-FPR mellett.
-
----
-
-## 12. dia — Rendszerarchitektúra
-
-- **FŐ MONDAT:** Moduláris, 5 rétegű csővezeték — mindkét SSL modell pontosan ugyanazt az adatot, seedet és kiértékelést kapja.
-- **MONDD EL:** Kövesd végig az 5 dobozt balról jobbra! A moduláris szétválasztás miatt az adatfeldolgozás, a két modell és a felület külön tesztelhető és cserélhető anélkül, hogy szivárgás csúszna be.
-- **FOGALMAK:** *Adapter* = adathalmaz-specifikus beolvasó réteg. *Pipeline* = automatizált, reprodukálható adatfeldolgozó lánc.
-- **FIGYELJ:** A csővezeték végén elemzői felület van, NEM tűzfal-vezérlés.
-- **ÁTVEZETÉS:** „Milyen konkrét, kipróbált technológiákkal valósítjuk meg ezeket a modulokat?”
-- **VÁRHATÓ KÉRDÉS:** *Mi történik, ha az egyik modell futása memóriahibával leáll?* — A két modell elkülönített artefaktokba ment (`NFR-02`), így a másik modell eredményei sértetlenek maradnak.
+- **MIT MONDJAK EL?:** Az első modellünk egy olyan neurális hálózat, amely megtanulja helyreállítani a hiányos adatokat. Ez olyan, mintha egy mondatból eltávolítanánk egy szót, és a modellnek ki kellene találnia. Tanuláskor szándékosan elrontjuk az adat egy részét. Ellenőrzéskor viszont már a teljes adatot kapja, és megnézzük, mennyire tudja visszaadni. Ha nagy az eltérés, az esemény gyanús lehet, de ez önmagában még nem bizonyít támadást.
+- **EGYSZERŰEN EZT JELENTI:** A modell a hiány pótlásából tanulja meg a normál forgalmat.
+- **FONTOS FOGALMAK:** *Autoencoder (AE)* — automatikus kódoló: tömörít, majd visszaállít. Kiejtés: autóenkóder. *Masked Denoising Autoencoder (Masked DAE)* — maszkolt, zajálló autoencoder.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Miért kell hiányossá tenni az adatot?* — Hogy a modell ne csak átmásolja a számokat, hanem összefüggéseket tanuljon.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a nagy eltérés biztosan támadás. Csak gyanút jelez.
+- **ÁTVEZETÉS:** A második modell másképp tanul.
 
 ---
 
-## 13. dia — Technológiai stack
+## 07. dia — Második modell: tanulás összehasonlítással
 
-- **FŐ MONDAT:** Letisztult, felesleges komponensektől mentes Python + PyTorch + Parquet + Streamlit stack.
-- **MONDD EL:** Minden sorhoz egy mondat elég: PyTorch a két SSL hálóhoz, Parquet a gyors táblázatos tároláshoz, `scikit-learn` szigorúan csak skálázásra és metrikákra, Streamlit pedig azért, hogy kevés UI-kóddal is áttekinthető elemzői MVP-t adjunk.
-- **FOGALMAK:** *Parquet* = tömörített oszlopos fájlformátum, többször gyorsabb a CSV-nél. *`ruff`* = gyors Python linter.
-- **FIGYELJ:** Mindig mondd hozzá: a `scikit-learn`-ből NEM használunk Isolation Forestet vagy OCSVM-et!
-- **ÁTVEZETÉS:** „Nézzük meg, hogyan fog kinézni a tervezett Streamlit felhasználói felület.”
-- **VÁRHATÓ KÉRDÉS:** *Van-e már futó kódotok ezzel a stackkel?* — Igen, egy minimális szintetikus füstteszt (`poc/ssl_smoke.py`) 13/13 zöld `pytest` teszttel és 0 `ruff` hibával, ami a szivárgásellenes szabályokat ellenőrzi — hangsúlyozva, hogy ez nem CIC-benchmark.
-
----
-
-## 14. dia — Tervezett felhasználói felület
-
-- **FŐ MONDAT:** Tervezett, 4 lépéses passzív Streamlit MVP — a wireframe példaszámokkal mutatja, mit lát majd az elemző.
-- **MONDD EL:** Emeld ki világosan: ez egy **tervezett felületi drótváz**, nem kész, lemért rendszer! Az elemző 4 fülön megy végig: adatbetöltés → tisztítás ellenőrzése → két SSL modell összevetése → gyanús flow-k listája és top-5 eltérő jellemző exporttal.
-- **FOGALMAK:** *Wireframe / mockup* = a tervezett képernyő szerkezeti vázlata.
-- **FIGYELJ:** A drótvázban lévő `4.82` és `3.91` csak szemléltető helykitöltő — mondd is ki, hogy nem valós CIC-mérés!
-- **ÁTVEZETÉS:** „Lássuk, milyen ütemezésben építjük meg mindezt a 2. félévben.”
-- **VÁRHATÓ KÉRDÉS:** *Mi van, ha a Streamlit fejlesztése elvenné az időt a kísérletektől?* — Az `ADR-005` szerint a CLI + CSV/JSON export dokumentált tartalék, de a 4-füles Streamlit MVP kis kódméretű és priorizált.
+- **MIT MONDJAK EL?:** A második modellünk a NeuTraL AD. Ez az eredeti adatból tanult módosításokat készít, majd összehasonlítja őket. Ha egy új esemény nem illik ebbe a tanult viszonyrendszerbe, magas pontszámot kap. Fontos: ez nem azt csinálja, hogy címkézett támadásokat magol be. Összehasonlítással tanul.
+- **EGYSZERŰEN EZT JELENTI:** A modell azt figyeli, mennyire illeszkedik az új adat a tanult változatok viszonyához.
+- **FONTOS FOGALMAK:** *NeuTraL AD* — Neural Transformation Learning for Anomaly Detection. *Anomáliapontszám* — szám, amely a gyanú mértékét fejezi ki.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Ez felügyelt osztályozó?* — Nem. Nem támadáscímkéken tanul.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam el a teljes DCL képletet a dián. A részletek a tananyagban vannak.
+- **ÁTVEZETÉS:** Miért van szükség mindkettőre?
 
 ---
 
-## 15. dia — Második féléves megvalósítási terv
+## 08. dia — Miért két modellt használunk?
 
-- **FŐ MONDAT:** Hat logikus mérföldkő (M1–M6) visz az adatelőkészítéstől a lemért SSL-összehasonlításig és a tesztelt MVP-ig.
-- **MONDD EL:** A `05-project-2-roadmap.md` fájlban mind a 6 mérföldkő 16 konkrét munkacsomagra (`WP-01`–`WP-16`) van bontva elfogadási kritériumokkal. Hivatalos 2. féléves naptári határidőket nem találunk ki előre.
-- **FOGALMAK:** *Mérföldkő (M1–M6)* = ellenőrizhető szállítási pont. *WP* = Work Package (munkacsomag).
-- **FIGYELJ:** Ne ígérj pontos 2. féléves naptári dátumot, és említsd meg, hogy az élő PM tábla létrehozása még manuális teendő.
-- **ÁTVEZETÉS:** „Zárásként foglaljuk össze a legfontosabb kockázatokat, a kulcsforrásokat és a következő lépést.”
-- **VÁRHATÓ KÉRDÉS:** *Hogyan követitek a 2. féléves feladatokat?* — Elkészült a teljes `WP-01`–`WP-16` feladatstruktúra és CSV-sablon; a GitHub Projects használata javasolt, de a kurzus által említett Trello kiváltását még egyeztetjük.
+- **MIT MONDJAK EL?:** Azért használunk két modellt, mert két különböző módon tanulják meg a normál forgalmat. Az egyik hiányos adatot állít helyre, a másik tanult változatokat hasonlít össze. Ugyanazt az adatot és ugyanazokat a mérési szabályokat kapják. Nem döntjük el előre, melyik a jobb. Ezt a későbbi mérések fogják megmutatni.
+- **EGYSZERŰEN EZT JELENTI:** Két út, ugyanaz a versenypálya.
+- **FONTOS FOGALMAK:** *Benchmark* — egységes mérési feladat. *POC* — Proof of Concept, kis ellenőrző próba, nem teljes kísérlet.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Melyik a jobb modell?* — Még nem tudjuk. A 2. féléves mérések döntik el.
+- **MIT NE ÁLLÍTSAK?:** Ne hirdessem egyiket sem győztesnek.
+- **ÁTVEZETÉS:** Nézzük, milyen adatokkal dolgozunk.
 
 ---
 
-## 16. dia — Kockázatok és összefoglalás
+## 09. dia — Milyen adatokkal dolgozunk?
 
-- **FŐ MONDAT:** Az 1. féléves SSL-architektúra, protokoll és ütemterv tudományosan védhető és készen áll a 2. féléves megvalósításra.
-- **MONDD EL:** Zárd magabiztos, tiszta üzenettel: két eltérő, lektorált SSL-modellt fogunk szivárgásmentesen és fair módon összemérni a CIC-IDS2017-en, előítélet nélkül. Köszönd meg a figyelmet, és jelezd, hogy várod a kérdéseket!
-- **FOGALMAK:** *MCM* = Masked Cell Modeling (ICLR 2024, dokumentált 2. féléves opcionális SSL bővítés).
-- **FIGYELJ:** Ne ígérj előre győztest és ne említs nem létező mért eredményt!
-- **ÁTVEZETÉS:** „Köszönöm a figyelmet! Szívesen válaszolok bármely kérdésre az SSL-modellekről, az adatról vagy a kiértékelésről.”
-- **VÁRHATÓ KÉRDÉS:** *Mi az egész 1. féléves tervezés legfontosabb garanciája?* — A kizárólagos SSL-tisztaság (`ADR-003`), a szivárgásmentes `val_normal` γ küszöb (`ADR-004`) és az őszinte, reprodukálható összehasonlítás előre kihirdetett győztes nélkül.
+- **MIT MONDJAK EL?:** A CIC-IDS2017 egy nyilvános adathalmaz hálózati forgalomról. Egy sor általában egy kapcsolat összefoglalója: mennyi ideig tartott, hány bájt ment át, hány csomag volt. Azért kell tisztítás, mert az ilyen adatokban lehetnek hibák és zaj. A korlátokat is dokumentáljuk. Fontos: nem találunk ki mérési eredményeket.
+- **EGYSZERŰEN EZT JELENTI:** Valós forgalmi statisztikákkal dolgozunk, nem nyers videóval vagy képpel.
+- **FONTOS FOGALMAK:** *Network flow* — hálózati kapcsolat összefoglalója. *IDS* — Intrusion Detection System, behatolásjelző rendszer.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Miért pont a CIC-IDS2017?* — Mert a témavezető ezt hagyta jóvá primer benchmarkként.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjak olyan pontosságokat vagy eredményeket, amelyeket még nem mértünk.
+- **ÁTVEZETÉS:** Hogyan lesz ebből anomáliafelismerés?
+
+---
+
+## 10. dia — Hogyan ismerünk fel egy anomáliát?
+
+- **MIT MONDJAK EL?:** Minden esemény kap egy anomáliapontszámot. A magasabb pontszám nagyobb gyanút jelent. A döntési vonalat külön, normál validációs adatból állítjuk be. Ami efelett van, azt megjelöljük. De a pontszám önmagában nem bizonyítja, hogy támadás történt, és nem is támadási valószínűség.
+- **EGYSZERŰEN EZT JELENTI:** Magas pontszám = gyanús. Nem egyenlő a bizonyított támadással.
+- **FONTOS FOGALMAK:** *Küszöbérték* — a vonal, amely felett riasztunk. *Validációs adat* — külön normál adat a küszöb beállításához.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Honnan jön a küszöb?* — Külön normál validációs adatból, nem a teszthalmazból.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a pontszám támadási valószínűség.
+- **ÁTVEZETÉS:** Honnan tudjuk majd, hogy jól működik?
+
+---
+
+## 11. dia — Honnan tudjuk, hogy jól működik?
+
+- **MIT MONDJAK EL?:** Három külön szerepű adatunk van. Tanításkor csak normál forgalmat adunk. Validációnál állítjuk be a küszöböt. A teszthalmazon ellenőrizzük a rendszert. Azt nézzük, hány valódi támadást talál meg, és hány normál esetet jelöl tévesen. A két modellt ugyanígy hasonlítjuk össze. A képleteket a tananyagban tartjuk.
+- **EGYSZERŰEN EZT JELENTI:** Külön tanul, külön állít küszöböt, külön vizsgázik.
+- **FONTOS FOGALMAK:** *False Positive Rate (FPR)* — téves riasztások aránya. *True Positive Rate (TPR)* — megtalált valódi támadások aránya. *Average Precision (AP)* — rangsorolás minőségét mérő mutató.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Miért kell külön teszthalmaz?* — Hogy ne magunknak írjuk meg a dolgozatot. A modell ne lássa előre a vizsgát.
+- **MIT NE ÁLLÍTSAK?:** Ne keverjem össze a cél-FPR-t a mért FPR-rel.
+- **ÁTVEZETÉS:** Lássuk a rendszer felépítését.
+
+---
+
+## 12. dia — Hogyan épül fel a rendszer?
+
+- **MIT MONDJAK EL?:** A rendszer öt fő részből áll. Először az adathalmaz jön, majd az adatfeldolgozás. Ezután a két tanulómodell fut. Az eredményeket kiértékeljük, végül a felhasználói felületen jelennek meg. Minden modulnak egy feladata van, így a rendszer átlátható marad.
+- **EGYSZERŰEN EZT JELENTI:** Adat → tisztítás → modellek → mérés → felület.
+- **FONTOS FOGALMAK:** *Architektúra* — a rendszer fő részeinek kapcsolata. *Modul* — önálló feladatú egység.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Hol történik a döntés?* — A kiértékelő modulban a pontszám és a küszöb alapján.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a felület már teljes mértékben elkészült.
+- **ÁTVEZETÉS:** Milyen technológiákat használunk ehhez?
+
+---
+
+## 13. dia — Milyen technológiákat használunk?
+
+- **MIT MONDJAK EL?:** A fő nyelv a Python. A modelleket PyTorchban tanítjuk. Az adatokat pandas kezeli, és Parquet formában tároljuk. A scikit-learn csak segédeszköz. A felület Streamlit lesz. A kódot pytesttel ellenőrizzük, a verziókezelés pedig GitHubon történik.
+- **EGYSZERŰEN EZT JELENTI:** Egy egységes Python stack a tanuláshoz, méréshez és felülethez.
+- **FONTOS FOGALMAK:** *PyTorch* — mélytanuló keretrendszer. *Streamlit* — gyors webes felületkészítő. *pytest* — automatikus teszteszköz.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Miért PyTorch?* — Mert mindkét SSL modell ugyanazon a kereten valósítható meg.
+- **MIT NE ÁLLÍTSAK?:** Ne mondjam, hogy a teljes alkalmazás már kész Streamlitben.
+- **ÁTVEZETÉS:** Nézzük a tervezett felületet.
+
+---
+
+## 14. dia — Milyen lesz az alkalmazás?
+
+- **MIT MONDJAK EL?:** A tervezett felületen a felhasználó betölti az adatot, elindítja az előkészítést, lefuttatja a modelleket, majd átnézi az eredményeket és a gyanús eseményeket. Ez még tervezett wireframe, nem kész termék. A 2. félévben készül el Streamlitben.
+- **EGYSZERŰEN EZT JELENTI:** Négy nézet: adat, tisztítás, futtatás, eredmények.
+- **FONTOS FOGALMAK:** *UI* — User Interface, felhasználói felület. *MVP* — Minimum Viable Product, első használható változat. *Wireframe* — vázlatos felületi terv.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Ez már létezik?* — Nem. Ez a tervezett 2. féléves felület vázlata.
+- **MIT NE ÁLLÍTSAK?:** Ne mutassam úgy, mintha kész képernyőfotó lenne.
+- **ÁTVEZETÉS:** Mi a következő félév terve?
+
+---
+
+## 15. dia — Mi a következő félév terve?
+
+- **MIT MONDJAK EL?:** A következő félév hat lépésből áll: adatok előkészítése, modellek megvalósítása, tanítás, mérések, alkalmazás, végül tesztelés és dokumentáció. Nem találunk ki naptári dátumokat előre. A részletes feladatbontás a projekt roadmapben van.
+- **EGYSZERŰEN EZT JELENTI:** Először az adat és a modellek, aztán a mérés, végül a felület.
+- **FONTOS FOGALMAK:** *Roadmap* — megvalósítási ütemterv. *Mérföldkő* — nagyobb ellenőrzési pont.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Mikor lesz kész az alkalmazás?* — A 2. félévben, a roadmap hat lépése szerint. Pontos naptári dátumot most nem találok ki.
+- **MIT NE ÁLLÍTSAK?:** Ne ígérjek olyan dátumokat, amelyek nincsenek jóváhagyva.
+- **ÁTVEZETÉS:** Zárjuk rövid összefoglalóval és a kockázatokkal.
+
+---
+
+## 16. dia — Összefoglalás és kockázatok
+
+- **MIT MONDJAK EL?:** A célunk az, hogy a rendszer a normál forgalomból tanulva jelezze a gyanús eseményeket. Azért használunk két megközelítést, mert így tisztább összehasonlítást kapunk. A fő kockázatok: hibás adat, téves riasztás, ismeretlen események és a számítási korlátok. A következő lépés a 2. féléves megvalósítás. Köszönöm a figyelmet.
+- **EGYSZERŰEN EZT JELENTI:** Terv kész, mérés és alkalmazás következik.
+- **FONTOS FOGALMAK:** *Téves riasztás* — normál esemény gyanúsként jelölése. *Kockázat* — ami elronthatja a mérést vagy a használhatóságot.
+- **HA A TANÁR VISSZAKÉRDEZ:** *Mi a legnagyobb kockázat?* — A rossz adatminőség és a téves riasztások kezelése.
+- **MIT NE ÁLLÍTSAK?:** Ne állítsam, hogy a kockázatokat már teljesen megoldottuk.
+- **ÁTVEZETÉS:** Köszönöm a figyelmet. Várom a kérdéseket.

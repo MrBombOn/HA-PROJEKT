@@ -2,6 +2,8 @@
 
 Ez a dokumentum a `2026-ST-02` projekt matematikai képleteit egységes, ütközésmentes jelölésrendszerrel és **Pythonban numerikusan ellenőrzött példákkal** mutatja be.
 
+> **Prezentációs szabály:** A diák szándékosan kevés képletet tartalmaznak. A teljes Masked DAE / NeuTraL AD (`DCL`) képletek, a $\gamma$ küszöb és a metrikák (AP, PR-AUC, AUROC) ide és a [`presentation-2-training.md`](presentation-2-training.md) 5. szintjére kerültek.
+
 ---
 
 ## 0. Kanonikus jelöléstáblázat (egy szimbólum = egy jelentés)
