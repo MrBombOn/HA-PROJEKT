@@ -1,5 +1,10 @@
 # Diáról diára beszédterv — vizuális P2 (16 dia)
 
+> **Alternatív tanulóanyag / rövid vázlat** — **nem** a jóváhagyott mobil előadói script.
+> A hivatalos, owner által jóváhagyott **rövid** előadói szöveg:
+> [`presentation-2-mobile-notes.md`](presentation-2-mobile-notes.md)
+> (PowerMD `@note` a `00-project/04-presentation-2.md`-ben).
+
 Minden szövegmintát **egyes szám első személyben** mondok.  
 Teljes szöveg: [`complete-presentation-2-script.md`](complete-presentation-2-script.md).
 

@@ -1,33 +1,88 @@
-# Presentation 2 — jegyzetváltozások (csak egyértelmű javítások)
+# Presentation 2 — jegyzetváltozások (owner rövid v2 = hivatalos)
 
+**Új mérvadó szöveg:** `p1-p2-owner-notes-v2-short.md` (rövid).
+**Elvetett:** `p1-p2-owner-final-notes.md` (hosszú) — többé nem hivatalos.
 
-## 05. dia
+## Fő változások
 
-```diff
-- > **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
-+ > **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de az SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
-```
+- Minden dián **nincs ÁTVEZETÉS** (szándékos).
+- Szekciócímek: félkövér sorok `**ELMONDANDÓ SZÖVEG**` / `**FOGALMAK ÉS RÖVIDÍTÉSEK**` (kettőspont nélkül).
+- A szöveg rövidebb, beszélt hangvételű; a 04. dia listaelemei (`- ...`) megmaradtak.
+- **KÖVETKEZŐ DIÁK** (01–15): a jóváhagyott szövegen **kívüli** tartalék, mert a PowerMD remote natívan csak **1** következő diát mutat (`NEXT SLIDE`). Nincs natív „2 dia előrevetítés” beállítás/direktíva a docs szerint.
 
+## Diaonként (röviden)
 
-## 07. dia
+### 01
+- Rövidebb címdia-köszönés; ML/SSL fogalmak.
+- Beszédszavak (ELMONDANDÓ): 24
 
-```diff
-- > **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
-+ > **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Kiértékeléskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
-```
+### 02
+- Átdolgozott fejlődési narratíva; nincs átvezetés.
+- Beszédszavak (ELMONDANDÓ): 82
 
+### 03
+- PC / kötegelt feldolgozás; FR/NFR fogalmak bővebb magyarázattal.
+- Beszédszavak (ELMONDANDÓ): 92
 
-## 09. dia
+### 04
+- Packet/Flow + 4 lépéses lista (tisztítás/felosztás/skálázás/tanítás); címke-leakage.
+- Beszédszavak (ELMONDANDÓ): 222
 
-```diff
-- > **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
-+ > **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A hasonlósági viszonyokat a közös kódoló reprezentációin vizsgálom.
-```
+### 05
+- SSL elágazás Masked DAE vs NeuTraL.
+- Beszédszavak (ELMONDANDÓ): 79
 
+### 06
+- Maszkolás + enkóder/dekóder.
+- Beszédszavak (ELMONDANDÓ): 109
 
-## 15. dia
+### 07
+- MSE=2 példa, inference maszkolás nélkül.
+- Beszédszavak (ELMONDANDÓ): 167
 
-```diff
-- > **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
-+ > **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. A részletes M1–M6 ütemterv a projekt roadmapjében szerepel.
-```
+### 08
+- NeuTraL vs rekonstrukció; DCL.
+- Beszédszavak (ELMONDANDÓ): 99
+
+### 09
+- 0,15 / 1,80 szemléltető pontszámok.
+- Beszédszavak (ELMONDANDÓ): 128
+
+### 10
+- Recall/FPR/AUROC/AP + erőforrás.
+- Beszédszavak (ELMONDANDÓ): 140
+
+### 11
+- Három réteg + Python alap.
+- Beszédszavak (ELMONDANDÓ): 72
+
+### 12
+- CSV/Parquet → modulok → Streamlit.
+- Beszédszavak (ELMONDANDÓ): 94
+
+### 13
+- Tech indoklások (pandas/NumPy/Parquet/sklearn/PyTorch/Streamlit).
+- Beszédszavak (ELMONDANDÓ): 123
+
+### 14
+- Négy képernyő terv; még nem kész app.
+- Beszédszavak (ELMONDANDÓ): 70
+
+### 15
+- Négy megvalósítási lépés.
+- Beszédszavak (ELMONDANDÓ): 66
+
+### 16
+- Kockázatok + záró köszönés; nincs következő dia.
+- Beszédszavak (ELMONDANDÓ): 118
+
+## PowerMD előrevetítés vizsgálat
+
+- Docs (`prmd.atom-forge.eu/docs` / `syntax.md`): `@note` = speaker-only; **nincs** direktíva/beállítás 2 következő dia preview-ra.
+- Valódi remote UI: van natív **`NEXT SLIDE`** blokk, de **csak 1** következő dia címével; a Remote control panelben nincs preview-szám mező.
+- Ezért 01–15 `@note` végén **`KÖVETKEZŐ DIÁK`** lista (max 2 cím) — owner elfogadására vár.
+
+## Dia vs jegyzet (nem szövegjavítás)
+
+- 09: 0,15 / 1,80 szemléltető.
+- 14: négy képernyő a wireframe-en.

@@ -1,0 +1,53 @@
+{
+  "physical_phone": false,
+  "native_next_slide_preview": {
+    "label_present": true,
+    "native_preview_count": 1,
+    "native_preview_lines": [
+      "02 Fejlődés"
+    ],
+    "configurable_two": false,
+    "docs_directive_found": false,
+    "fallback_kovetkezo_present": true,
+    "atvezetes_absent": true
+  },
+  "summaries": {
+    "360x800": {
+      "spoken": 16,
+      "last": 16,
+      "fog": 16,
+      "no_atv": 16,
+      "preview": 16,
+      "overflow": 0
+    },
+    "390x844": {
+      "spoken": 16,
+      "last": 16,
+      "fog": 16,
+      "no_atv": 16,
+      "preview": 16,
+      "overflow": 0
+    },
+    "412x915": {
+      "spoken": 16,
+      "last": 16,
+      "fog": 16,
+      "no_atv": 16,
+      "preview": 16,
+      "overflow": 0
+    }
+  },
+  "projected_notes_visible": {
+    "hasSziasztok": false,
+    "hasElmondando": false,
+    "hasKovetkezo": false,
+    "hasAtvezetes": false
+  },
+  "render_status": "Rendered 16 slide(s), 0 issue(s), 0 warning(s). Measured with every reveal step shown.",
+  "render_notes_on_slides": {
+    "count": 16,
+    "notesOnAny": false
+  },
+  "vis_equal": 16,
+  "commit_validated": "8627c1f82a322d63f97c5f552b518a6cf3d20978"
+}
