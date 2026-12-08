@@ -20,8 +20,8 @@ A mai prezentációmban a hálózati anomáliák felismerésével foglalkozom ö
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 02. Fejlődés
-> - 03. Követelmények
+> 02 Fejlődés
+> 03 Követelmények
 
 ---
 
@@ -47,8 +47,8 @@ Valamint részletesebben kidolgoztam azokat a technikai megoldásokat is, amelye
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 03. Követelmények
-> - 04. Adathalmaz
+> 03 Követelmények
+> 04 Adathalmaz
 
 ---
 
@@ -79,8 +79,8 @@ Erre lenne megoldás például a kötegelt adatfeldolgozás, tehát hogy ne kell
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 04. Adathalmaz
-> - 05. SSL
+> 04 Adathalmaz
+> 05 SSL
 
 ---
 
@@ -132,8 +132,8 @@ A címkéket a normális adatok kiválasztásához és a kiértékeléshez haszn
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 05. SSL
-> - 06. Masked DAE felépítés
+> 05 SSL
+> 06 Masked DAE felépítés
 
 ---
 
@@ -165,8 +165,8 @@ Az egyik rekonstrukciós, tehát helyreállítási módszerrel, a másik pedig k
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 06. Masked DAE felépítés
-> - 07. Masked DAE működés
+> 06 Masked DAE felépítés
+> 07 Masked DAE működés
 
 ---
 
@@ -203,8 +203,8 @@ Ezt fogom majd összehasonlítani az eredeti adatokkal.
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 07. Masked DAE működés
-> - 08. NeuTraL felépítés
+> 07 Masked DAE működés
+> 08 NeuTraL felépítés
 
 ---
 
@@ -243,8 +243,8 @@ Tehát a sikerességét nem önmagában az alacsony MSE fogja meghatározni, han
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 08. NeuTraL felépítés
-> - 09. NeuTraL működés
+> 08 NeuTraL felépítés
+> 09 NeuTraL működés
 
 ---
 
@@ -276,8 +276,8 @@ Tehát itt nem helyreállításról, hanem összehasonlításról beszélünk.
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 09. NeuTraL működés
-> - 10. Összehasonlítás
+> 09 NeuTraL működés
+> 10 Összehasonlítás
 
 ---
 
@@ -314,8 +314,8 @@ Nyilván azt, hogy mi számít ténylegesen gyanúsnak, majd a modellhez meghat�
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 10. Összehasonlítás
-> - 11. Rétegek
+> 10 Összehasonlítás
+> 11 Rétegek
 
 ---
 
@@ -360,8 +360,8 @@ Tehát nemcsak a felismerés sikerességét, hanem a modellek erőforrás-haték
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 11. Rétegek
-> - 12. Architektúra
+> 11 Rétegek
+> 12 Architektúra
 
 ---
 
@@ -390,8 +390,8 @@ Azért bontottam ezeket külön rétegekre, hogy egymástól függetlenebbül tu
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 12. Architektúra
-> - 13. Technológiák
+> 12 Architektúra
+> 13 Technológiák
 
 ---
 
@@ -420,8 +420,8 @@ Majd az egésznek a vizuális megjelenítése egy Streamlit felületen történn
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 13. Technológiák
-> - 14. Felület
+> 13 Technológiák
+> 14 Felület
 
 ---
 
@@ -460,8 +460,8 @@ A pytest lenne az automatizált tesztelésekhez, a GitHub pedig a dokumentáció
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 14. Felület
-> - 15. Megvalósítás
+> 14 Felület
+> 15 Megvalósítás
 
 ---
 
@@ -492,8 +492,8 @@ Nyilván ez jelenleg még csak egy vizuális terv, amelyet majd a második fél�
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 15. Megvalósítás
-> - 16. Kockázatok
+> 15 Megvalósítás
+> 16 Kockázatok
 
 ---
 
@@ -523,7 +523,7 @@ Végül az alkalmazás teljes felhasználói élményét és felületi megjelen�
 > **Kiegészítés (nem owner-szöveg):**
 >
 > **KÖVETKEZŐ DIÁK**
-> - 16. Kockázatok
+> 16 Kockázatok
 
 ---
 

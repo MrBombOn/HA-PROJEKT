@@ -19,8 +19,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 02. Fejlődés
-> - 03. Követelmények
+> 02 Fejlődés
+> 03 Követelmények
 
 ---
 
@@ -47,8 +47,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 03. Követelmények
-> - 04. Adathalmaz
+> 03 Követelmények
+> 04 Adathalmaz
 
 ---
 
@@ -80,8 +80,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 04. Adathalmaz
-> - 05. SSL
+> 04 Adathalmaz
+> 05 SSL
 
 ---
 
@@ -134,8 +134,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 05. SSL
-> - 06. Masked DAE felépítés
+> 05 SSL
+> 06 Masked DAE felépítés
 
 ---
 
@@ -168,8 +168,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 06. Masked DAE felépítés
-> - 07. Masked DAE működés
+> 06 Masked DAE felépítés
+> 07 Masked DAE működés
 
 ---
 
@@ -207,8 +207,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 07. Masked DAE működés
-> - 08. NeuTraL felépítés
+> 07 Masked DAE működés
+> 08 NeuTraL felépítés
 
 ---
 
@@ -248,8 +248,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 08. NeuTraL felépítés
-> - 09. NeuTraL működés
+> 08 NeuTraL felépítés
+> 09 NeuTraL működés
 
 ---
 
@@ -282,8 +282,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 09. NeuTraL működés
-> - 10. Összehasonlítás
+> 09 NeuTraL működés
+> 10 Összehasonlítás
 
 ---
 
@@ -321,8 +321,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 10. Összehasonlítás
-> - 11. Rétegek
+> 10 Összehasonlítás
+> 11 Rétegek
 
 ---
 
@@ -368,8 +368,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 11. Rétegek
-> - 12. Architektúra
+> 11 Rétegek
+> 12 Architektúra
 
 ---
 
@@ -399,8 +399,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 12. Architektúra
-> - 13. Technológiák
+> 12 Architektúra
+> 13 Technológiák
 
 ---
 
@@ -430,8 +430,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 13. Technológiák
-> - 14. Felület
+> 13 Technológiák
+> 14 Felület
 
 ---
 
@@ -471,8 +471,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 14. Felület
-> - 15. Megvalósítás
+> 14 Felület
+> 15 Megvalósítás
 
 ---
 
@@ -504,8 +504,8 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 15. Megvalósítás
-> - 16. Kockázatok
+> 15 Megvalósítás
+> 16 Kockázatok
 
 ---
 
@@ -536,7 +536,7 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 >
 > **KÖVETKEZŐ DIÁK**
-> - 16. Kockázatok
+> 16 Kockázatok
 
 ---
 
