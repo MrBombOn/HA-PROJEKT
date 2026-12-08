@@ -1,165 +1,300 @@
-# 05 — Védési kérdésbank (45 kérdés) és 10 perces szóbeli tréning
+# Védési kérdésbank — 45+ kérdés három szinten
 
-Ez a dokumentum **45 ellenőrzött, témakörönként csoportosított védési kérdést és mintaválaszt** tartalmaz a `2026-ST-02` projekt (P1-revised + Presentation 2) védelméhez.
+> Minden válasznál: **A RÖVID VÁLASZ** · **B EGYSZERŰ MAGYARÁZAT** · **C SZAKMAI KIEGÉSZÍTÉS**.
+>
+> Kapcsolódó anyagok: [`presentation-2-training.md`](presentation-2-training.md), [`complete-presentation-2-script.md`](complete-presentation-2-script.md), [`04-fogalomtar.md`](04-fogalomtar.md).
 
----
+## Prioritásos mag kérdések
 
-## A. 45 védési kérdés és mintaválasz (témavezető, oktató, discussant)
+### 1. Pontosan mit készítesz?
 
-### I. Önfelügyelt tanulás (SSL) és modellválasztás (1–12)
+- **A RÖVID VÁLASZ:** Passzív anomáliadetektort két önfelügyelt modellel.
+- **B EGYSZERŰ MAGYARÁZAT:** Olyan rendszert tervezek, amely a normál hálózati forgalomból tanul, és listában jelzi a gyanús eseményeket. Nem blokkol automatikusan.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A 2026-ST-02 projekt kizárólagos SSL irányt követ: Masked DAE + NeuTraL AD, CIC-IDS2017 benchmarkon, passzív hatókörben.
 
-1. **Miért vezettétek ki az Isolation Forestet, ha a P1-ben még szerepelt?**  
-   *Válasz:* A végleges projektirány kizárólag az önfelügyelt tanulásra (SSL) fókuszál (`ADR-003`). Az Isolation Forest klasszikus fa-alapú outlier detektor, nem tanul reprezentációt. Két eltérő SSL-paradigma (Masked DAE és NeuTraL AD) összevetése közös PyTorch alapon tisztább tudományos összehasonlítás.  
-   *Ne mondd:* „Mert az Isolation Forest rossz.” (Nem rossz, hanem módszertanilag nem SSL.)
+### 2. Miért fontos ez a projekt?
 
-2. **Miben önfelügyelt (*self-supervised*) egy Masked Denoising Autoencoder, és miben különbözik egy sima PCA-tól vagy sima AE-től?**  
-   *Válasz:* A PCA lineáris varianciairányokat keres és nem használ önfelügyelt pretext feladatot; egy sima AE túl nagy bottleneckkel egyszerűen bemásolhatja a bemenetet. A Masked DAE véletlenül kitakarja a flow-jellemzők egy részét ($\tilde{x}=(1-m)\odot x+\epsilon$, $m_j \sim \text{Bernoulli}(p)$), és a megmaradó oszlopokból építi vissza a tiszta vektort — így maga az adat generálja a tanulójelet.
+- **A RÖVID VÁLASZ:** Mert új mintákhoz nem mindig van kész támadáscímke.
+- **B EGYSZERŰ MAGYARÁZAT:** A merev szabályok és a csak felügyelt modellek nehezen követik az ismeretlen eseteket. Ezért a megszokott forgalomból tanulunk.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A cél elemzői döntéstámogatás: pontszám és rangsorolt lista, nem IPS.
 
-3. **Mi az a NeuTraL AD, és miért éppen ezt választottátok második modellnek?**  
-   *Válasz:* Qiu et al. (ICML 2021) táblázatos és kiberbiztonsági anomáliadetektálásra tervezett módszere. Nem kézzel tippelt augmentációkat használ, hanem $K \ge 2$ neurális transzformációt tanít meg az enkóderrel együtt Determinisztikus Kontrasztív Veszteséggel (DCL, hőmérséklet $\tau > 0$), és maga a DCL adja közvetlenül az anomáliapontszámot.
+### 3. Mi az önfelügyelt tanulás?
 
-4. **Miért nehéz kontrasztív tanulást alkalmazni táblázatos flow-adaton a képekhez képest?**  
-   *Válasz:* Képeknél a forgatás vagy kivágás megőrzi a szemantikát; táblázatos flow-soroknál nincs térbeli szomszédság, és egy rossz kézi oszlopmódosítás (pl. TCP flagek önkényes változtatása) valódi támadásnak látszó, érvénytelen flow-t csinálhat. Ezért értékes a NeuTraL AD tanult transzformációja (Wang et al., 2024 preprint; Qiu et al., ICML 2021).
+- **A RÖVID VÁLASZ:** A modell a saját adatából készít tanulófeladatot.
+- **B EGYSZERŰ MAGYARÁZAT:** Olyan, mintha egy mondatból hiányozna egy szó, és a környezetből kellene kitalálni.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Self-Supervised Learning (SSL): a céljel az inputból jön. Tanításkor nincs szükség támadáscímkére.
 
-5. **Miben különbözik a NeuTraL AD a SCARF-tól vagy a SimCLR-től?**  
-   *Válasz:* A SimCLR/SCARF a batch többi elemét használja negatív mintaként (InfoNCE), és eredetileg downstream osztályozás előtanítására készült. A NeuTraL AD ugyanannak a mintának a $K$ tanult transzformált nézetét hasonlítja össze egymással és az eredetivel, ezért tesztidőben nincs szüksége negatív mintákra vagy utólagos k-NN keresésre.
+### 4. Miben különbözik a felügyelt tanulástól?
 
-6. **Melyik modell lesz a jobb a CIC-IDS2017-en?**  
-   *Válasz:* Nincs előre kihirdetett győztes (`ADR-003`). Eltérő indukciós torzításuk van: a Masked DAE az input-korrelációkra, a NeuTraL AD a látens invarianciára érzékeny. A rangsort a 2. félév egységes kísérletei döntik el.
+- **A RÖVID VÁLASZ:** Felügyeltnél ember ad címkét; SSL-nél az adat adja a feladatot.
+- **B EGYSZERŰ MAGYARÁZAT:** Felügyelt példában minden sorhoz ott van, hogy támadás-e. Nálunk a modell tanításkor ezt nem kapja meg.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A címkéket a teszten használjuk kiértékeléshez, nem a tanítás célváltozójaként.
 
-7. **Miért nincs szükség emberi támadáscímkére a két modell tanításakor?**  
-   *Válasz:* Mindkét modell csak a normál (`BENIGN`) forgalomból tanul önfelügyelt pretext feladattal. A támadáscímkék kizárólag a végső `test` és LOAFO kiértékeléshez kellenek.
+### 5. Miért normális forgalomból tanulsz?
 
-8. **Hogyan ad magyarázatot az elemzőnek egy SSL-modell?**  
-   *Válasz:* A Masked DAE minden bemeneti oszlopra kiszámolja a négyzetes rekonstrukciós hibát $r_j(x) = (x_j - \hat{x}_j)^2$, így meg tudjuk jeleníteni a top-5 legjobban eltérő jellemzőt (`FR-19`). A NeuTraL AD alapból egyetlen globális DCL-pontszámot ad, ezt a UI külön jelzi, nem talál ki hamis magyarázatot.
+- **A RÖVID VÁLASZ:** Hogy a megszokott viselkedést tanulja meg.
+- **B EGYSZERŰ MAGYARÁZAT:** Ami ettől eltér, magasabb pontszámot kaphat. Így nem kell előre minden támadást felcímkézni a tanításhoz.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A train_normal hard guard: 0 támadás a tanítóhalmazban.
 
-9. **Mi történik, ha a 2. félévben a NeuTraL AD vagy a Masked DAE számításigénye túl nagy lesz CPU-n, és miért nem a 2024-es MCM-et vagy NPT-AD-t választottátok?**  
-   *Válasz:* Először hiperparaméter-/subset-optimalizálást alkalmazunk; modellcsere esetén is kizárólag SSL jöhet szóba (pl. **MCM** [ICLR 2024], SCARF vagy SubTab, külön ADR-rel). Az NPT-AD (ICML 2024) referenciakészlet- és cross-sample figyelemköltsége túl magas CIC-IDS2017 CPU-futtatásra, míg az MCM tanult maszkolási ablációs kiegészítésként nyitva marad a 2. félévre (`docs/research-review.md`).
+### 6. Hogyan működik az első modell?
 
-10. **Miért nem használtok Graph-SSL (pl. GraphIDS, NeurIPS 2025) vagy nyers PCAP Transformer SSL modellt?**  
-    *Válasz:* A PCAP Transformer nyers csomagsorozatokat (Koukoulis et al., 2025 preprint), a GraphIDS (Guerra et al., NeurIPS 2025) pedig teljes IP-gráf topológiát igényel. A mi projektünk táblázatos CICFlowMeter flow-rekordokra épülő MVP, de az irodalmi térképben dokumentáltuk ezeket jövőbeli irányként.
+- **A RÖVID VÁLASZ:** Hiányos adatot állít helyre.
+- **B EGYSZERŰ MAGYARÁZAT:** Tanuláskor szándékosan hiányossá tesszük az adatot. Ellenőrzéskor azt nézzük, mennyire tudja visszaadni.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Masked Denoising Autoencoder: tanítási korrupció vs inferencia tiszta bemeneten; nagyobb rekonstrukciós eltérés = nagyobb gyanú.
 
-11. **Tesztidőben is maszkoljátok a bemenetet a Masked DAE esetén?**  
-    *Válasz:* Nem. A maszkolás és zajosítás a tanítási pretext feladat része. Tesztidőben a tiszta normalizált bemeneten számoljuk az $S_{\text{DAE}}(x) = \frac{1}{d}\sum (x_j - \hat{x}_j)^2$ értéket, hogy az anomáliapontszám teljesen determinisztikus és reprodukálható legyen.
+### 7. Hogyan működik a második modell?
 
-12. **Mi akadályozza meg a NeuTraL AD-ben, hogy a $T_1 \dots T_K$ transzformációk az identitásra essenek össze (mode collapse)?**  
-    *Válasz:* A DCL nevezőjében lévő $\sum_{l \neq k} h(x_k, x_l)$ tag kifejezetten bünteti, ha a különböző transzformált nézetek egymáshoz túl hasonló embeddinget adnak. Így a transzformációknak egyszerre kell szemantikailag közel maradniuk az eredeti $x$-hez és elkülönülniük egymástól.
+- **A RÖVID VÁLASZ:** Tanult változatokat hasonlít össze.
+- **B EGYSZERŰ MAGYARÁZAT:** Az eredeti adatból módosításokat készít, majd megnézi, mennyire illeszkednek. Ha egy új minta nem illik, magas pontszámot kap.
+- **C SZAKMAI KIEGÉSZÍTÉS:** NeuTraL AD: Neural Transformation Learning for Anomaly Detection; DCL-alapú pontszám. A teljes képlet a tananyagban van.
 
-### II. Adathalmaz (CIC-IDS2017) és adatminőség (13–21)
+### 8. Miért két modell?
 
-13. **Milyen adathalmazt használtok és mi a jóváhagyási státusza?**  
-    *Válasz:* A **CIC-IDS2017** (Sharafaldin et al., 2018) a témavezető által jóváhagyott primer benchmark (`ADR-002`). 5 napos forgalom (~2,83M flow, 80+ jellemző), hétfőn tisztán `BENIGN`, keddtől péntekig 14 támadáscsalád/osztály. Az Engelen et al. (2021/2022) javított kiadás szakmailag ajánlott, de külön nem előjóváhagyott.
+- **A RÖVID VÁLASZ:** Két különböző tanulási elv, azonos mérési szabályokkal.
+- **B EGYSZERŰ MAGYARÁZAT:** Így nem egyetlen módszerre teszünk mindent. A sorrendet a mérések döntik el.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Nincs előre kihirdetett győztes; a szintetikus POC nem döntés.
 
-14. **Mik a CIC-IDS2017 ismert hibái a szakirodalomban?**  
-    *Válasz:* Engelen et al. (2021) és Liu et al. (2022) kimutatták, hogy az eredeti CICFlowMeter az első TCP `FIN`-nél lezárta a flow-t, így >25% tartalmatlan „TCP appendix” töredék jött létre (egyes támadásosztályokban ~50%), rosszul kezelte az `RST`-t, és időablakos címkézési / `Attempted` hibák is voltak. Ezért az Engelen-javított kiadást ajánljuk, és minden esetben kötelező minőségjelentést készítünk.
+### 9. Miért nem Isolation Forest?
 
-15. **Miért használjátok mégis a CIC-IDS2017-et, ha ennyi ismert hibája van?**  
-    *Válasz:* Egyrészt a témavezető által jóváhagyott primer benchmark (`ADR-002`), másrészt éppen a javított Engelen-kiadás ajánlásával, a verziórögzítéssel és a szigorú szivárgásmentes tisztítással kezeljük ezeket a hibákat, miközben az eredmények összevethetők maradnak a nemzetközi NIDS-irodalommal.
+- **A RÖVID VÁLASZ:** Mert nem önfelügyelt tanulás.
+- **B EGYSZERŰ MAGYARÁZAT:** A végleges irány kizárólag SSL modelleket vár el. Az Isolation Forest klasszikus fa-alapú detektor.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-003 / BR-03: IF, OCSVM, LOF, PCA kizárva.
 
-16. **Milyen konkrét szennyeződések vannak a CIC-IDS2017 CSV-kben, és hogyan kezeled?**  
-    *Válasz:* Vezető szóközök az oszlopnevekben, `Infinity` és `NaN` értékek nulla időtartamú flow-knál, negatív időtartamok, valamint duplikátumok. A pipeline whitespace-t tisztít, az `Inf`-et `NaN`-ná alakítja, majd kizárólag a `train_normal` mediánjával és kvantilis-határaival imputál/clippel.
+### 10. Mi a CIC-IDS2017?
 
-17. **Miért kell eltávolítani a `Flow ID`, `Source IP`, `Destination IP`, `Timestamp` és a címkeoszlopokat?**  
-    *Válasz:* Mert közvetlen adatszivárgást okoznának: a modell nem a forgalmi viselkedést tanulná meg, hanem egyszerűen memorizálná a támadó labor-IP-t, a támadási időablakot vagy magát a célcímkét (`BR-02`).
+- **A RÖVID VÁLASZ:** Nyilvános hálózati forgalmi adathalmaz.
+- **B EGYSZERŰ MAGYARÁZAT:** Egy sor egy kapcsolat összefoglalója: időtartam, bájtok, csomagok és hasonló jellemzők.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Jóváhagyott primer benchmark; az Engelen-féle javított kiadás szakmailag javasolt.
 
-18. **Mi a helyzet a portszámokkal (`Source Port`, `Destination Port`)?**  
-    *Válasz:* A `Source Port` (efemer kliensport) könnyen zajt vagy labor-specifikus torzítást vihet be, ezért ablációs teszttel vizsgáljuk a kizárását. A `Destination Port` szolgáltatás-információt hordoz, de nem szabad folytonos lineáris mennyiségként vakon kezelni — a 2. félév M2-ben dokumentáltan kezeljük (vagy abláljuk).
+### 11. Mi az anomáliapontszám?
 
-19. **Milyen eloszláseltolódási (*distribution shift*) kockázat van a CIC-IDS2017-ben?**  
-    *Válasz:* A hétfői `BENIGN` nap forgalmi profilja enyhén eltérhet a kedd–pénteki `BENIGN` forgalomtól. Ha csak hétfőn tanítunk és kedd–pénteken tesztelünk, a napi shift eltolhatja a megfigyelt teszt FPR-t a validációs $\alpha$ célhoz képest — ezt az M2 fázisban kifejezetten mérjük és naplózzuk.
+- **A RÖVID VÁLASZ:** A gyanú mértékét jelző szám.
+- **B EGYSZERŰ MAGYARÁZAT:** Minél magasabb, annál gyanúsabb lehet az esemény. Önmagában nem bizonyít támadást.
+- **C SZAKMAI KIEGÉSZÍTÉS:** S(x) modellfüggő; a Masked DAE-nél rekonstrukciós hiba, a NeuTraL AD-nél DCL-alapú érték.
 
-20. **Hogyan kezeled a duplikált flow-kat a CIC-IDS2017-ben?**  
-    *Válasz:* `FR-09` alapján a duplikátumszabály a YAML-configban rögzített, a minőségjelentés pontosan kiírja az érintett sorok számát, és soha nem engedjük, hogy azonos sor egyszerre kerüljön `train_normal`-ba és `test`-be.
+### 12. Mi a küszöbérték?
 
-21. **Mit csinál a rendszer ismeretlen vagy hiányos címke esetén?**  
-    *Válasz:* `FR-06` és `BR-07` szerint az ismeretlen kategória `unknown` jelölést kap (vagy elutasításra kerül), és **soha** nem sorolható automatikusan `BENIGN`-nek.
+- **A RÖVID VÁLASZ:** A vonal, amely felett riasztunk.
+- **B EGYSZERŰ MAGYARÁZAT:** Külön normál validációs adatból állítjuk be, nem a teszthalmazból.
+- **C SZAKMAI KIEGÉSZÍTÉS:** γ = Q_{1-α}(S(val_normal)); riasztás ha S(x) ≥ γ.
 
-### III. Szivárgásvédelem, $\gamma$ küszöbkalibrálás és metrikák (22–32)
+### 13. Mi a téves riasztás?
 
-22. **Hogyan garantálod, hogy semmilyen támadás ne kerüljön a tanításba vagy a validációs küszöbkalibrálásba?**  
-    *Válasz:* `FR-07` alapján mind a `train_normal`, mind a `val_normal` csak `BENIGN` címkéjű sorokat tartalmazhat, és futási időben hard guard (`assert n_attack == 0`) állítja le a programot, ha egyetlen támadó vagy érvénytelen sor is bekerülne. Ezt egységtesztek is igazolják (`poc/tests/test_ssl_smoke.py`).
+- **A RÖVID VÁLASZ:** Normál esemény gyanúsként jelölése.
+- **B EGYSZERŰ MAGYARÁZAT:** Ez zavaró lehet az elemzőnek, ezért mérjük és kontrolláljuk.
+- **C SZAKMAI KIEGÉSZÍTÉS:** FPR = false positive rate; elválasztjuk a cél-FPR-t a mért FPR-től.
 
-23. **Miért baj, ha a `RobustScaler.fit()` vagy `StandardScaler.fit()` az egész adathalmazon fut le split előtt?**  
-    *Válasz:* Mert akkor a `test` halmaz mediánja/átlaga/szórása beszivárog a tanításba (*preprocessing leakage*), ami eltorzítja a skálát és mesterségesen javítja a teszteredményt. Nálunk `fit` kizárólag `train_normal`-on fut (`FR-08`), `val_normal` és `test` csak `transform`-ot kap.
+### 14. Hogyan ellenőrzöd a rendszert?
 
-24. **Miért `RobustScaler` vagy `log1p + StandardScaler` a javasolt skálázó a sima `MinMaxScaler` helyett?**  
-    *Válasz:* A hálózati flow-jellemzők (bájtszám, csomag/mp, időtartam) erősen jobbra ferde, nehéz farkú eloszlásúak. A `MinMaxScaler` egyetlen extrém kiugró értéktől összenyomja a teljes normál tartományt; a medián/IQR-alapú `RobustScaler` és a `log1p` transzformáció sokkal ellenállóbb az outlierekkel szemben.
+- **A RÖVID VÁLASZ:** Külön tanító-, validációs és teszthalmazon.
+- **B EGYSZERŰ MAGYARÁZAT:** Tanít, küszöböt állít, majd független teszten mér találatot és téves riasztást.
+- **C SZAKMAI KIEGÉSZÍTÉS:** AP elsődleges; AUROC, TPR, FPR; tervezett LOAFO.
 
-25. **Hogyan választjátok ki a riasztási $\gamma$ küszöböt? Miért külön jelölitek $\gamma$-val $\tau$ helyett?**  
-    *Válasz:* A $\tau$ a NeuTraL AD DCL hőmérséklete, ezért az ütközés elkerülésére a küszöb jele $\gamma$. Az `ADR-004` szerint a független `val_normal` pontszámokon előre rögzített validációs cél-FPR-eket ($\alpha \in \{0{,}5\%, 1\%, 2\%, 5\%\}$) vizsgálunk, alapértelmezettként $\alpha = 1\%$ mellett $\gamma = Q_{0{,}99}(S(\text{val\_normal}))$ (riasztás ha $S(x) \ge \gamma$), nulla `test`-hangolással. Külön riportáljuk a teszten ténylegesen megfigyelt FPR-t is!
+### 15. Mi készült el eddig?
 
-26. **Miért nem a `train_normal`-on, hanem külön `val_normal`-on kalibráljátok a $\gamma$ küszöböt?**  
-    *Válasz:* Mert a `train_normal`-on a neurális háló túlilleszkedése miatt szisztematikusan alacsonyabbak lehetnek a pontszámok. Ha ott vennénk a kvantilist, a $\gamma$ küszöb túl alacsony lenne, és új normál forgalmon túl sok téves riasztást generálna.
+- **A RÖVID VÁLASZ:** Specifikáció, technikai terv, tananyag és szintetikus POC.
+- **B EGYSZERŰ MAGYARÁZAT:** A prezentációk és a learning csomag készen állnak. A teljes CIC-kísérlet még nem.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Élő PM-tábla és Discussant 2 peer/dátum még külső/manuális függőség.
 
-27. **Miért nem az Accuracy a fő metrika?**  
-    *Válasz:* A ritka támadások (pl. Infiltration, Web, Heartbleed) aránya <1%. Egy mindenre normált jósló dummy modell is 99%+ accuracy-t ér el nulla hasznossággal. Ezért **Average Precision (AP)**, külön **trapezoid PR-AUC**, **AUROC**, **$\text{TPR}(\gamma)$** és **ROC-alapú TPR@FPR** a fő metrikakészletünk.
+### 16. Mi lesz a következő félévben?
 
-28. **Mi a különbség az Average Precision (AP), a trapezoid PR-AUC és az AUROC között?**  
-    *Válasz:* Az AUROC sok negatív minta mellett elnéző a téves riasztásokkal szemben, míg a PR-tér közvetlenül bünteti a hamis pozitívokat. A PR-téren belül Davis & Goadrich (ICML 2006) megmutatta, hogy a trapezoid lineáris interpoláció (`auc(recall, precision)`) torzíthat, ezért a nem interpolált, lépcsős **Average Precision (`average_precision_score`)** az elsődleges metrikánk, a trapezoid PR-AUC-t pedig külön néven riportáljuk.
+- **A RÖVID VÁLASZ:** Adatelőkészítés, modellek, tanítás, mérés, alkalmazás, dokumentáció.
+- **B EGYSZERŰ MAGYARÁZAT:** Hat lépésben épül fel a megvalósítás. Pontos naptári dátumot nem találok ki.
+- **C SZAKMAI KIEGÉSZÍTÉS:** M1–M6 / WP-01–WP-16 a roadmapben.
 
-29. **Mi az a LOAFO, és miért fontos még normal-only tanítás mellett is?**  
-    *Válasz:* *Leave-One-Attack-Family-Out* (`FR-15`): egy teljes támadáscsaládot kiveszünk minden fejlesztői döntésből, hiperparaméter- és architektúra-ellenőrzésből, és csak a végső jelentésben teszteljük rajta a modelleket. Így kizárjuk a „fejlesztői túlilleszkedést” (*researcher overfitting*) a látott támadásokra.
 
-30. **Mi az a hőmérséklet ($\tau > 0$) paraméter a NeuTraL AD DCL képletében, és hogyan hat a tanulásra?**  
-    *Válasz:* A $\tau$ hőmérséklet a koszinusz-hasonlóságok élességét szabályozza a DCL exponenciális tagjában ($h(x_a,x_b) = \exp(\mathrm{sim}(f_\phi(x_a),f_\phi(x_b))/\tau)$). Túl kicsi $\tau$ numerikus instabilitást és túl éles gradienseket okozhat; túl nagy $\tau$ elsimítja a különbségeket a pozitív és negatív nézetek között.
+## További gyakori kérdések
 
-31. **Miért futtattok több random seedet (pl. 42, 43, 44)?**  
-    *Válasz:* A neurális hálók súlyinicializálása, a mini-batch sorrend és a Masked DAE véletlen maszkja sztochasztikus. Legalább 3 seed átlagának és szórásának jelentése mutatja meg, hogy a két modell közötti különbség valódi-e, vagy csak véletlen ingadozás (`FR-17`).
+### 17. Blokkolja a rendszer a forgalmat?
 
-32. **Milyen mért CIC-eredményeitek vannak már?**  
-    *Válasz:* Jelenleg még **nincsenek** mért CIC-IDS2017 benchmark-eredményeink (`BR-10`: 3 külön kategória — irodalom ≠ szintetikus POC ≠ tervezett CIC-mérés). A teljes CIC-mérés a 2. félév M3–M4 mérföldköve; jelenleg egy szintetikus SSL füstteszt (`poc/ssl_smoke.py`) igazolja a szoftveres és statisztikai szerződést.
+- **A RÖVID VÁLASZ:** Nem.
+- **B EGYSZERŰ MAGYARÁZAT:** Passzív elemző: pontszámot és listát ad.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-001 / FR-18: nincs automatikus IPS-blokkolás.
 
-### IV. Technológiai stack, UI, hatókör és szoftvermérnökség (33–42)
+### 18. Mi a különbség a funkcionális és nem-funkcionális követelmény között?
 
-33. **Miért PyTorch, ha a `scikit-learn` egyszerűbb?**  
-    *Válasz:* A `scikit-learn` nem támogat modern önfelügyelt neurális architektúrákat (Masked DAE, NeuTraL AD). Nálunk a `scikit-learn` szigorúan a skálázásra és a metrikák kiszámítására korlátozódik (`ADR-005`).
+- **A RÖVID VÁLASZ:** FR = mit csinál; NFR = milyen minőségben.
+- **B EGYSZERŰ MAGYARÁZAT:** Például FR: adjon gyanús listát. NFR: fusson hallgatói gépen is.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A specifikáció FR-01..20 és NFR-01..07 szerint dokumentálva.
 
-34. **Miért Parquet a köztes adat tárolására CSV helyett?**  
-    *Válasz:* Oszlopos bináris formátum, amely a 78+ oszlopos CIC-táblákat sokkal gyorsabban és kisebb méretben olvassa be, megőrzi a pontos numerikus adattípusokat, és támogatja az oszlopszelekciót.
+### 19. Mi az AP?
 
-35. **Miért Streamlit a tervezett UI, és miért nem React + FastAPI?**  
-    *Válasz:* Egyfelhasználós kutatási és elemzői MVP-hez a Streamlit minimális UI-kódolással ad átlátható 4-lépéses munkafolyamatot (`Dataset → Preprocess → Run/Compare → Alerts`), így a fejlesztési energia a szigorú SSL-kísérletekre fordítható. CLI + CSV/JSON export dokumentált tartalék marad (`ADR-005`).
+- **A RÖVID VÁLASZ:** Average Precision, rangsorolási mutató.
+- **B EGYSZERŰ MAGYARÁZAT:** Azt nézi, mennyire kerülnek előre a valódi támadások a listában.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Ritka támadásnál jobb, mint az accuracy; nem azonos a trapéz PR-AUC-val.
 
-36. **Tud-e a rendszer IP-t blokkolni vagy tűzfalszabályt írni, ha nagy az anomáliapontszám?**  
-    *Válasz:* Nem, kifejezetten tiltott (`ADR-001`, `UC-06`, `FR-18`). Ez egy passzív elemzői döntéstámogató eszköz, nincs hálózati beavatkozási végpontja.
+### 20. Mi az FPR és a TPR?
 
-37. **Miért nem használtok céges (pl. gyakornoki) hálózati forgalmat?**  
-    *Válasz:* Adatvédelmi, biztonsági és reprodukálhatósági okokból (`BR-11`): a projekt nyilvános benchmarkra (CIC-IDS2017) épül, érzékeny belső forgalom nem kerülhet a repóba.
+- **A RÖVID VÁLASZ:** FPR: téves riasztási arány; TPR: találati arány.
+- **B EGYSZERŰ MAGYARÁZAT:** Azt nézzük, mennyit téved normálon, és mennyit talál meg a támadásokból.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Cél-FPR a küszöbállításnál, mért FPR a teszten.
 
-38. **Hol követitek a feladatokat? Trello vagy GitHub Projects?**  
-    *Válasz:* **GitHub Projects**-et javaslunk (`ADR-005`), mert közvetlenül összeköthető a repó issue-ival, PR-jeivel és M1–M6 mérföldköveivel (`00-project/05-project-2-roadmap.md`, `WP-01..16`). Őszintén jelezzük: élő tábla még nincs létrehozva, és a korábbi kurzusanyagban szereplő Trello kiváltása oktatói megerősítésre vár.
+### 21. Mi a validációs adat szerepe?
 
-39. **Mi van a Git-repóban és mi marad kizárólag helyben?**  
-    *Válasz:* A kód, specifikáció, ADR-ek, prezentációk, a `learning/` csomag, a `reports/` és a szintetikus `poc/` a repóban van; a nyers/feldolgozott CIC CSV/Parquet fájlok, a tanított `.pt` modellbinárisok és a kurzus-referenciaanyagok `.gitignore` alatt maradnak (`BR-06`).
+- **A RÖVID VÁLASZ:** A küszöb beállítása.
+- **B EGYSZERŰ MAGYARÁZAT:** Külön normál adatokból választjuk ki a riasztási vonalat.
+- **C SZAKMAI KIEGÉSZÍTÉS:** val_normal; a test nem vesz részt küszöbállításban.
 
-40. **Hogyan biztosítjátok, hogy hibás futás ne rontsa el a korábbi eredményeket?**  
-    *Válasz:* Futásonként izolált kimeneti könyvtárba mentünk (`config.yaml`, `metrics.json`, checkpoint), és `NFR-02` szerint hibás bemenet vagy futáshiba esetén az előző sikeres artefaktok érintetlenek maradnak.
+### 22. Miért kell tisztítani az adatot?
 
-41. **Hogyan ellenőrzitek automatizáltan, hogy senki ne tegyen vissza véletlenül Isolation Forestet vagy adatszivárgást a kódba?**  
-    *Válasz:* A `poc/tests/test_ssl_smoke.py` **13/13 zöld `pytest`** csomagja AST-szinten ellenőrzi a tiltott klasszikus szimbólumok hiányát, valamint teszteli az `FR-07` 0-támadásos őrt, a címkeoszlop-szivárgás és duplikált feature-ök elutasítását, az `FR-08` scaler-izolációt, a hiperparaméter-validációt, az `ADR-004` `val_normal` $\gamma$ küszöböt és az AP vs trapezoid PR-AUC szétválasztást; a kódstílust `ruff` ellenőrzi (0 hiba).
+- **A RÖVID VÁLASZ:** Mert lehetnek hibák és zajos mezők.
+- **B EGYSZERŰ MAGYARÁZAT:** Rossz adatból rossz tanulság születik.
+- **C SZAKMAI KIEGÉSZÍTÉS:** CICFlowMeter hibák / Engelen et al. dokumentált korlátok.
 
-42. **Mi a különbség a jelenlegi `poc/ssl_smoke.py` és a 2. féléves teljes rendszer között?**  
-    *Válasz:* A `poc/` csak kisméretű, szintetikus adaton futó szoftveres füstteszt a szerződések (Masked DAE, NeuTraL AD DCL, zero-leakage, `val_normal` $\gamma$ küszöb) igazolására. A 2. félévben erre épül rá a CIC-IDS2017 adapter, a nagyléptékű Parquet-pipeline, a több-seedes LOAFO kiértékelés és a Streamlit UI.
+### 23. Mi a flow?
 
-### V. Tudományos kritika, irodalmi minőség és discussant szemlélet (43–45)
+- **A RÖVID VÁLASZ:** Egy hálózati kapcsolat összefoglalója.
+- **B EGYSZERŰ MAGYARÁZAT:** Nem nyers csomagfolyamként nézzük, hanem statisztikai sorokként.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Időtartam, bájt, csomag, inter-packet time jellemzők.
 
-43. **Mely hivatkozásaitok lektoráltak (*peer-reviewed*), és melyek preprintek?**  
-    *Válasz:* A `docs/references.md` 22 ellenőrzött hivatkozásából **20 lektorált** (köztük NeuTraL AD [ICML 2021], VIME [NeurIPS 2020], SCARF [ICLR 2022], SubTab [NeurIPS 2021], MCM [ICLR 2024], NPT-AD [ICML 2024], DRL [ICLR 2025], GraphIDS [NeurIPS 2025], MS-IDS [Applied Soft Computing 2025], RUIDS [Computers & Security 2023], CLAN [IEEE CSR 2025], Davis & Goadrich [ICML 2006], Sharafaldin [ICISSP 2018], Engelen [IEEE SPW 2021], Liu [IEEE CNS 2022]), míg **2 háttér-áttekintés/kitekintés arXiv preprint** (Wang et al., 2024; Koukoulis et al., 2025), amit nyíltan jelzünk.
+### 24. Mi a Masked DAE magyarázhatósága?
 
-44. **Mit jelentenek az irodalomban említett `Attempted` címkék a CIC-IDS2017-ben?**  
-    *Válasz:* Engelen et al. (2021) kimutatták, hogy több sikertelen vagy payload nélküli támadási kísérlet az eredeti kiadásban teljes támadásként szerepelt; a javított kiadás külön jelöli ezeket `Attempted`-ként, ami fontos a hamis negatívok értelmezésénél.
+- **A RÖVID VÁLASZ:** Megmondja, mely jellemzők tértek el leginkább.
+- **B EGYSZERŰ MAGYARÁZAT:** Ha a helyreállítás rossz, látszik, mely oszlopok voltak gyanúsak.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Top-k reziduum / FR-19.
 
-45. **Milyen hibákra figyelnél egy diáktársad munkájában *discussant*-ként?**  
-    *Válasz:* Öt klasszikus hibára: (1) skálázó vagy imputáló `fit` a teljes adaton split előtt; (2) IP/Flow ID/Timestamp/címke meghagyása feature-ként; (3) accuracy használata kiegyensúlyozatlan adaton vagy AP és trapezoid PR-AUC összemosása; (4) a `test` halmazon hangolt küszöb; (5) tervezett számok mért eredményként való tálalása.
+### 25. Mi a NeuTraL AD előnye táblázatos adatnál?
 
----
+- **A RÖVID VÁLASZ:** Nem kell kézi képszerű augmentáció.
+- **B EGYSZERŰ MAGYARÁZAT:** A háló maga tanulja a módosításokat.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Tanult transzformációk + DCL; részletek a learning anyagban.
 
-## B. 10 perces szóbeli főpróba (Presentation 2 — 16 dia)
+### 26. Mi a POC?
 
-| Idő | Diák | Fő üzenet (amit a közönségnek mondasz) |
+- **A RÖVID VÁLASZ:** Kis ellenőrző próba.
+- **B EGYSZERŰ MAGYARÁZAT:** Azt nézi, hogy a kód szerződése helyes-e, nem a teljes CIC eredményt.
+- **C SZAKMAI KIEGÉSZÍTÉS:** poc/ szintetikus smoke; SYNTHETIC_SMOKE_ONLY_NOT_CICIDS2017.
+
+### 27. Mi a Streamlit szerepe?
+
+- **A RÖVID VÁLASZ:** Tervezett felhasználói felület.
+- **B EGYSZERŰ MAGYARÁZAT:** Négy nézet: betöltés, előkészítés, futtatás, eredmények.
+- **C SZAKMAI KIEGÉSZÍTÉS:** 2. féléves MVP; a dián wireframe.
+
+### 28. Mi a PyTorch szerepe?
+
+- **A RÖVID VÁLASZ:** A neurális modellek keretrendszere.
+- **B EGYSZERŰ MAGYARÁZAT:** Mindkét SSL modell ugyanazon a stacken valósítható meg.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-005 egységes stack.
+
+### 29. Mi a leakage?
+
+- **A RÖVID VÁLASZ:** Olyan információ, ami csaláshoz vezet a mérésben.
+- **B EGYSZERŰ MAGYARÁZAT:** Például ha azonosító vagy tesztinfo beszivárog a tanításba.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Flow ID / IP / Timestamp és label oszlopok kizárása.
+
+### 30. Mi az accuracy baja ritka támadásnál?
+
+- **A RÖVID VÁLASZ:** Félrevezetően magas lehet.
+- **B EGYSZERŰ MAGYARÁZAT:** Ha minden sort normálnak mondunk, és a támadás ritka, az accuracy akkor is magas.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Ezért AP, TPR/FPR fontosabb.
+
+### 31. Mi a LOAFO?
+
+- **A RÖVID VÁLASZ:** Ismeretlen támadáscsalád általánosítási tesztje.
+- **B EGYSZERŰ MAGYARÁZAT:** Egy családot kihagyunk a hangolásból, és azon mérünk.
+- **C SZAKMAI KIEGÉSZÍTÉS:** 2. félévre tervezett protokoll; még nincs kész CIC-eredmény.
+
+### 32. Mi a különbség a cél-FPR és a mért FPR között?
+
+- **A RÖVID VÁLASZ:** A cél a beállítás, a mért az eredmény.
+- **B EGYSZERŰ MAGYARÁZAT:** A küszöböt cél-FPR alapján állítjuk; a teszten megnézzük a tényleges FPR-t.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-004 szerinti szétválasztás.
+
+### 33. Mi a τ és a γ különbsége?
+
+- **A RÖVID VÁLASZ:** τ hőmérséklet, γ küszöb.
+- **B EGYSZERŰ MAGYARÁZAT:** A τ a NeuTraL AD tanulásának élességét állítja. A γ a riasztási vonal.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Soha nem cserélhetők fel.
+
+### 34. Van előre győztes modell?
+
+- **A RÖVID VÁLASZ:** Nincs.
+- **B EGYSZERŰ MAGYARÁZAT:** A mérések döntik el a sorrendet.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Tudományos semlegesség ADR-003 szerint.
+
+### 35. Mit nem szabad állítani a védésen?
+
+- **A RÖVID VÁLASZ:** Kész CIC-eredményt vagy automatikus blokkolást.
+- **B EGYSZERŰ MAGYARÁZAT:** Ne mondd, hogy a pontszám támadási valószínűség, és ne hirdess győztest.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Evidenciák: szakirodalom / szintetikus POC / tervezett CIC külön.
+
+### 36. Mi a passzív hatókör?
+
+- **A RÖVID VÁLASZ:** Csak figyel és jelez.
+- **B EGYSZERŰ MAGYARÁZAT:** Nem indít támadást és nem kapcsol le forgalmat.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-001.
+
+### 37. Miért kell külön teszthalmaz?
+
+- **A RÖVID VÁLASZ:** Hogy függetlenül ellenőrizzünk.
+- **B EGYSZERŰ MAGYARÁZAT:** A modell ne lássa előre a vizsgát.
+- **C SZAKMAI KIEGÉSZÍTÉS:** train/val/test szerepek élesen elválasztva.
+
+### 38. Mi a wireframe?
+
+- **A RÖVID VÁLASZ:** Vázlatos felületi terv.
+- **B EGYSZERŰ MAGYARÁZAT:** Megmutatja a nézeteket, de nem kész termék.
+- **C SZAKMAI KIEGÉSZÍTÉS:** 14. dia: TERVEZETT FELÜLET.
+
+### 39. Mi készült a tanulóanyagban?
+
+- **A RÖVID VÁLASZ:** 16 fejezet, teljes szöveg, fogalomtár, 45+ kérdés.
+- **B EGYSZERŰ MAGYARÁZAT:** Nulláról építkezik, és három szinten ad választ.
+- **C SZAKMAI KIEGÉSZÍTÉS:** training + script + notes + Q&A szinkronban a 16 diával.
+
+### 40. Mi az ADR?
+
+- **A RÖVID VÁLASZ:** Rögzített architektúra-döntés.
+- **B EGYSZERŰ MAGYARÁZAT:** Leírja, mit döntöttünk és miért.
+- **C SZAKMAI KIEGÉSZÍTÉS:** ADR-001..005.
+
+### 41. Mi a GitHub szerepe?
+
+- **A RÖVID VÁLASZ:** Verziókezelés és publikálás.
+- **B EGYSZERŰ MAGYARÁZAT:** Itt van a kód, a dokumentáció és a prezentáció.
+- **C SZAKMAI KIEGÉSZÍTÉS:** main ágon elérhető raw PowerMD linkekkel.
+
+### 42. Mi a pandas és a Parquet szerepe?
+
+- **A RÖVID VÁLASZ:** Adatkezelés és hatékony tárolás.
+- **B EGYSZERŰ MAGYARÁZAT:** pandas a táblákhoz, Parquet a mentéshez.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Nagy CIC tábláknál fontos a hatékonyság.
+
+### 43. Mi a pytest szerepe?
+
+- **A RÖVID VÁLASZ:** Automatikus ellenőrzés.
+- **B EGYSZERŰ MAGYARÁZAT:** A POC szerződéseit teszteli.
+- **C SZAKMAI KIEGÉSZÍTÉS:** 13 szintetikus teszt a poc/tests alatt.
+
+### 44. Mi a különbség a publikált eredmény és a saját mérés között?
+
+- **A RÖVID VÁLASZ:** A publikált másoké; a saját még részben tervezett.
+- **B EGYSZERŰ MAGYARÁZAT:** A szakirodalmi szám nem a mi CIC-eredményünk.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Három evidenciakategória kötelezően elválasztva.
+
+### 45. Mi a Discussant 2?
+
+- **A RÖVID VÁLASZ:** Technikai opponensi feladat.
+- **B EGYSZERŰ MAGYARÁZAT:** Peer, dátum és rubrika egy része még UNKNOWN.
+- **C SZAKMAI KIEGÉSZÍTÉS:** docs/discussant-2-checklist.md.
+
+### 46. Mi a legnagyobb kockázat?
+
+- **A RÖVID VÁLASZ:** Rossz adat és téves riasztások.
+- **B EGYSZERŰ MAGYARÁZAT:** Ha az adat zajos, vagy túl sok a téves jelzés, az elemző nem bízik a listában.
+- **C SZAKMAI KIEGÉSZÍTÉS:** Emellett ismeretlen események és számítási korlátok.
+
+## Rövid 10–12 perces főpróba-időzítés (opcionális)
+
+| Perc | Diák | Fókusz |
 | --- | --- | --- |
-| **0:00–1:50** | 01–04 | Üdvözlés (`2026-ST-02`), változások P1 óta (CIC jóváhagyva, IF kivezetve, saját javaslatok külön), frissített passzív specifikáció és 4-lépéses folyamat + kulcs FR/NFR garanciák. |
-| **1:50–4:35** | 05–08 | Mi az SSL (kitakart szavas példa) és miért 2 eltérő modell; **Masked DAE** ($\tilde{x}=(1-m)\odot x+\epsilon$, tiszta inferencia + top-5 reziduum) vs **NeuTraL AD** ($K$ nézet + DCL, $\tau$ hőmérséklet); összehasonlító tábla — **nincs előre győztes!** |
-| **4:35–6:30** | 09–11 | CIC-IDS2017 (jóváhagyott) + Engelen-kiadás (javasolt, >25% irodalmi hiba), `val_normal` $\gamma$ küszöb (nulla `test`-hangolás), szivárgásmentes split, AP vs trapezoid PR-AUC, cél vs mért FPR, `TPR(γ)` vs ROC `TPR@FPR`, LOAFO. |
-| **6:30–8:40** | 12–14 | 5-modulos rendszerarchitektúra, letisztult stack (`scikit-learn` detektor tiltva; 13/13 zöld szintetikus POC), tervezett 4-füles Streamlit MVP wireframe (helykitöltőkkel!). |
-| **8:40–9:50** | 15–16 | 2. féléves `M1`–`M6` / `WP-01`–`WP-16` ütemterv (kitalált dátum nélkül), fő kockázatok (SSL-only tartalék!), kulcshivatkozások (`docs/references.md`, 22 forrás) és tiszta lezárás. |
+| 0:00–0:40 | 01–02 | Bemutatkozás + változások |
+| 0:40–2:00 | 03–04 | Mit tud / hogyan használjuk |
+| 2:00–5:00 | 05–08 | SSL + két modell + miért kettő |
+| 5:00–7:30 | 09–11 | Adat + pontszám + ellenőrzés |
+| 7:30–9:30 | 12–14 | Architektúra + stack + UI |
+| 9:30–11:00 | 15–16 | Terv + kockázatok + zárás |
+| 11:00+ | — | Kérdések |
+
+> A pontos időtartam kurzusfüggő. Ez csak gyakorló keret, nem kötelező limit.
