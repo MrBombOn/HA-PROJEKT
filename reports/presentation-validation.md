@@ -21,3 +21,7 @@
 - 09. dia tábla: `@scale` + kevesebb sor
 
 Vizuális PASS csak élő `/render` + PNG ellenőrzés után.
+
+## 2026-12-08 — illusztratív feliratok eltávolítása
+
+A diák látható tartalmából törölve az „illusztratív / szemléltető / nem valós eredmény” jellegű kiírások. Újraellenőrzés: `1920×1080`, `1366×768`, `1280×720` → `0 issue(s), 0 warning(s)`.
