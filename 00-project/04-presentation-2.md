@@ -241,7 +241,7 @@ flowchart LR
 <!-- @bg slate-900/25 -->
 <!-- @set-align left -->
 
-### Illusztratív példa
+### Számpélda
 
 | | Értékek |
 | --- | --- |
@@ -262,7 +262,7 @@ flowchart LR
 - Teljes vektor visszaállítása
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Az első modellként egy Masked Denoising Autoencodert választottam. A tanítás során a normális hálózati adatok bizonyos értékeit szándékosan eltakarom vagy módosítom. A modell megtanulja helyreállítani az eredeti adatokat. Ehhez először egy belső leírást készít a bemenetről, majd ebből próbálja visszaállítani az eredeti értékeket. A tanítás után már teljes adatokat adok a modellnek. Ha a helyreállított és az eredeti adat között nagy az eltérés, az eseményt gyanúsként jelölhetem meg. A hibát átlagos négyzetes hibával mérem.
+> **ELMONDANDÓ SZÖVEG:** Az első modellként egy Masked Denoising Autoencodert választottam. A tanítás során a normális hálózati adatok bizonyos értékeit szándékosan eltakarom vagy módosítom. A modell megtanulja helyreállítani az eredeti adatokat. Ehhez először egy belső leírást készít a bemenetről, majd ebből próbálja visszaállítani az eredeti értékeket. A tanítás után már teljes adatokat adok a modellnek. Egy számpéldán mutatom be a helyreállítást: ha a helyreállított és az eredeti adat között nagy az eltérés, az eseményt gyanúsként jelölhetem meg. A hibát átlagos négyzetes hibával mérem.
 > **FOGALMAK ÉS RÖVIDÍTÉSEK:** AE — Autoencoder — automatikus kódoló · Masked DAE — Masked Denoising Autoencoder — maszkolt zajálló autoencoder · MSE — Mean Squared Error — átlagos négyzetes hiba · Enkóder / Dekóder — tömörítő / visszaállító háló
 > **ÁTVEZETÉS:** A második modellem egészen más elven dolgozik.
 
@@ -295,9 +295,9 @@ flowchart LR
 <!-- @bg slate-900/25 -->
 <!-- @set-align left -->
 
-### Illusztratív nézetek
+### Nézetek
 
-| Nézet | Példa vektor |
+| Nézet | Vektor |
 | --- | --- |
 | Eredeti | `[0.2, 0.8]` |
 | Átalakítás 1 | `[0.3, 0.7]` |
@@ -317,7 +317,7 @@ flowchart LR
 - Nem rekonstrukciós modell
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A második modellként a NeuTraL AD módszert választottam. Az eredeti flow-adatból több tanulható átalakítást készítek, majd egy közös enkóderrel belső reprezentációkat számolok. A modell azt tanulja meg, hogy az eredeti minta és a saját átalakításai hasonlóak maradjanak, miközben a különböző átalakítások megkülönböztethetők legyenek. Ha egy új esemény megsérti ezt a viszonyrendszert, magas anomáliapontszámot kap. Ez nem támadáscímkéken tanuló osztályozó, és nem autoencoderes helyreállítás.
+> **ELMONDANDÓ SZÖVEG:** A második modellként a NeuTraL AD módszert választottam. Az eredeti flow-adatból több tanulható átalakítást készítek, majd egy közös enkóderrel belső reprezentációkat számolok. A modell azt tanulja meg, hogy az eredeti minta és a saját átalakításai hasonlóak maradjanak, miközben a különböző átalakítások megkülönböztethetők legyenek. Egy számpéldán mutatom be a nézeteket. Ha egy új esemény megsérti ezt a viszonyrendszert, magas anomáliapontszámot kap. Ez nem támadáscímkéken tanuló osztályozó, és nem autoencoderes helyreállítás.
 > **FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség · Cosine similarity — koszinusz-hasonlóság
 > **ÁTVEZETÉS:** Nézzük meg, miért pont ezt a két módszert hasonlítom össze.
 
@@ -432,8 +432,6 @@ flowchart LR
 | B | `0.24` | alatt | normál |
 | C | `0.83` | felett | **megjelölve** |
 
-*Minden érték illusztratív*
-
 ***
 
 <!-- @bg slate-900/25 -->
@@ -458,7 +456,7 @@ flowchart LR
 - A pontszám nem valószínűség
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** Mindkét modellhez saját anomáliapontszámot számolok. A Masked DAE-nél a helyreállítási hiba, a NeuTraL AD-nél a kontrasztív pontszám a döntés alapja. A két skála különböző, ezért mindkét modellhez külön küszöböt kalibrálok a normál validációs mintákon. A dián az A és B esemény a 0.50-es illusztratív küszöb alatt marad, a C felette van, ezért megjelölöm. A pontszám nem támadási valószínűség. A cél-FPR a validációs beállítás, a mért FPR pedig a teszthalmazon derül ki.
+> **ELMONDANDÓ SZÖVEG:** Mindkét modellhez saját anomáliapontszámot számolok. A Masked DAE-nél a helyreállítási hiba, a NeuTraL AD-nél a kontrasztív pontszám a döntés alapja. A két skála különböző, ezért mindkét modellhez külön küszöböt kalibrálok a normál validációs mintákon. Egy számpéldán mutatom be: az A és B esemény a 0.50-es küszöb alatt marad, a C felette van, ezért megjelölöm. A pontszám nem támadási valószínűség. A cél-FPR a validációs beállítás, a mért FPR pedig a teszthalmazon derül ki.
 > **FOGALMAK ÉS RÖVIDÍTÉSEK:** FPR — False Positive Rate — téves pozitív arány · Threshold — küszöbérték · val_normal — külön normál validációs halmaz
 > **ÁTVEZETÉS:** Nézzük, hogyan ellenőrzöm tudományosan a teljesítményt.
 
@@ -623,7 +621,7 @@ flowchart LR
 
 ### TERVEZETT FELHASZNÁLÓI FELÜLET
 
-`CIC-IDS2017_sample.parquet` · 2 modell · illusztratív
+`CIC-IDS2017_sample.parquet` · 2 modell
 
 <!-- @scale 74% -->
 
@@ -634,7 +632,7 @@ flowchart LR
 | 1044 | 0.77 | gyanús |
 
 <!-- @note -->
-> **ELMONDANDÓ SZÖVEG:** A tervezett felületen oldalsávból választom az adatkészletet, az előfeldolgozást, a modellfuttatást és a riasztásokat. A fő nézeten látom a betöltött fájlt, a pontszámtáblát, a szűrést és a rövid összefoglaló metrikákat. Ez egy tényleges képernyővázlat, nem folyamatábra. Minden szám csak illusztráció. A Streamlit alkalmazás a 2. félévben készül el.
+> **ELMONDANDÓ SZÖVEG:** A tervezett felületen oldalsávból választom az adatkészletet, az előfeldolgozást, a modellfuttatást és a riasztásokat. A fő nézeten látom a betöltött fájlt, a pontszámtáblát, a szűrést és a rövid összefoglaló metrikákat. Ezt egy számpéldán mutatom be. A Streamlit alkalmazást a 2. félévben készítem el.
 > **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · MVP — Minimum Viable Product — első használható változat · AP — Average Precision — átlagos precision
 > **ÁTVEZETÉS:** Nézzük a második féléves fejlesztési tervet.
 
