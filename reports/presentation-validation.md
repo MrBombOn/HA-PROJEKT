@@ -35,3 +35,10 @@ A slide SVG-k változatlanok; a `@note` blokkok az owner végleges szövegét ta
 - PowerMD remote mobil viewportok 360×800 / 390×844 / 412×915: 16/16 spoken+glossary+transition, 0 horizontal overflow (böngészős párosítás; fizikai telefon nem).
 - Vizuális regresszió: SVG SHA = main@05bbe7f; render PNG hash = meglévő preview 16/16; 0 issue/0 warning.
 - Részletek: `reports/presentation-2-notes-validation.md`, időtartam: `reports/presentation-2-notes-duration.md`.
+
+
+## 2026-12-08 — owner rövid v2 notes (PR #7)
+
+- Hivatalos szöveg: rövid v2; hosszú elvetve; nincs ÁTVEZETÉS.
+- Natív remote preview: 1 NEXT SLIDE; tartalék KÖVETKEZŐ DIÁK (2 cím, nem owner-szöveg).
+- Mobil 360/390/412: 16/16; vizuális regresszió 16/16; 0 issue/0 warning.
