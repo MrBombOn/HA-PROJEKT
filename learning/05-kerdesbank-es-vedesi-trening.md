@@ -1,6 +1,7 @@
 # Védési kérdésbank — 45+ kérdés három szinten
 
 > Minden válasznál: **A RÖVID VÁLASZ** · **B EGYSZERŰ MAGYARÁZAT** · **C SZAKMAI KIEGÉSZÍTÉS**.
+> A szóbeli A/B válaszokat **egyes szám első személyben** gyakorold.
 >
 > Kapcsolódó anyagok: [`presentation-2-training.md`](presentation-2-training.md), [`complete-presentation-2-script.md`](complete-presentation-2-script.md), [`04-fogalomtar.md`](04-fogalomtar.md).
 
@@ -28,7 +29,7 @@
 
 - **A RÖVID VÁLASZ:** Felügyeltnél ember ad címkét; SSL-nél az adat adja a feladatot.
 - **B EGYSZERŰ MAGYARÁZAT:** Felügyelt példában minden sorhoz ott van, hogy támadás-e. Nálunk a modell tanításkor ezt nem kapja meg.
-- **C SZAKMAI KIEGÉSZÍTÉS:** A címkéket a teszten használjuk kiértékeléshez, nem a tanítás célváltozójaként.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A címkéket a teszten használom kiértékeléshez, nem a tanítás célváltozójaként.
 
 ### 5. Miért normális forgalomból tanulsz?
 
@@ -39,7 +40,7 @@
 ### 6. Hogyan működik az első modell?
 
 - **A RÖVID VÁLASZ:** Hiányos adatot állít helyre.
-- **B EGYSZERŰ MAGYARÁZAT:** Tanuláskor szándékosan hiányossá tesszük az adatot. Ellenőrzéskor azt nézzük, mennyire tudja visszaadni.
+- **B EGYSZERŰ MAGYARÁZAT:** Tanuláskor szándékosan hiányossá tesszük az adatot. Ellenőrzéskor azt nézem, mennyire tudja visszaadni.
 - **C SZAKMAI KIEGÉSZÍTÉS:** Masked Denoising Autoencoder: tanítási korrupció vs inferencia tiszta bemeneten; nagyobb rekonstrukciós eltérés = nagyobb gyanú.
 
 ### 7. Hogyan működik a második modell?
@@ -57,14 +58,14 @@
 ### 9. Miért nem Isolation Forest?
 
 - **A RÖVID VÁLASZ:** Mert nem önfelügyelt tanulás.
-- **B EGYSZERŰ MAGYARÁZAT:** A végleges irány kizárólag SSL modelleket vár el. Az Isolation Forest klasszikus fa-alapú detektor.
+- **B EGYSZERŰ MAGYARÁZAT:** A végleges irány kizárólag SSL modelleket vár el, ezért nem ezt választom. Az Isolation Forest klasszikus fa-alapú detektor.
 - **C SZAKMAI KIEGÉSZÍTÉS:** ADR-003 / BR-03: IF, OCSVM, LOF, PCA kizárva.
 
 ### 10. Mi a CIC-IDS2017?
 
-- **A RÖVID VÁLASZ:** Nyilvános hálózati forgalmi adathalmaz.
-- **B EGYSZERŰ MAGYARÁZAT:** Egy sor egy kapcsolat összefoglalója: időtartam, bájtok, csomagok és hasonló jellemzők.
-- **C SZAKMAI KIEGÉSZÍTÉS:** Jóváhagyott primer benchmark; az Engelen-féle javított kiadás szakmailag javasolt.
+- **A RÖVID VÁLASZ:** A primer benchmarknak választott nyilvános hálózati forgalmi adathalmazom.
+- **B EGYSZERŰ MAGYARÁZAT:** Egy sor egy kapcsolat összefoglalója: időtartam, bájtok, csomagok és hasonló jellemzők. Ezt az adathalmazt én választottam primer benchmarknak.
+- **C SZAKMAI KIEGÉSZÍTÉS:** A prezentációban saját technikai döntésként mutatom. Az Engelen-féle javított kiadás szakmai javaslat. A történeti ADR-002 rekord változatlan.
 
 ### 11. Mi az anomáliapontszám?
 
@@ -75,13 +76,13 @@
 ### 12. Mi a küszöbérték?
 
 - **A RÖVID VÁLASZ:** A vonal, amely felett riasztunk.
-- **B EGYSZERŰ MAGYARÁZAT:** Külön normál validációs adatból állítjuk be, nem a teszthalmazból.
+- **B EGYSZERŰ MAGYARÁZAT:** Külön normál validációs adatból állítom be, nem a teszthalmazból.
 - **C SZAKMAI KIEGÉSZÍTÉS:** γ = Q_{1-α}(S(val_normal)); riasztás ha S(x) ≥ γ.
 
 ### 13. Mi a téves riasztás?
 
 - **A RÖVID VÁLASZ:** Normál esemény gyanúsként jelölése.
-- **B EGYSZERŰ MAGYARÁZAT:** Ez zavaró lehet az elemzőnek, ezért mérjük és kontrolláljuk.
+- **B EGYSZERŰ MAGYARÁZAT:** Ez zavaró lehet az elemzőnek, ezért mérem és kontrollálom.
 - **C SZAKMAI KIEGÉSZÍTÉS:** FPR = false positive rate; elválasztjuk a cél-FPR-t a mért FPR-től.
 
 ### 14. Hogyan ellenőrzöd a rendszert?
@@ -126,7 +127,7 @@
 ### 20. Mi az FPR és a TPR?
 
 - **A RÖVID VÁLASZ:** FPR: téves riasztási arány; TPR: találati arány.
-- **B EGYSZERŰ MAGYARÁZAT:** Azt nézzük, mennyit téved normálon, és mennyit talál meg a támadásokból.
+- **B EGYSZERŰ MAGYARÁZAT:** Azt nézem, mennyit téved normálon, és mennyit talál meg a támadásokból.
 - **C SZAKMAI KIEGÉSZÍTÉS:** Cél-FPR a küszöbállításnál, mért FPR a teszten.
 
 ### 21. Mi a validációs adat szerepe?
@@ -144,7 +145,7 @@
 ### 23. Mi a flow?
 
 - **A RÖVID VÁLASZ:** Egy hálózati kapcsolat összefoglalója.
-- **B EGYSZERŰ MAGYARÁZAT:** Nem nyers csomagfolyamként nézzük, hanem statisztikai sorokként.
+- **B EGYSZERŰ MAGYARÁZAT:** Nem nyers csomagfolyamként nézem, hanem statisztikai sorokként.
 - **C SZAKMAI KIEGÉSZÍTÉS:** Időtartam, bájt, csomag, inter-packet time jellemzők.
 
 ### 24. Mi a Masked DAE magyarázhatósága?
@@ -198,7 +199,7 @@
 ### 32. Mi a különbség a cél-FPR és a mért FPR között?
 
 - **A RÖVID VÁLASZ:** A cél a beállítás, a mért az eredmény.
-- **B EGYSZERŰ MAGYARÁZAT:** A küszöböt cél-FPR alapján állítjuk; a teszten megnézzük a tényleges FPR-t.
+- **B EGYSZERŰ MAGYARÁZAT:** A küszöböt cél-FPR alapján állítjuk; a teszten megnézem a tényleges FPR-t.
 - **C SZAKMAI KIEGÉSZÍTÉS:** ADR-004 szerinti szétválasztás.
 
 ### 33. Mi a τ és a γ különbsége?
@@ -290,7 +291,7 @@
 | Perc | Diák | Fókusz |
 | --- | --- | --- |
 | 0:00–0:40 | 01–02 | Bemutatkozás + változások |
-| 0:40–2:00 | 03–04 | Mit tud / hogyan használjuk |
+| 0:40–2:00 | 03–04 | Mit tud / hogyan használom |
 | 2:00–5:00 | 05–08 | SSL + két modell + miért kettő |
 | 5:00–7:30 | 09–11 | Adat + pontszám + ellenőrzés |
 | 7:30–9:30 | 12–14 | Architektúra + stack + UI |

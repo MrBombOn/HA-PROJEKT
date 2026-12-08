@@ -3,7 +3,7 @@
 **Hallgató:** Horváth Ádám (`DJLZI4`) · Projekt tantárgy (1–2. félév)  
 **Téma:** **2026-ST-02** — *Hálózati anomáliák felismerése önfelügyelt gépi tanulással*  
 **Témavezető (projektbrief szerint):** Tamás STORCZ  
-**Státusz:** Téma jóváhagyva · CIC-IDS2017 primer benchmark jóváhagyva · Kizárólagos önfelügyelt (SSL) architektúra · P1 leadva (`2026-10-21`, történeti rekord megőrizve) · P2 kezdeti technikai javaslat egyszerűsítve és publikálva (`main`)
+**Státusz:** Téma jóváhagyva · Kizárólagos önfelügyelt (SSL) architektúra · P1 leadva (`2026-10-21`) · P2 technikai javaslat publikálva (`main`) · CIC-IDS2017 primer benchmark (prezentációban saját technikai választásként)
 
 ---
 

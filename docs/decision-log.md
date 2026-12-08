@@ -43,3 +43,11 @@ Ez az önálló döntési napló rögzíti a projekt összes mérvadó szakmai, 
 - [`docs/decisions/ADR-004-validation-threshold-and-eval.md`](decisions/ADR-004-validation-threshold-and-eval.md)
 - [`docs/decisions/ADR-005-technology-stack-and-ui.md`](decisions/ADR-005-technology-stack-and-ui.md)
 - [`docs/discussant-2-checklist.md`](discussant-2-checklist.md)
+
+---
+
+## 4. Prezentációs keretezés — pontosító megjegyzés (2026-12-08)
+
+A Presentation 2 élő előadásában a **CIC-IDS2017** a hallgató **saját technikai döntéseként** jelenik meg (primer benchmark választás). A diák, a telefonos jegyzetek és az elmondandó szöveg **nem** állítják, hogy a témavezető külön jóváhagyta a CIC-IDS2017-et.
+
+Ez a prezentációs keretezés **nem írja felül** a fenti történeti `DEC-02` / `ADR-002` rekordokat; azok változatlan történeti dokumentumok maradnak. Az adathalmaz és a módszertan változatlanul CIC-IDS2017 + kizárólagos SSL (Masked DAE + NeuTraL AD).
