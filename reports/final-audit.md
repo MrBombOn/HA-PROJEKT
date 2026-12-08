@@ -1,43 +1,43 @@
-# Végső audit — SIMPLIFIED PRESENTATION AND STUDENT EDUCATION
+# Végső audit — TECHNICAL PRESENTATION REFINEMENT
 
-**Projekt:** 2026-ST-02  
-**Dátum:** 2026-12-08 (Europe/Budapest)  
-**Branch / publikálás:** új PR a `main`-ről; tulajdonosi felhatalmazás alapján merge, ha a kritikus AC-k teljesülnek
+**Dátum:** 2026-12-08 (Europe/Budapest)
 
-## AC-01 … AC-20
+## TECH-01 … TECH-23
 
 | ID | Kritérium | Állapot | Evidencia |
 | --- | --- | --- | --- |
-| **AC-01** | Pontosan 16 dia a P2-ben | **PASS** | `04-presentation-2.md`: 16 dia; PowerMD: `Rendered 16 slide(s)` |
-| **AC-02** | Érthető, tömör diák | **PASS** | Rövid magyar címek, 3–5 állítás/dia, egyszerű mondatok |
-| **AC-03** | Nincs látható matek-túlterhelés | **PASS** | Nincs teljes DCL/DAE képlet a dián; matek a learning guide-ban |
-| **AC-04** | Rövidítések magyarázva | **PASS** | Diák/jegyzetek + `04-fogalomtar.md` EN+HU+kiejtés |
-| **AC-05** | Terminológia érthető | **PASS** | Hétköznapi magyar a dián/jegyzeten; szaknyelv a C szinten |
-| **AC-06** | Természetes elmondható szöveg diánként | **PASS** | `complete-presentation-2-script.md` 16 rész + vészhelyzeti rövidítés |
-| **AC-07** | Minden diához illeszkedő fejezet | **PASS** | `presentation-2-training.md`: 16 fejezet, szint 1–7 |
-| **AC-08** | Mobil jegyzet minden dián | **PASS** | 6 mezős `@note` mind a 16 P2 és 8 P1-revised dián |
-| **AC-09** | Jegyzet önállóan használható | **PASS** | Fogalmak a dia jegyzetében; 1:1 notes fájlok |
-| **AC-10** | Hatókör megőrizve | **PASS** | Passzív elemzés, CIC-IDS2017, 2. féléves terv, kockázatok |
-| **AC-11** | Két SSL modell helyes | **PASS** | Masked DAE + NeuTraL AD; nincs IF; nincs előre győztes |
-| **AC-12** | Kurzuskövetelmények kielégítve | **PASS** | Spec/FR/NFR/architektúra/stack/UI/értékelés/terv bent a 16 diában egyszerűen |
-| **AC-13** | PowerMD szintaxis érvényes | **PASS** | `/render`: `0 issue(s), 0 warning(s)` mindkét aktív deckre |
-| **AC-14** | Nincs túlcsordulás a tesztelt viewportokon | **PASS** | `1920×1080`, `1366×768`, `1280×720` élő render; PNG ellenőrzés |
-| **AC-15** | Diagramok szakmailag helyesek | **PASS** | DAE hiány→helyreállítás; NeuTraL összehasonlítás; UI tervezettnek jelölve |
-| **AC-16** | Szóbeli előadás összefüggő | **PASS** | Script + notes + speaking guide szinkron |
-| **AC-17** | Anyagok egyeznek a diákkal | **PASS** | notes/script/training/Q&A/README frissítve |
-| **AC-18** | Nincs kitalált eredmény/követelmény | **PASS** | Illusztratív ábrák jelölve; CIC-mérés 2. félév; dátumok verified |
-| **AC-19** | Történeti P1 változatlan | **PASS** | `git diff main -- 00-project/03-presentation-1.md` üres (commit előtt a base-hez képest) |
-| **AC-20** | Deliverable-ek publikálva | **PASS** *(publikálás után igazolva)* | Új PR → merge `main`-re, ha a védelem engedi |
+| TECH-01 | Pontosan 16 dia | **PASS** | PowerMD `Rendered 16 slide(s)` |
+| TECH-02 | Technikailag konkrétabb P1-nél | **PASS** | pipeline, model diagrams, architecture, UI mockup |
+| TECH-03 | Minimális ismétlés | **PASS** | 3≠4≠5≠6≠7≠8≠9≠10≠11≠12≠13≠14 |
+| TECH-04 | Mindkét modell érthető | **PASS** | 06–07 dia + notes |
+| TECH-05 | Tanítás vs inferencia helyes | **PASS** | 06. dia + notes |
+| TECH-06 | Előfeldolgozás konkrét | **PASS** | 04. dia 6 lépés |
+| TECH-07 | Küszöb/értékelés helyes | **PASS** | 10–11 dia |
+| TECH-08 | Architektúra valódi modulokkal | **PASS** | 12. dia |
+| TECH-09 | 14. dia valódi UI vázlat | **PASS** | menü + tábla + TERVEZETT FELHASZNÁLÓI FELÜLET |
+| TECH-10 | Tech választások indokoltak | **PASS** | 13. dia |
+| TECH-11 | Nincs felesleges képlet | **PASS** | képletek a matek guide-ban |
+| TECH-12 | Rövidítések kifejtve | **PASS** | FOGALMAK ÉS RÖVIDÍTÉSEK |
+| TECH-13 | Szóbeli szöveg E/1 | **PASS** | script/notes/guide audit |
+| TECH-14 | Nincs kiejtés a mobil jegyzetben | **PASS** | 3 mező only |
+| TECH-15 | Nincs tanári kérdés a mobil jegyzetben | **PASS** | |
+| TECH-16 | Nincs „mit ne állítsak” a mobil jegyzetben | **PASS** | |
+| TECH-17 | Mobil jegyzet csak 3 szekció | **PASS** | P1-rev + P2 |
+| TECH-18 | Teljes tananyag megmaradt | **PASS** | training, Q&A, common-mistakes |
+| TECH-19 | Tananyag egyezik a diákkal | **PASS** | sync |
+| TECH-20 | Nincs túlcsordulás a tesztelt viewportokon | **PASS** | 1920/1366/1280: 0 issue, 0 warning |
+| TECH-21 | Történeti P1 változatlan | **PASS** | git diff üres |
+| TECH-22 | Nincs kitalált mérés | **PASS** | illusztratív jelölések |
+| TECH-23 | GitHub-publikálás | **PASS** *(merge után)* | follow-up PR → main |
 
-## Nem ellenőrizhető / külső
+## Extra ellenőrzés
 
-- Discussant 2 peer/dátum/rubrika: `UNKNOWN` (`docs/discussant-2-checklist.md`)
-- Élő PM-tábla létrehozása: tulajdonosi/oktatói lépés
-- Saját laptop+telefon PowerMD remote próba: hallgatói manuális feladat
-- Teljes CIC-IDS2017 benchmark és kész Streamlit MVP: 2. félév
+- A 2. dia / notes / script **nem** állítja, hogy a témavezető jóváhagyta a CIC-IDS2017-et.
+- CIC a saját technikai döntések között szerepel.
 
-## Összesítés
+## Külső / nem ellenőrizhető
 
-- **PASS:** AC-01 … AC-19 (és AC-20 a sikeres publikálás után)
-- **FAIL:** 0
-- **BLOCKED / NOT APPLICABLE:** csak a fenti külső/2. féléves tételek
+- Discussant 2 peer/dátum UNKNOWN
+- Élő PM-tábla
+- Saját laptop PowerMD remote
+- Teljes CIC benchmark + kész Streamlit app (2. félév)

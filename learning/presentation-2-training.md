@@ -1,24 +1,10 @@
-# Presentation 2 — 16 fejezetes tananyag (nulláról)
+# Presentation 2 — 16 fejezetes technikai tananyag
 
-> **Cél:** A 16 diát úgy megérteni, hogy előzetes ML-tudás nélkül is el tudd magyarázni.  
-> **Szintek minden fejezetben:** 1 kezdő · 2 hasonlat · 3 projektkapcsolat · 4 szakmai · 5 matek · 6 vizsgáztatói kérdések · 7 önellenőrzés.  
-> **Diák:** [`../00-project/04-presentation-2.md`](../00-project/04-presentation-2.md) · **Teljes szöveg:** [`complete-presentation-2-script.md`](complete-presentation-2-script.md) · **Matek:** [`mathematical-foundations.md`](mathematical-foundations.md)
+ > P2 a HOGYAN / MIÉRT / HOGYAN ELLENŐRZÖM szint. A diák érthetőek maradnak; a mélység itt van.
 
-## Alapok a modellek előtt
+> **CIC keretezés a prezentációban:** a CIC-IDS2017-et saját primer benchmark választásként mutatom. A történeti ADR/decision-log rekordok változatlanok.
 
-Mielőtt autoencoderre vagy kontrasztív tanulásra térnél, értsd ezeket:
-
-| Fogalom | Egyszerű jelentés |
-| --- | --- |
-| **Adat** | Számok és jellemzők táblázata (nálunk: hálózati flow sorok). |
-| **Modell** | Szabályrendszer, amely bemenetből kimenetet számol. |
-| **Tanulás** | A modell paramétereinek igazítása példák alapján. |
-| **Neurális háló** | Egymásra épülő számolórétegek. |
-| **Paraméter** | A háló állítható számai. |
-| **Előrejelzés** | A modell által adott kimenet. |
-| **Hiba** | Mennyire tér el a kimenet a kívánttól. |
-| **Tanítás** | A hiba csökkentése sok példán. |
-| **Anomália** | A megszokottól eltérő esemény. |
+> Diák: [`../00-project/04-presentation-2.md`](../00-project/04-presentation-2.md) · Script: [`complete-presentation-2-script.md`](complete-presentation-2-script.md) · Matek: [`mathematical-foundations.md`](mathematical-foundations.md)
 
 ---
 
@@ -26,451 +12,451 @@ Mielőtt autoencoderre vagy kontrasztív tanulásra térnél, értsd ezeket:
 
 ### 1. SZINT — Kezdő magyarázat
 
-Ez a prezentáció a 2026-ST-02 projekt kezdeti technikai javaslatát mutatja be.
+Ez a Presentation 2 a technikai megvalósítás tervét mutatja be.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan ez, mintha egy ház építése előtt lerajzolnánk a tervet: még nincs kész a ház, de tudjuk, mit akarunk építeni.
+Olyan, mintha a funkcionális ötlet után lerajzolnám a konkrét építési tervet.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Horváth Ádám (DJLZI4) a hálózati anomáliák felismerését tervezi önfelügyelt gépi tanulással. A témavezető a brief szerint Tamás STORCZ. Az 1. prezentáció 2026-10-21-én került leadásra.
+A projektem: 2026-ST-02. Az 1. prezentáció 2026-10-21-én került leadásra. Ma azt mutatom meg, hogyan készítem el a rendszert.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A Presentation 2 a kurzus szerinti kezdeti technikai javaslat: specifikáció, modellek, architektúra, értékelés és 2. féléves terv. Nem állítjuk, hogy a teljes CIC-IDS2017 kísérlet már lefutott.
+P2 ≠ P1: P1 a mit szeretnék; P2 a hogyan, miért ezt, hogyan ellenőrzöm.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet ezen a dián. A későbbi fejezetekben jelenik meg a pontszám, a küszöb és a metrikák matematikája.
+Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Miről szól a projekt?  
-  **V:** Hálózati anomáliák felismerése önfelügyelt gépi tanulással.
-- **K:** Ez már kész rendszer?  
-  **V:** Nem. Ez az 1. féléves technikai terv.
+- **K:** Miről szól ez az előadás?  
+  **V:** A technikai megvalósítás tervéről.
+- **K:** Kész már a CIC-mérés?  
+  **V:** Nem, az a 2. félév feladata.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] El tudom mondani a címet, a nevemet és a projektkódot 2–3 mondatban?
-- [ ] Tudom, hogy ez terv, nem kész mérés?
+- [ ] Elmondom egyes szám első személyben a bemutatkozást?
+- [ ] Nem állítom, hogy a rendszer kész?
 
 ---
 
-## 02. fejezet — Mi változott az első előadás óta?
+## 02. fejezet — Változások az első előadás óta
 
 ### 1. SZINT — Kezdő magyarázat
 
-Az első előadás óta a projekt iránya tisztább lett: jóváhagyott adathalmaz, kizárólagos önfelügyelt modellek.
+A témavezetői döntések: elfogadott téma, kizárólagos SSL, Isolation Forest eltávolítása. A CIC-IDS2017-et én választottam.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mintha egy receptből kivennénk egy nem illő hozzávalót, és rögzítenénk a végleges alapanyagokat.
+Olyan, mintha a keretszabályokat rögzítenék, a konkrét eszköztárat pedig én állítanám össze.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Jóváhagyott: CIC-IDS2017 és passzív hatókör. Kivezetve: Isolation Forest. Saját javaslat: Masked DAE + NeuTraL AD, frissített specifikáció.
+Saját döntéseim: CIC-IDS2017 primer benchmark, Masked DAE + NeuTraL AD, technikai terv. A prezentációban nem állítom, hogy a témavezető külön jóváhagyta a CIC-t.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A döntéseket ADR-ekben és a decision-logban dokumentáljuk. A jóváhagyott döntést elválasztjuk a saját technikai javaslatainktól. Az Engelen-féle javított kiadás javasolt, külön jóváhagyása nem igazolt.
+Történeti ADR/decision-log rekordok változatlanok; a prezentációs keretezés követi a tulajdonosi pontosítást.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet. A döntési elv: Isolation Forest nem SSL, ezért nem része a kizárólagos SSL összehasonlításnak.
+Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mi a legfontosabb változás?  
-  **V:** Isolation Forest kikerült, csak SSL maradt, CIC-IDS2017 jóváhagyva.
-- **K:** Mi a saját javaslat?  
-  **V:** A két SSL modell és a frissített technikai terv.
+- **K:** Mi a három témavezetői döntés?  
+  **V:** Téma, kizárólagos SSL, IF eltávolítása.
+- **K:** Ki választotta a CIC-IDS2017-et?  
+  **V:** Én, primer benchmarknak.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Elválasztom a jóváhagyott döntést a saját javaslattól?
-- [ ] Nem mondom, hogy az Isolation Forest rossz, csak hogy nem SSL?
+- [ ] Elválasztom a témavezetői és saját döntéseket?
+- [ ] Nem mondom a dián, hogy a CIC témavezetőileg jóváhagyott?
 
 ---
 
-## 03. fejezet — Mit fog tudni az alkalmazás?
+## 03. fejezet — Aktualizált specifikáció
 
 ### 1. SZINT — Kezdő magyarázat
 
-Az alkalmazás adatot dolgoz fel, megtanulja a normál forgalmat, megjelöli a gyanús eseteket, és két modellt hasonlít össze.
+Bemenet: CSV/Parquet. Feldolgozás: tisztítás + két modell. Kimenet: pontszám, lista, metrikák, export.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy figyelő kamera, amely jelzi a furcsa mozgást, de nem zárja be az ajtót helyetted.
+Olyan, mint egy mérőlabor: minta be, vizsgálat, jegyzőkönyv ki.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Funkcionálisan: flow-adat be → tisztítás → SSL modellek → pontszám és lista. Passzív hatókör: nincs automatikus blokkolás, nincs támadásvégrehajtás.
+Passzív hatókör. Nem ismétlem a P1 felhasználó/scope vitáját.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A specifikáció FR/NFR/UC követelményei ezt rögzítik. A rendszer elemzői döntéstámogató eszköz, nem IPS.
+FR/NFR a specifikációban; itt a technikai I/O a lényeg.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet. A kimenet anomáliapontszám és rangsorolt lista.
+Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
+- **K:** Mi a kimenet?  
+  **V:** Pontszám, megjelölt események, metrikák, export.
 - **K:** Blokkol a rendszer?  
-  **V:** Nem, csak jelez.
-- **K:** Mit hasonlít össze?  
-  **V:** Két SSL modellt azonos szabályokkal.
-
-### 7. SZINT — Önellenőrzés
-
-- [ ] Tudom felsorolni, mit tud és mit nem?
-- [ ] Nem ígérek SOC-integrációt?
-
----
-
-## 04. fejezet — Hogyan használjuk majd?
-
-### 1. SZINT — Kezdő magyarázat
-
-Négy lépés: adatok betöltése, előkészítése, modellek futtatása, gyanús események áttekintése.
-
-### 2. SZINT — Hétköznapi hasonlat
-
-Olyan, mint egy laboratóriumi mérés: előkészíted a mintát, lefuttatod a vizsgálatot, majd megnézed az eredményt.
-
-### 3. SZINT — Kapcsolat ehhez a projekthez
-
-A funkcionális elvárás a mit: tanuljon csak normálból, adjon listát. A nem-funkcionális a hogyan: reprodukálhatóan, ellenőrizhetően, hallgatói gépen is.
-
-### 4. SZINT — Szakmai magyarázat
-
-Kulcs FR: normal-only train, külön validációs küszöb, top eltérő jellemzők. Kulcs NFR: seed, menthető artefaktok, erőforrás-korlát.
-
-### 5. SZINT — Matek (ha releváns)
-
-Nincs képlet a dián. A reprodukálhatóság rögzített seeddel és konfigurációval jár.
-
-### 6. SZINT — Vizsgáztatói kérdések
-
-- **K:** Mi a négy lépés?  
-  **V:** Betöltés → előkészítés → futtatás → lista.
-- **K:** Mi a különbség FR és NFR között?  
-  **V:** FR = mit csinál; NFR = milyen minőségben.
-
-### 7. SZINT — Önellenőrzés
-
-- [ ] Elmondom a négy lépést szabadon?
-- [ ] Nem sorolok fel minden FR-kódot feleslegesen?
-
----
-
-## 05. fejezet — Mi az önfelügyelt tanulás?
-
-### 1. SZINT — Kezdő magyarázat
-
-Az önfelügyelt tanulásnál a modell a saját adatából készít tanulófeladatot.
-
-### 2. SZINT — Hétköznapi hasonlat
-
-Ha egy mondatból hiányzik egy szó, a szövegkörnyezetből kitalálhatod. A modell is hasonló feladatot kap az adatból.
-
-### 3. SZINT — Kapcsolat ehhez a projekthez
-
-Hálózati flow-nál a jellemzőkből tanul. Tanításkor nincs szükség támadáscímkére. A címkéket a későbbi ellenőrzéshez használjuk.
-
-### 4. SZINT — Szakmai magyarázat
-
-SSL (Self-Supervised Learning): a célváltozót az inputból generáljuk (pretext task). Ez nem azonos a felügyelt osztályozással, és nem is azt jelenti, hogy a projektben sehol sincs címke.
-
-### 5. SZINT — Matek (ha releváns)
-
-Nincs képlet. A lényeg: tanítási jel a bemenetből jön.
-
-### 6. SZINT — Vizsgáztatói kérdések
-
-- **K:** Mi az SSL magyarul?  
-  **V:** Önfelügyelt tanulás.
-- **K:** Használtok egyáltalán címkét?  
-  **V:** Tanításkor nem; teszten igen, ellenőrzéshez.
-
-### 7. SZINT — Önellenőrzés
-
-- [ ] Tudok egy egyszerű példát mondani?
-- [ ] Nem állítom, hogy sehol nincs címke?
-
----
-
-## 06. fejezet — Első modell: Masked DAE
-
-### 1. SZINT — Kezdő magyarázat
-
-Az első modell hiányos adat helyreállításából tanul.
-
-### 2. SZINT — Hétköznapi hasonlat
-
-Olyan, mintha egy hiányzó számot kellene kitalálni egy sorban: 12, ?, 34 → a modell 78-at tippel.
-
-### 3. SZINT — Kapcsolat ehhez a projekthez
-
-Masked Denoising Autoencoder: tanításkor maszkolunk/zajlunk, csak normál forgalomból. Ellenőrzéskor tiszta bemeneten nézzük a helyreállítási eltérést.
-
-### 4. SZINT — Szakmai magyarázat
-
-Tanítás: korrupt bemenet → rekonstrukció. Inferencia: tiszta x → S_DAE(x) rekonstrukciós hiba. Nagyobb hiba → nagyobb gyanú. Top-k oszlopeltérés magyarázatot ad.
-
-### 5. SZINT — Matek (ha releváns)
-
-Egyszerű példa: eredeti 80, helyreállított 78. Az eltérés 2. Ha sok jellemzőn nagy az eltérés, nő a pontszám. A teljes négyzetes hiba képlete a mathematical-foundations.md-ben van.
-
-### 6. SZINT — Vizsgáztatói kérdések
-
-- **K:** Mit tanul a Masked DAE?  
-  **V:** Hiányos normál adat helyreállítását.
-- **K:** A nagy eltérés támadás?  
-  **V:** Nem bizonyíték, csak gyanú.
-
-### 7. SZINT — Önellenőrzés
-
-- [ ] Elmondom a 12 / ? / 78 példát?
-- [ ] Különválasztom a tanítást és az ellenőrzést?
-
----
-
-## 07. fejezet — Második modell: NeuTraL AD
-
-### 1. SZINT — Kezdő magyarázat
-
-A második modell tanult módosításokat hasonlít össze.
-
-### 2. SZINT — Hétköznapi hasonlat
-
-Olyan, mintha ugyanarról a tárgyról több szögből készítenél képet, és azt néznéd, mennyire illeszkednek egymáshoz.
-
-### 3. SZINT — Kapcsolat ehhez a projekthez
-
-NeuTraL AD: Neural Transformation Learning for Anomaly Detection. Nem felügyelt osztályozó. A pontszám a tanult összehasonlításból jön.
-
-### 4. SZINT — Szakmai magyarázat
-
-K tanult transzformáció, DCL-alapú determinisztikus pontszám. A teljes DCL képlet csak a tananyagban van, a dián nem.
-
-### 5. SZINT — Matek (ha releváns)
-
-Nincs teljes DCL a dián. Intuíció: ha az új minta megsérti a tanult viszonyokat, nő a pontszám. A τ hőmérséklet a tanulás élességét állítja, nem a riasztási küszöb.
-
-### 6. SZINT — Vizsgáztatói kérdések
-
-- **K:** Felügyelt osztályozó a NeuTraL AD?  
   **V:** Nem.
-- **K:** Hol van a DCL képlet?  
-  **V:** A learning anyagban, nem a dián.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Elmondom a négy lépéses folyamatot?
-- [ ] Nem keverem a τ-t a küszöbbel?
+- [ ] Elmondom a bemenet–feldolgozás–kimenet hármast?
+- [ ] Nem ígérek IPS-t?
 
 ---
 
-## 08. fejezet — Miért két modell?
+## 04. fejezet — Technikai adatfeldolgozási folyamat
 
 ### 1. SZINT — Kezdő magyarázat
 
-Két különböző tanulási elvet hasonlítunk össze ugyanazon az adaton és szabályokon.
+Nyers adatok → oszlopellenőrzés → tisztítás → felosztás → skálázás → modellbemenet.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mintha két különböző edzésmódszert próbálnál ki ugyanazon a pályán, ugyanazzal a stopperezzel.
+Olyan, mint egy ellenőrzőpontos futószalag.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Masked DAE = helyreállítás. NeuTraL AD = összehasonlítás. Nincs előre győztes. A 2. féléves mérések döntenek.
+Kizárom a címkét és az azonosítókat a modellbemenetből. A skálázó fit csak train_normal-on fut.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A projektbrief legalább két megközelítés összevetését várja. Klasszikus baseline-ok kizárva. Egy szintetikus POC nem dönti el a rangsort.
+Leakage-ellenálló előfeldolgozás: hiányzó/érvénytelen érték, duplikátum, numerikus jellemzők.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet. A döntési szabály: azonos adat, azonos split, azonos metrikák.
+RobustScaler medián/IQR; paraméterek csak normál tanítóadatból.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Melyik a jobb?  
-  **V:** Még nem tudjuk.
-- **K:** Miért nem elég egy modell?  
-  **V:** Mert a cél az összehasonlítás.
+- **K:** Miért kell oszlopellenőrzés?  
+  **V:** Hogy a várt jellemzők és típusok meglegyenek.
+- **K:** Hol illeszted a skálázót?  
+  **V:** Csak a normál tanítóhalmazon.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Kimondom, hogy nincs előre győztes?
-- [ ] Nem adok POC-ot teljes CIC-eredménynek?
+- [ ] Felsorolom a hat lépést?
+- [ ] Indokolom a leakage elleni lépéseket?
 
 ---
 
-## 09. fejezet — Milyen adatokkal dolgozunk?
+## 05. fejezet — Önfelügyelt tanulás
 
 ### 1. SZINT — Kezdő magyarázat
 
-A CIC-IDS2017 nyilvános hálózati forgalmi adathalmaz.
+A tanulójel az adatból keletkezik. Hálózati példa: flow jellemzők összefüggése.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Egy sor olyan, mint egy útlevél-összefoglaló egy kapcsolatról: mennyi ideig tartott, mennyi adat ment át.
+Nem a hiányzó szavas hasonlat ismétlése, hanem forgalmi jellemzők.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Jellemzők: időtartam, bájtok, csomagok, csomagközi idők. Kell tisztítás. Korlátokat dokumentálunk. Nincs kitalált eredmény.
+A címke a normal minták kiválasztásához és a teszt kiértékeléséhez kell; nem SSL célváltozó.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A CIC-IDS2017 jóváhagyott primer benchmark. Az Engelen et al. által feltárt hibák miatt a javított kiadás szakmailag javasolt. Azonosítók (Flow ID, IP, Timestamp) kikerülnek a tanulójelekből.
+Felügyelt vs klasszikus unsupervised vs SSL megkülönböztetése.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet. A fontos elv: a tanítójelek ne tartalmazzanak azonosító szivárgást.
+Nincs képlet a dián.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mi a CIC-IDS2017?  
-  **V:** Nyilvános hálózati forgalmi benchmark.
-- **K:** Miért kell tisztítás?  
-  **V:** Hibák, zaj és gondos címkekezelés miatt.
+- **K:** Használsz címkét?  
+  **V:** Felosztáshoz és kiértékeléshez igen; SSL célként nem.
+- **K:** Miért SSL?  
+  **V:** Mert a tanítási cél a forgalomból jön.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Nem mondok kitalált pontosságot?
-- [ ] Tudom, hogy a CIC jóváhagyott, az Engelen-javítás javasolt?
+- [ ] Nem állítom, hogy sehol nincs címke?
+- [ ] Tudok egy flow-példát mondani?
 
 ---
 
-## 10. fejezet — Hogyan ismerünk fel egy anomáliát?
+## 06. fejezet — Masked Denoising Autoencoder
 
 ### 1. SZINT — Kezdő magyarázat
 
-Minden esemény kap egy pontszámot; a küszöb feletti eseteket megjelöljük.
+Eredeti → maszk/zaj → enkóder → belső reprezentáció → dekóder → helyreállítás.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy lázmérő: a magasabb érték figyelmeztet, de önmagában nem diagnózis.
+Illusztratív: [12,80,34] → [12,0,34] → [13,78,33].
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-A küszöb külön normál validációs adatból jön. A pontszám nem támadásbizonyíték és nem támadási valószínűség. A dián szereplő ábra illusztratív.
+Tanítás: rontott bemenet, tiszta cél. Következtetés: tiszta bemenet, rekonstrukciós hiba = pontszám. Teljes vektor visszaállítása.
 
 ### 4. SZINT — Szakmai magyarázat
 
-γ = a val_normal pontszámok felső kvantilise a cél-FPR szerint. Riasztás, ha S(x) ≥ γ. A test nem vesz részt a küszöbállításban.
+MSE a notesban/matek guide-ban. Nem csak maszkolt cellák célja.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Egyszerű példa: ha a validációs normál pontszámok 0.1, 0.2, 0.3, 0.8, és a legfelső 25%-ot vágjuk, a küszöb 0.8 körül alakul. A pontos kvantilis-számítás a matek guide-ban van.
+MSE példa: ha eltérések kicsik, alacsony pontszám; ha nagyok, magas.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mi a pontszám?  
-  **V:** A gyanú mértéke.
-- **K:** Mi a küszöb?  
-  **V:** A vonal, ami felett riasztunk.
+- **K:** Mi a különbség tanítás és következtetés között?  
+  **V:** Tanításkor rontok, következtetéskor tiszta bemenetet adok.
+- **K:** Mit mér a pontszám?  
+  **V:** Helyreállítási hibát.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Nem mondom, hogy ez valószínűség?
-- [ ] A küszöb forrása a val_normal?
+- [ ] Elmondom az enkóder–dekóder láncot?
+- [ ] Jelölöm, hogy a példa illusztratív?
 
 ---
 
-## 11. fejezet — Honnan tudjuk, hogy jól működik?
+## 07. fejezet — NeuTraL AD
 
 ### 1. SZINT — Kezdő magyarázat
 
-Külön tanító-, validációs és teszthalmazon ellenőrizzük a rendszert.
+Eredeti → tanult átalakítások → közös enkóder → reprezentációk → hasonlóság → pontszám.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mintha külön gyakorolnál, külön beállítanád a határt, és külön vizsgáznál.
+Illusztratív 2D nézetvektorok a dián.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Nézzük: megtalált támadások, téves riasztások, két modell összehasonlítása. A képletek a tananyagban vannak.
+Nem felügyelt osztályozó, nem autoencoder. DCL csak rövidítésként.
 
 ### 4. SZINT — Szakmai magyarázat
 
-Metrikák: AP (elsődleges), AUROC, TPR, FPR. Elválasztjuk a cél-FPR-t a mért FPR-től. LOAFO az ismeretlen támadáscsalád vizsgálatára tervezett.
+Koszinusz-hasonlóság hétköznapi nyelven: irányok egyezése.
 
 ### 5. SZINT — Matek (ha releváns)
 
-AP és trapéz PR-AUC nem ugyanaz. Kis példa a mathematical-foundations.md-ben: AP = 5/6 ≈ 0.833, trapéz PR-AUC = 19/24 ≈ 0.792.
+Teljes DCL képlet a matek guide-ban.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Miért kell teszthalmaz?  
-  **V:** Hogy függetlenül ellenőrizzünk.
-- **K:** Mi a téves riasztás?  
-  **V:** Normál esemény gyanúsként jelölése.
+- **K:** Ez osztályozó?  
+  **V:** Nem.
+- **K:** Mi a DCL?  
+  **V:** Determinisztikus kontrasztív veszteség.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Elválasztom train/val/test szerepét?
-- [ ] Nem keverem az AP-t a trapéz PR-AUC-val?
+- [ ] Elválasztom a NeuTraL AD-t a DAE-tól?
+- [ ] Nem írom fel a teljes DCL-t?
 
 ---
 
-## 12. fejezet — Hogyan épül fel a rendszer?
+## 08. fejezet — Modellválasztás
 
 ### 1. SZINT — Kezdő magyarázat
 
-Adathalmaz → adatfeldolgozás → két modell → kiértékelés → felhasználói felület.
+Összehasonlító tábla: cél, pontszám, magyarázhatóság, költség, korlát.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy futószalag: minden állomásnak egy feladata van.
+Két út, azonos pálya.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Az adatmodul tisztít, a modellek pontszámot adnak, a kiértékelés küszöböl és mér, a felület megjeleníti az eredményt.
+Nincs előre győztes; várható tulajdonság ≠ mért eredmény.
 
 ### 4. SZINT — Szakmai magyarázat
 
-Ez a logikai architektúra. A felület 2. féléves Streamlit MVP. A POC csak szintetikus szerződés-füstteszt.
+Alternatívák röviden a research-review alapján.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs képlet. A modulhatárok csökkentik a keveredést és a hibázást.
+Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mik a fő modulok?  
-  **V:** Adat, modellek, kiértékelés, felület.
-- **K:** Hol dönt a rendszer?  
-  **V:** A kiértékelésben, pontszám és küszöb alapján.
+- **K:** Miért két modell?  
+  **V:** Két eltérő SSL-elv összehasonlításához.
+- **K:** Van győztes?  
+  **V:** Nincs előre.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Elmondom az öt lépést?
-- [ ] Nem állítom, hogy a UI kész?
+- [ ] Táblázattal indokolok?
+- [ ] Nem hirdetek győztest?
 
 ---
 
-## 13. fejezet — Milyen technológiákat használunk?
+## 09. fejezet — CIC-IDS2017 és konkrét adatok
 
 ### 1. SZINT — Kezdő magyarázat
 
-Python, PyTorch, pandas, Parquet, scikit-learn segédek, Streamlit, pytest, GitHub.
+Illusztratív flow-tábla + RobustScaler csak train_normal-on.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy műhely szerszámkészlete: minden eszköznek megvan a szerepe.
+Egy sor = kapcsolat-összefoglaló.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-PyTorch a két SSL modellhez, pandas/Parquet az adatokhoz, Streamlit a tervezett felülethez, pytest a tesztekhez, GitHub a verziókezeléshez.
+Én választottam primer benchmarknak. Javított kiadás szakmai javaslat.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A stack ADR-005 szerint egységes. A scikit-learn nem Isolation Forest baseline-hoz kell, hanem segédműveletekhez.
+Címke felosztáshoz/értékeléshez; azonosítók kizárva.
+
+### 5. SZINT — Matek (ha releváns)
+
+Skálázási intuíció: különböző mértékegységek összevethetővé tétele.
+
+### 6. SZINT — Vizsgáztatói kérdések
+
+- **K:** Mi megy a modellbe?  
+  **V:** Numerikus jellemzők.
+- **K:** Hol tanul a scaler?  
+  **V:** Csak train_normal-on.
+
+### 7. SZINT — Önellenőrzés
+
+- [ ] Nem állítom a CIC témavezetői jóváhagyását a prezentációban?
+- [ ] Jelölöm az illusztratív sorokat?
+
+---
+
+## 10. fejezet — Anomáliapontszám és küszöb
+
+### 1. SZINT — Kezdő magyarázat
+
+Illusztratív A/B/C és 0.50 küszöb; C megjelölve.
+
+### 2. SZINT — Hétköznapi hasonlat
+
+Külön skála → külön küszöb modelleként.
+
+### 3. SZINT — Kapcsolat a projektemhez
+
+Cél-FPR validáción, mért FPR teszten. Nem valószínűség.
+
+### 4. SZINT — Szakmai magyarázat
+
+DAE rekonstrukciós vs NeuTraL kontrasztív pontszám.
+
+### 5. SZINT — Matek (ha releváns)
+
+Kvantilis-küszöb részlete a matek guide-ban.
+
+### 6. SZINT — Vizsgáztatói kérdések
+
+- **K:** Miért külön küszöb?  
+  **V:** Mert a pontszámok skálája különbözik.
+- **K:** A pontszám valószínűség?  
+  **V:** Nem.
+
+### 7. SZINT — Önellenőrzés
+
+- [ ] Elmondom melyik esemény kerül megjelölésre?
+- [ ] Elválasztom a cél- és mért FPR-t?
+
+---
+
+## 11. fejezet — Tudományos kiértékelés
+
+### 1. SZINT — Kezdő magyarázat
+
+Tanítás / küszöbkalibrálás / független teszt.
+
+### 2. SZINT — Hétköznapi hasonlat
+
+Példa: 100 támadásból 80 találat → 80% recall.
+
+### 3. SZINT — Kapcsolat a projektemhez
+
+AP, TPR, FPR, AUROC; accuracy kevés. AP ≠ trapéz PR-AUC.
+
+### 4. SZINT — Szakmai magyarázat
+
+Tervezett időalapú felosztás, ha dokumentált.
+
+### 5. SZINT — Matek (ha releváns)
+
+Numerikus példák a matek guide-ban.
+
+### 6. SZINT — Vizsgáztatói kérdések
+
+- **K:** Miért kell külön teszt?  
+  **V:** Hogy a hangolás ne lássa a vizsgát.
+- **K:** Mi a recall példa?  
+  **V:** 80/100 = 80%.
+
+### 7. SZINT — Önellenőrzés
+
+- [ ] Felsorolom a metrikákat magyarul?
+- [ ] Nem kezelem a tesztet hangolásra?
+
+---
+
+## 12. fejezet — Moduláris rendszerarchitektúra
+
+### 1. SZINT — Kezdő magyarázat
+
+CSV/Parquet → validáció → preprocessing → két PyTorch modell → kiértékelés → Streamlit → export.
+
+### 2. SZINT — Hétköznapi hasonlat
+
+TERVEZETT modulok, mentett artefaktok.
+
+### 3. SZINT — Kapcsolat a projektemhez
+
+Tanítás és következtetés felelőssége szétválasztva. Nem a 4. dia munkafolyamat ismétlése.
+
+### 4. SZINT — Szakmai magyarázat
+
+Mentés: preprocessing config, model weights, thresholds.
+
+### 5. SZINT — Matek (ha releváns)
+
+Nincs képlet.
+
+### 6. SZINT — Vizsgáztatói kérdések
+
+- **K:** Mit mentesz el?  
+  **V:** Konfigot, modellparamétereket, küszöböket.
+- **K:** Kész a UI?  
+  **V:** Nem, tervezett.
+
+### 7. SZINT — Önellenőrzés
+
+- [ ] Elmondom a modulokat?
+- [ ] Nem ismétlem a 4. dia lépéseit?
+
+---
+
+## 13. fejezet — Technológiák
+
+### 1. SZINT — Kezdő magyarázat
+
+Minden eszközre: cél + miért alkalmas.
+
+### 2. SZINT — Hétköznapi hasonlat
+
+scikit-learn csak skálázás/metrika, nem klasszikus detektor.
+
+### 3. SZINT — Kapcsolat a projektemhez
+
+Egységes Python/PyTorch stack.
+
+### 4. SZINT — Szakmai magyarázat
+
+Streamlit, pytest, GitHub a felülethez és minőséghez.
 
 ### 5. SZINT — Matek (ha releváns)
 
@@ -479,34 +465,34 @@ Nincs képlet.
 ### 6. SZINT — Vizsgáztatói kérdések
 
 - **K:** Miért PyTorch?  
-  **V:** Mindkét SSL modell ugyanazon a kereten megvalósítható.
-- **K:** Mi a Streamlit szerepe?  
-  **V:** Tervezett elemzői felület.
+  **V:** Mindkét SSL modellhez.
+- **K:** Miért nem IF a sklearn-ben?  
+  **V:** Mert klasszikus detektor, ki van zárva.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Tudok egy mondatot mondani minden eszközről?
-- [ ] Nem mondom, hogy a Streamlit MVP kész?
+- [ ] Indokolok eszközönként?
+- [ ] Nem mondom, hogy a Streamlit app kész?
 
 ---
 
-## 14. fejezet — Milyen lesz az alkalmazás?
+## 14. fejezet — Tényleges felületi vázlat
 
 ### 1. SZINT — Kezdő magyarázat
 
-Négy nézetes tervezett felület: betöltés, előkészítés, futtatás, eredmények.
+Oldalsáv + fő nézet: adat, tábla, illusztratív metrikák.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy alkalmazás vázlatrajza a végleges design előtt.
+Ez képernyővázlat, nem flowchart.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Ez TERVEZETT FELÜLET / wireframe. A 2. félévben készül Streamlit MVP-ként.
+TERVEZETT FELHASZNÁLÓI FELÜLET; minden szám illusztratív.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A felhasználó látja az állapotot, lefuttatja a modelleket, és átnézi a gyanús eseményeket. Nem éles SOC konzol.
+Nem azt jelenti, hogy a Streamlit app létezik.
 
 ### 5. SZINT — Matek (ha releváns)
 
@@ -514,35 +500,35 @@ Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Ez kész képernyő?  
-  **V:** Nem, tervezett wireframe.
-- **K:** Mik a nézetek?  
-  **V:** Betöltés, előkészítés, futtatás, eredmények.
+- **K:** Ez kész alkalmazás?  
+  **V:** Nem, tervezett vázlat.
+- **K:** Mit látok a fő nézeten?  
+  **V:** Pontszámtáblát és összefoglaló metrikákat.
 
 ### 7. SZINT — Önellenőrzés
 
 - [ ] Kimondom, hogy tervezett?
-- [ ] Nem mutatom kész terméknek?
+- [ ] Nem mutatok kész screenshotnak?
 
 ---
 
-## 15. fejezet — Mi a következő félév terve?
+## 15. fejezet — Második féléves terv
 
 ### 1. SZINT — Kezdő magyarázat
 
-Hat lépés: adat, megvalósítás, tanítás, mérés, alkalmazás, dokumentáció.
+M1–M6 függőségekkel és elvárt deliverable-ekkel.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint egy félévnyi projektterv ellenőrzőlistával.
+Nincs kitalált dátum.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-A részletes WP-k a 05-project-2-roadmap.md-ben vannak. Nincs kitalált naptári dátum.
+M2←M1 … M6←M5.
 
 ### 4. SZINT — Szakmai magyarázat
 
-M1–M6: adat-előkészítés, modellek, tanítás, mérések/LOAFO, Streamlit MVP, CI/dokumentáció/védés.
+Részletek a roadmapben.
 
 ### 5. SZINT — Matek (ha releváns)
 
@@ -550,48 +536,48 @@ Nincs képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mi az első lépés?  
-  **V:** Adatok előkészítése.
-- **K:** Van már pontos dátum?  
-  **V:** Nem találunk ki jóváhagyatlan dátumokat.
+- **K:** Mi az M1?  
+  **V:** Adatbeszerzés és audit.
+- **K:** Van pontos határidő?  
+  **V:** Nem találok ki most.
 
 ### 7. SZINT — Önellenőrzés
 
-- [ ] Elmondom a hat lépést?
-- [ ] Nem ígérek kitalált határidőt?
+- [ ] Elmondom a függéseket?
+- [ ] Nem ígérek kitalált dátumot?
 
 ---
 
-## 16. fejezet — Összefoglalás és kockázatok
+## 16. fejezet — Kockázatok és összefoglalás
 
 ### 1. SZINT — Kezdő magyarázat
 
-Cél: gyanús események jelzése két SSL megközelítéssel; utána jön a 2. féléves megvalósítás.
+Kockázat→válasz párok + állapot: kész terv, POC igazolt, CIC/UI hátra.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
-Olyan, mint a terv záró oldala: cél, kockázatok, következő lépés.
+Első személyű zárás.
 
-### 3. SZINT — Kapcsolat ehhez a projekthez
+### 3. SZINT — Kapcsolat a projektemhez
 
-Kockázatok: hibás adat, téves riasztás, nem látott események, számítási korlát. Források: docs/references.md.
+Források: docs/references.md.
 
 ### 4. SZINT — Szakmai magyarázat
 
-A tudományos minőség megmarad, a prezentáció viszont egyszerűbb lett. A részletek a learning anyagban vannak.
+Megkülönböztetem a kész / POC / 2. félév kategóriákat.
 
 ### 5. SZINT — Matek (ha releváns)
 
-Nincs új képlet. A kockázatkezelés a tisztításban, a küszöbölésben, a metrikákban és a reális erőforrástervben jelenik meg.
+Nincs új képlet.
 
 ### 6. SZINT — Vizsgáztatói kérdések
 
-- **K:** Mi a cél?  
-  **V:** Gyanús hálózati események jelzése SSL modellekkel.
-- **K:** Mi a következő lépés?  
-  **V:** 2. féléves megvalósítás.
+- **K:** Mi készült el?  
+  **V:** Spec és technikai terv.
+- **K:** Mi igazolt?  
+  **V:** Szintetikus POC.
 
 ### 7. SZINT — Önellenőrzés
 
 - [ ] Természetesen zárok?
-- [ ] Nem állítom, hogy a kockázatokat már megoldottuk?
+- [ ] Nem állítom, hogy a CIC-kísérlet kész?
