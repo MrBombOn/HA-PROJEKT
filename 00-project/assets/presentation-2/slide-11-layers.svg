@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img">
+<rect width="1280" height="340" fill="#151B26"/>
+
+  <rect x="30" y="30" width="390" height="280" rx="16" fill="#222E3E" stroke="#0891B2" stroke-width="2"/>
+  <text x="50" y="70" fill="#67E8F9" font-size="22" font-family="Segoe UI,Arial,sans-serif" font-weight="700">01</text>
+  <text x="50" y="105" fill="#67E8F9" font-size="18" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Adatkezelési réteg</text>
+  <text x="50" y="145" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Betöltés, ellenőrzés, tisztítás és skálázás</text>
+  <text x="50" y="185" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">pandas · NumPy · Parquet · scikit-learn</text>
+  <text x="50" y="230" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Kimenet:</text>
+  <text x="50" y="255" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Feldolgozott, modellnek átadható adatok</text>
+<line x1="420" y1="170" x2="440" y2="170" stroke="#67E8F9" stroke-width="3"/>
+  <rect x="440" y="30" width="390" height="280" rx="16" fill="#222E3E" stroke="#818CF8" stroke-width="2"/>
+  <text x="460" y="70" fill="#67E8F9" font-size="22" font-family="Segoe UI,Arial,sans-serif" font-weight="700">02</text>
+  <text x="460" y="105" fill="#67E8F9" font-size="18" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Gépi tanulási réteg</text>
+  <text x="460" y="145" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Tanítás, felismerés és kiértékelés</text>
+  <text x="460" y="185" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">PyTorch · Masked DAE · NeuTraL AD</text>
+  <text x="460" y="230" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Kimenet:</text>
+  <text x="460" y="255" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Betanított modellek és anomáliapontszámok</text>
+<line x1="830" y1="170" x2="850" y2="170" stroke="#67E8F9" stroke-width="3"/>
+  <rect x="850" y="30" width="390" height="280" rx="16" fill="#222E3E" stroke="#67E8F9" stroke-width="2"/>
+  <text x="870" y="70" fill="#67E8F9" font-size="22" font-family="Segoe UI,Arial,sans-serif" font-weight="700">03</text>
+  <text x="870" y="105" fill="#67E8F9" font-size="18" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Megjelenítési réteg</text>
+  <text x="870" y="145" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Eredmények, szűrés és exportálás</text>
+  <text x="870" y="185" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Streamlit</text>
+  <text x="870" y="230" fill="#94A3B8" font-size="12" font-family="Segoe UI,Arial,sans-serif">Kimenet:</text>
+  <text x="870" y="255" fill="#E2E8F0" font-size="13" font-family="Segoe UI,Arial,sans-serif">Felhasználó számára értelmezhető eredmények</text>
+
+</svg>

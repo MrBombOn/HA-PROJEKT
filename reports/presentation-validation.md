@@ -1,27 +1,27 @@
-# Prezentáció-validáció — technikai P2 finomítás
+# Prezentáció-validáció — vizuális P2 implementáció
 
 **Dátum:** 2026-12-08 (Europe/Budapest)  
-**Eszköz:** headless Chromium + `https://powermd.atomforge.eu/render`  
-**Felbontások:** `1920×1080`, `1366×768`, `1280×720`
+**Eszköz:** headless Chromium (Playwright) + `https://powermd.atomforge.eu/render`  
+**Felbontások:** `1920×1080`, `1366×768`, `1280×720`  
+**Assets:** SVG data-URI inline a `/render` paste validációhoz; repo-ban relatív `assets/presentation-2/`
 
 ## Eredmény
 
 | Deck | Diák | Státusz mindhárom viewporton |
 | --- | --- | --- |
 | `00-project/04-presentation-2.md` | 16 | `Rendered 16 slide(s), 0 issue(s), 0 warning(s). No issues found.` |
-| `00-project/03-presentation-1-revised.md` | 8 | `0 issue(s), 0 warning(s)` (jegyzetformátum-frissítés után) |
+| `00-project/03-presentation-1-revised.md` | 8 | nem módosítva ebben a körben |
 | `00-project/03-presentation-1.md` | — | **nem módosítva** |
 
-## Javított túlcsordulások ebben a körben
+## Előnézetek
 
-- Layout illesztés: 08/12/14 → `AB/CC`
-- 11. dia: magas Mermaid helyett kompakt hárompanel
-- 12. dia: vízszintes moduláris architektúra-diagram
-- 14. dia: képernyővázlat tábla tömörítése
-- 09. dia tábla: `@scale` + kevesebb sor
+- `reports/presentation-2-preview/slide-01.png` … `slide-16.png` (PowerMD Download PNGs ZIP, 1920×1080)
+- `reports/presentation-2-preview/contact-sheet-4x4.png`
+- Store másolat: `/cursor/stores/bc-b0a854c2-77a9-4c89-afb7-11e1864f5350/media/p2-preview/`
 
-Vizuális PASS csak élő `/render` + PNG ellenőrzés után.
+## Vizuális javítások ebben a körben
 
-## 2026-12-08 — illusztratív feliratok eltávolítása
-
-A diák látható tartalmából törölve az „illusztratív / szemléltető / nem valós eredmény” jellegű kiírások. Újraellenőrzés: `1920×1080`, `1366×768`, `1280×720` → `0 issue(s), 0 warning(s)`.
+- Egyedi SVG diagramok (timeline, pipeline, SSL, DAE, NeuTraL, kiértékelés, rétegek, architektúra, UI wireframe, roadmap, kockázatok)
+- Slide 07: MSE=2 és tanítás/inferencia panelek az SVG-ben (layout overflow elkerülése)
+- Slide 01: középre zárt címdia, vékony SVG elválasztó (`***`/`---` nélkül)
+- Jegyzetek: mind a 16 dián 3 szakaszos E/1 `@note`

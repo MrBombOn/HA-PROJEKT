@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img">
+  <rect width="1280" height="620" fill="#151B26"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="40" y="36" fill="#67E8F9" font-size="16" font-weight="700">Eredeti adatok / Tanítási cél</text>
+    <rect x="80" y="52" width="140" height="70" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="150" y="98" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">12</text>
+    <rect x="260" y="52" width="140" height="70" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="330" y="98" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">80</text>
+    <rect x="440" y="52" width="140" height="70" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="510" y="98" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">34</text>
+    <line x1="580" y1="122" x2="580" y2="150" stroke="#67E8F9" stroke-width="3"/>
+    <polygon points="572,150 588,150 580,162" fill="#67E8F9"/>
+
+    <text x="40" y="186" fill="#67E8F9" font-size="16" font-weight="700">Maszkolt adatok / A modell bemenete</text>
+    <rect x="80" y="202" width="140" height="70" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="150" y="248" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">12</text>
+    <rect x="260" y="202" width="140" height="70" rx="12" fill="#78350F" stroke="#F59E0B" stroke-width="2"/>
+    <text x="330" y="248" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">?</text>
+    <rect x="440" y="202" width="140" height="70" rx="12" fill="#164E63" stroke="#0891B2" stroke-width="2"/>
+    <text x="510" y="248" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">34</text>
+    <line x1="580" y1="272" x2="580" y2="300" stroke="#67E8F9" stroke-width="3"/>
+    <polygon points="572,300 588,300 580,312" fill="#67E8F9"/>
+
+    <text x="40" y="336" fill="#67E8F9" font-size="16" font-weight="700">Helyreállított adatok / A modell kimenete</text>
+    <rect x="80" y="352" width="140" height="70" rx="12" fill="#164E63" stroke="#67E8F9" stroke-width="2"/>
+    <text x="150" y="398" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">13</text>
+    <rect x="260" y="352" width="140" height="70" rx="12" fill="#164E63" stroke="#67E8F9" stroke-width="2"/>
+    <text x="330" y="398" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">78</text>
+    <rect x="440" y="352" width="140" height="70" rx="12" fill="#164E63" stroke="#67E8F9" stroke-width="2"/>
+    <text x="510" y="398" text-anchor="middle" fill="#E2E8F0" font-size="28" font-weight="700">33</text>
+
+    <!-- MSE panel -->
+    <rect x="660" y="40" width="580" height="250" rx="16" fill="#222E3E" stroke="#475569" stroke-width="2"/>
+    <text x="950" y="78" text-anchor="middle" fill="#67E8F9" font-size="18" font-weight="700">Helyreállítási hiba</text>
+    <text x="950" y="130" text-anchor="middle" fill="#E2E8F0" font-size="18">MSE = ((12−13)² + (80−78)² + (34−33)²) / 3</text>
+    <text x="950" y="170" text-anchor="middle" fill="#E2E8F0" font-size="18">MSE = (1 + 4 + 1) / 3 = 2</text>
+    <text x="950" y="220" text-anchor="middle" fill="#94A3B8" font-size="14">MSE — Mean Squared Error</text>
+    <text x="950" y="248" text-anchor="middle" fill="#94A3B8" font-size="14">Átlagos négyzetes hiba</text>
+
+    <!-- Bottom panels -->
+    <rect x="40" y="460" width="580" height="130" rx="16" fill="#222E3E" stroke="#0891B2" stroke-width="2"/>
+    <text x="60" y="500" fill="#67E8F9" font-size="18" font-weight="700">Tanítás</text>
+    <text x="60" y="540" fill="#E2E8F0" font-size="16">A modell megtanulja helyreállítani</text>
+    <text x="60" y="568" fill="#E2E8F0" font-size="16">a módosított adatokat.</text>
+
+    <rect x="660" y="460" width="580" height="130" rx="16" fill="#222E3E" stroke="#818CF8" stroke-width="2"/>
+    <text x="680" y="500" fill="#818CF8" font-size="18" font-weight="700">Anomáliafelismerés</text>
+    <text x="680" y="540" fill="#E2E8F0" font-size="16">Teljes bemenet esetén a nagy</text>
+    <text x="680" y="568" fill="#E2E8F0" font-size="16">helyreállítási hiba gyanús eseményre utalhat.</text>
+  </g>
+</svg>

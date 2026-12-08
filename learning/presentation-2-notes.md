@@ -8,126 +8,126 @@
 
 ## 01. dia — Hálózati anomáliák felismerése önfelügyelt gépi tanulással
 
-- **ELMONDANDÓ SZÖVEG:** Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a technikai megvalósítás tervét mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett rendszer.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás
-- **ÁTVEZETÉS:** Először azt mutatom meg, mi változott az első előadás óta.
+- **1. ELMONDANDÓ SZÖVEG:** Jó napot kívánok. Horváth Ádám vagyok, a projektem azonosítója 2026-ST-02. A témám a hálózati anomáliák felismerése önfelügyelt gépi tanulással. Ebben az előadásban a kezdeti technikai javaslatomat mutatom be: hogyan készítem elő az adatokat, hogyan tanítom a két modellt, hogyan ellenőrzöm az eredményeket, és hogyan épül fel a tervezett alkalmazás.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás
+- **3. ÁTVEZETÉS:** Először azt mutatom meg, hogyan jutottam el a funkcionális tervtől a technikai megvalósításig.
 
 ---
 
-## 02. dia — Változások az első előadás óta
+## 02. dia — A funkcionális tervtől a technikai megvalósításig
 
-- **ELMONDANDÓ SZÖVEG:** Az első előadás óta a témavezető három döntést rögzített: a projekt témája elfogadott, a rendszer kizárólag önfelügyelt tanulással dolgozik, és az Isolation Forest kikerült. A CIC-IDS2017 adathalmazt én választottam primer benchmarknak. Emellett én választottam a két SSL módszert, a Masked DAE-t és a NeuTraL AD-t, és ehhez készítettem el a technikai megvalósítási tervet.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Isolation Forest — klasszikus fa-alapú anomáliadetektor · CIC-IDS2017 — nyilvános hálózati forgalmi adathalmaz
-- **ÁTVEZETÉS:** Nézzük az aktualizált specifikáció bemenetét, feldolgozását és kimenetét.
-
----
-
-## 03. dia — Aktualizált specifikáció
-
-- **ELMONDANDÓ SZÖVEG:** A specifikációm szerint a rendszer CSV vagy Parquet formátumú flow-adatot kap. A feldolgozás során ellenőrzöm és tisztítom az adatot, csak normál mintákon tanítok, majd két SSL modellt futtatok. A kimenet soronkénti anomáliapontszám, megjelölt eseménylista, összehasonlító metrikák és exportálható eredmény. A rendszer passzív: nem blokkol forgalmat.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** FR — Functional Requirement — funkcionális követelmény · NFR — Non-Functional Requirement — nem-funkcionális követelmény · Parquet — oszlopalapú táblázatos fájlformátum
-- **ÁTVEZETÉS:** Most a konkrét adatfeldolgozási lépéseket mutatom meg.
+- **1. ELMONDANDÓ SZÖVEG:** Az első prezentációmban a problémát, a célokat és a funkciókat mutattam be. A témavezetői visszajelzés után a projekt kizárólag önfelügyelt módszerekre szűkült. Ezután modelleket, adatokat és technológiákat választottam. Most a részletes megvalósítási és kiértékelési tervet mutatom be. A CIC-IDS2017-et én választottam primer benchmarknak; ez nem témavezetői jóváhagyásként szerepel.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Isolation Forest — klasszikus fa-alapú detektor, kizárva
+- **3. ÁTVEZETÉS:** Nézzük, hogyan kapcsolódnak a követelmények a tervezett megoldásokhoz.
 
 ---
 
-## 04. dia — Technikai adatfeldolgozási folyamat
+## 03. dia — Követelmények és megvalósításuk
 
-- **ELMONDANDÓ SZÖVEG:** Az adatokat hat lépésben dolgozom fel. Először ellenőrzöm az oszlopokat, majd tisztítom a hiányzó és érvénytelen értékeket. Ezután felosztom a halmazokat, és csak a normál tanítóadatból illesztem a skálázót. A címkéket és az azonosítókat, például IP-címet vagy időbélyeget, nem adom modellbemenetnek. Így csökkentem a szivárgás kockázatát, és csak a tényleges forgalmi jellemzők maradnak.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** Leakage — adatszivárgás a tanításba · RobustScaler — medián és IQR alapú skálázó · fit — paraméterillesztés a tanítóadaton
-- **ÁTVEZETÉS:** Ehhez meg kell érteni, mit jelent az önfelügyelt tanulás a gyakorlatban.
-
----
-
-## 05. dia — Önfelügyelt tanulás
-
-- **ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a modell a saját adatából kap feladatot. Egy flow-nál például az időtartam, a csomagszám és az átlagos csomagméret összefüggéseiből tanulok. A benchmark címkéit a normál tanító- és validációs minták kiválasztásához, valamint a teszt kiértékeléséhez használom. A címke nem a SSL célfüggvényének jósolt kimenete.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · Flow — hálózati kapcsolat összefoglalója · Label — címke a felosztáshoz és kiértékeléshez
-- **ÁTVEZETÉS:** Az első konkrét modellem a Masked Denoising Autoencoder.
+- **1. ELMONDANDÓ SZÖVEG:** A funkcionális oldalon automatikus adatellenőrzést és tisztítást tervezek, két önfelügyelt modellel végzek anomáliafelismerést, és egységes mérési módszerrel hasonlítom össze őket. A nem-funkcionális oldalon automatizált tesztekkel növeltem a megbízhatóságot, mentett konfigurációkkal a reprodukálhatóságot, és kötegelt feldolgozással az erőforrás-hatékonyságot. Az eredményeket a felületen mutatom be és exportálom.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · POC — Proof of Concept — működési elvet igazoló prototípus
+- **3. ÁTVEZETÉS:** Most az adathalmazt és az előfeldolgozást mutatom meg.
 
 ---
 
-## 06. dia — Masked Denoising Autoencoder
+## 04. dia — Adathalmaz és előfeldolgozás
 
-- **ELMONDANDÓ SZÖVEG:** Az első modellként egy Masked Denoising Autoencodert választottam. A tanítás során a normális hálózati adatok bizonyos értékeit szándékosan eltakarom vagy módosítom. A modell megtanulja helyreállítani az eredeti adatokat. Ehhez először egy belső leírást készít a bemenetről, majd ebből próbálja visszaállítani az eredeti értékeket. A tanítás után már teljes adatokat adok a modellnek. Egy számpéldán mutatom be a helyreállítást: ha a helyreállított és az eredeti adat között nagy az eltérés, az eseményt gyanúsként jelölhetem meg. A hibát átlagos négyzetes hibával mérem.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** AE — Autoencoder — automatikus kódoló · Masked DAE — Masked Denoising Autoencoder — maszkolt zajálló autoencoder · MSE — Mean Squared Error — átlagos négyzetes hiba · Enkóder / Dekóder — tömörítő / visszaállító háló
-- **ÁTVEZETÉS:** A második modellem egészen más elven dolgozik.
-
----
-
-## 07. dia — NeuTraL AD
-
-- **ELMONDANDÓ SZÖVEG:** A második modellként a NeuTraL AD módszert választottam. Az eredeti flow-adatból több tanulható átalakítást készítek, majd egy közös enkóderrel belső reprezentációkat számolok. A modell azt tanulja meg, hogy az eredeti minta és a saját átalakításai hasonlóak maradjanak, miközben a különböző átalakítások megkülönböztethetők legyenek. Egy számpéldán mutatom be a nézeteket. Ha egy új esemény megsérti ezt a viszonyrendszert, magas anomáliapontszámot kap. Ez nem támadáscímkéken tanuló osztályozó, és nem autoencoderes helyreállítás.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség · Cosine similarity — koszinusz-hasonlóság
-- **ÁTVEZETÉS:** Nézzük meg, miért pont ezt a két módszert hasonlítom össze.
+- **1. ELMONDANDÓ SZÖVEG:** Primer adathalmaznak a CIC-IDS2017-et választottam. Egy hálózati flow egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség. A táblázatban egyszerűsített példasorokat mutatok. A címke a felosztáshoz és a kiértékeléshez kell, de nem kerül a modell bemenetébe. Az érvénytelen és duplikált sorokat tisztítom. A halmazokat szétválasztom, a RobustScaler paramétereit pedig csak a normális tanítóadatokon illesztem.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** CIC-IDS2017 — nyilvános hálózati forgalmi adathalmaz · RobustScaler — medián és IQR alapú skálázó
+- **3. ÁTVEZETÉS:** Nézzük, mit jelent az önfelügyelt tanulás ebben a projektben.
 
 ---
 
-## 08. dia — Modellválasztás és összehasonlítás
+## 05. dia — Önfelügyelt tanulás a projektben
 
-- **ELMONDANDÓ SZÖVEG:** A Masked DAE-t azért választottam, mert a helyreállítási hiba közvetlenül értelmezhető. A NeuTraL AD-t azért, mert tanult átalakításokkal, címke nélküli összehasonlítással dolgozik. A két megközelítést ugyanazon az adaton és ugyanazokkal a szabályokkal fogom összehasonlítani. Nem hirdetek előre győztest. A várható tulajdonságokat a szakirodalmi áttekintés alapján rögzítettem; a tényleges sorrendet csak a 2. féléves mérések dönthetik el.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · POC — Proof of Concept — működési elvet igazoló prototípus
-- **ÁTVEZETÉS:** Most a konkrét adathalmazt és a skálázást mutatom meg.
-
----
-
-## 09. dia — CIC-IDS2017 és konkrét adatok
-
-- **ELMONDANDÓ SZÖVEG:** Primer benchmarknak a CIC-IDS2017 adathalmazt választottam. Egy sor egy kapcsolat összefoglalója: időtartam, csomagszám, bájtmennyiség és átlagos csomagméret. A modellbe csak a numerikus jellemzők mennek be. A címkét a felosztáshoz és a kiértékeléshez használom. A skálázást RobustScalerrel végzem, és a paramétereket csak a normál tanítóhalmazon illesztem. Az adathalmaz ismert korlátait dokumentálom; a javított kiadás szakmai javaslat, nem külön témavezetői jóváhagyás.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** CIC-IDS2017 — nyilvános IDS benchmark adathalmaz · RobustScaler — medián/IQR skálázó · Feature — bemeneti jellemző
-- **ÁTVEZETÉS:** A pontszámból döntési küszöböt kell képeznem.
+- **1. ELMONDANDÓ SZÖVEG:** Az önfelügyelt tanulásban a tanulási feladatot magából az adatból képezem. A modell normális forgalmi mintákból tanul. A címkéket a normál tanító- és validációs minták kiválasztásához, valamint a végső kiértékeléshez használom, de a SSL célfüggvénye nem a támadási címke megjósolása. Két különböző módszert hasonlítok össze: a Masked DAE helyreállítással, a NeuTraL AD összehasonlítással tanul.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** SSL — Self-Supervised Learning — önfelügyelt tanulás · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
+- **3. ÁTVEZETÉS:** Az első módszer a Masked Denoising Autoencoder felépítése.
 
 ---
 
-## 10. dia — Anomáliapontszám és küszöbérték
+## 06. dia — Masked Denoising Autoencoder – Felépítés
 
-- **ELMONDANDÓ SZÖVEG:** Mindkét modellhez saját anomáliapontszámot számolok. A Masked DAE-nél a helyreállítási hiba, a NeuTraL AD-nél a kontrasztív pontszám a döntés alapja. A két skála különböző, ezért mindkét modellhez külön küszöböt kalibrálok a normál validációs mintákon. Egy számpéldán mutatom be: az A és B esemény a 0.50-es küszöb alatt marad, a C felette van, ezért megjelölöm. A pontszám nem támadási valószínűség. A cél-FPR a validációs beállítás, a mért FPR pedig a teszthalmazon derül ki.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** FPR — False Positive Rate — téves pozitív arány · Threshold — küszöbérték · val_normal — külön normál validációs halmaz
-- **ÁTVEZETÉS:** Nézzük, hogyan ellenőrzöm tudományosan a teljesítményt.
-
----
-
-## 11. dia — Tudományos kiértékelés
-
-- **ELMONDANDÓ SZÖVEG:** A tanítóhalmazon tanítom a modelleket, a validációs halmazon állítom a küszöböt, és a független teszthalmazon mérek. Ha például 100 támadásból 80-at találok meg, a recall 80 százalék. Emellett nézem a téves pozitív arányt, az AUROC-ot és az Average Precisiont. Az accuracy önmagában félrevezető lehet ritka támadásnál. A teszthalmaz nem befolyásolhatja a modellválasztást vagy a küszöbkalibrálást.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** TPR — True Positive Rate — valódi pozitív arány · AP — Average Precision — átlagos precision · AUROC — Area Under ROC Curve — ROC-görbe alatti terület · PR-AUC — Precision–Recall AUC — PR-görbe alatti terület
-- **ÁTVEZETÉS:** Most a moduláris rendszerarchitektúrát mutatom meg.
+- **1. ELMONDANDÓ SZÖVEG:** A Masked DAE egy maszkolt, zajmentesítő autoenkóder. A dián a működési elvet mutatom: a bemenet egy része maszkolt, az enkóder tömör belső reprezentációt készít, a dekóder pedig helyreállítja az eredeti adatokat. A helyreállítási hibából anomáliapontszámot számolok. A neuronok száma a dián csak az elvet szemlélteti, nem a végleges hiperparamétereket.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** DAE — Denoising Autoencoder — zajmentesítő autoenkóder · Masked DAE — Masked Denoising Autoencoder — maszkolt zajmentesítő autoenkóder
+- **3. ÁTVEZETÉS:** Nézzük ugyanezt számpéldával.
 
 ---
 
-## 12. dia — Moduláris rendszerarchitektúra
+## 07. dia — Masked DAE – Működés számpéldával
 
-- **ELMONDANDÓ SZÖVEG:** A tervezett rendszer moduláris. Az adatok CSV vagy Parquet tárból jönnek, majd validálom és előkészítem őket. Ezután párhuzamosan futtatható a két PyTorch modell. A pontszámokat, küszöböket és metrikákat külön kiértékelő modul kezeli, végül a Streamlit felületen jelennek meg az eredmények. Elmentem az előfeldolgozási konfigurációt, a modellparamétereket és a kalibrált küszöböket. A tanítás és a következtetés felelősségét szétválasztom.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · PyTorch — mélytanuló keretrendszer · Streamlit — Python webes felületkészítő
-- **ÁTVEZETÉS:** Nézzük, milyen technológiákat és miért választottam.
-
----
-
-## 13. dia — Technológiák és indoklásuk
-
-- **ELMONDANDÓ SZÖVEG:** A Python azért alkalmas, mert az egész folyamatot egy nyelven tartom. A pandas és a NumPy a táblás és numerikus műveletekhez kell. A Parquet hatékonyan tárolja a nagy flow-táblákat. A PyTorchot azért választottam, mert mindkét SSL modell ugyanazon a kereten megvalósítható. A scikit-learn csak skálázásra és metrikákra szolgál, nem Isolation Forest vagy hasonló detektorra. A Streamlit gyors elemzői felületet ad, a pytest a szerződéseket ellenőrzi, a GitHub pedig a verziókezelést.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatikus tesztkeretrendszer · NumPy — numerikus tömbkönyvtár
-- **ÁTVEZETÉS:** Mutatom a tervezett felhasználói felület tényleges vázlatát.
+- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be a tanítást. A cél a tiszta eredeti vektor. A bemenetet maszkolom, majd a modell helyreállítja. A helyreállítási hibát átlagos négyzetes hibával számolom; ebben a példában az MSE értéke 2. Tanításkor rontott a bemenet és tiszta a cél. Következtetéskor teljes, tiszta bemenetet adok, és a helyreállítási hibából kapom a pontszámot. A kérdésjel a dián vizuális jelölés; a modell valójában számokat kap.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** MSE — Mean Squared Error — átlagos négyzetes hiba · DAE — Denoising Autoencoder — zajmentesítő autoenkóder
+- **3. ÁTVEZETÉS:** A második módszer a NeuTraL AD felépítése.
 
 ---
 
-## 14. dia — Tényleges felületi vázlat
+## 08. dia — NeuTraL AD – Felépítés
 
-- **ELMONDANDÓ SZÖVEG:** A tervezett felületen oldalsávból választom az adatkészletet, az előfeldolgozást, a modellfuttatást és a riasztásokat. A fő nézeten látom a betöltött fájlt, a pontszámtáblát, a szűrést és a rövid összefoglaló metrikákat. Ezt egy számpéldán mutatom be. A Streamlit alkalmazást a 2. félévben készítem el.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · MVP — Minimum Viable Product — első használható változat · AP — Average Precision — átlagos precision
-- **ÁTVEZETÉS:** Nézzük a második féléves fejlesztési tervet.
+- **1. ELMONDANDÓ SZÖVEG:** A NeuTraL AD az eredeti adatból több tanult átalakítást készít. Az eredeti és az átalakított változatok ugyanazon a közös kódolón mennek át. A modell a belső reprezentációkat hasonlítja össze. Ez nem helyreállító autoenkóder, és nem támadáscímkéken tanuló osztályozó. A szokatlan minták magasabb pontszámot kaphatnak.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség
+- **3. ÁTVEZETÉS:** Nézzük a működést egy számpéldán.
 
 ---
 
-## 15. dia — Második féléves fejlesztési terv
+## 09. dia — NeuTraL AD – Működés példával
 
-- **ELMONDANDÓ SZÖVEG:** A következő félévben hat mérföldkő mentén dolgozom. Először beszerzem és auditálom az adatot, majd reprodukálható előfeldolgozást készítek. Ezután implementálom és tanítom a modelleket, lefuttatom a kísérleteket, majd integrálom az alkalmazást. Végül tesztelést és dokumentációt készítek. A lépések egymásra épülnek. Pontos naptári dátumokat most nem találok ki.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** Milestone — mérföldkő · Roadmap — megvalósítási ütemterv
-- **ÁTVEZETÉS:** Zárásként a kockázatokat és az összefoglalót mondom el.
+- **1. ELMONDANDÓ SZÖVEG:** Egy számpéldán mutatom be az összehasonlítást. Az eredeti flow-adatból átalakított változatokat készítek, majd a közös kódolóval összevetem őket. A dián látható alacsony és magas pontszám két különböző esemény lehetséges kimenete; nem a megjelenített vektorokból számoltam őket. A részletes hasonlósági magyarázat a tananyagban van.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** NeuTraL AD — Neural Transformation Learning for Anomaly Detection — neurális átalakítás-tanulás anomáliadetektáláshoz · DCL — Deterministic Contrastive Loss — determinisztikus kontrasztív veszteség
+- **3. ÁTVEZETÉS:** Most a két modell összehasonlítását és a kiértékelést mutatom meg.
+
+---
+
+## 10. dia — Modellek összehasonlítása és kiértékelése
+
+- **1. ELMONDANDÓ SZÖVEG:** Mindkét modellt a tanítóhalmazon tanítom, a validációs halmazon kalibrálom a küszöböt, és a független teszthalmazon értékelem. A Recall azt mutatja, mennyi támadást ismerek fel. Az FPR azt, mennyi normális eseményt jelölök meg tévesen; a nevező a tényleges normál minták száma. Az AUROC és az AP a szeparációt és a rangsorolást méri; az AP nem azonos a trapéz PR-AUC-val. A teljesítmény az időt és az erőforrást nézi. Modellenként külön küszöböt használok, de közös a mérési módszertan.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** TPR — True Positive Rate — valódi pozitív arány · FPR — False Positive Rate — téves pozitív arány · AUROC — Area Under the ROC Curve — az ROC-görbe alatti terület · AP — Average Precision — a precision–recall kapcsolat összefoglaló mérőszáma
+- **3. ÁTVEZETÉS:** Nézzük az alkalmazás technikai rétegeit.
+
+---
+
+## 11. dia — Az alkalmazás technikai felépítése
+
+- **1. ELMONDANDÓ SZÖVEG:** Három rétegre bontom az alkalmazást. Az adatkezelési réteg betölti, ellenőrzi, tisztítja és skálázza az adatot. A gépi tanulási réteg tanít, felismer és kiértékel. A megjelenítési réteg az eredményeket, a szűrést és az exportot adja. A rétegek elkülönítettek, ezért külön fejleszthetők és tesztelhetők.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatizált tesztkeretrendszer
+- **3. ÁTVEZETÉS:** Most a moduláris rendszerarchitektúrát mutatom meg.
+
+---
+
+## 12. dia — Rendszerarchitektúra
+
+- **1. ELMONDANDÓ SZÖVEG:** A tervezett architektúrában a hálózati adatok CSV vagy Parquet formában érkeznek. Az adatfeldolgozó modul pandas, NumPy és RobustScaler eszközökkel dolgozik. Ezután párhuzamosan futhat a Masked DAE és a NeuTraL AD PyTorchban. A kiértékelési modul a pontszámokat, küszöböket és metrikákat kezeli, végül a Streamlit felület jeleníti meg az eredményeket. Ez tervezett felépítés.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · PyTorch — mélytanuló keretrendszer
+- **3. ÁTVEZETÉS:** Nézzük a technológiai döntéseket.
+
+---
+
+## 13. dia — Technológiai döntések
+
+- **1. ELMONDANDÓ SZÖVEG:** A Pythont az egységes fejlesztés miatt választottam. A pandas és a NumPy az adatfeldolgozáshoz kell. A PyTorch az egyedi neurális modellekhez. A scikit-learn csak skálázásra és metrikákra szolgál, nem klasszikus anomáliadetektorokra. A Parquet hatékony tárolást ad. A Streamlit gyors elemzőfelületet, a pytest automatikus teszteket, a GitHub pedig verziókezelést biztosít.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · pytest — automatizált tesztkeretrendszer
+- **3. ÁTVEZETÉS:** Mutatom a tervezett felhasználói felület négy képernyőjét.
+
+---
+
+## 14. dia — Az alkalmazás felületi terve
+
+- **1. ELMONDANDÓ SZÖVEG:** A tervezett felületen négy fő nézetet készítek. Az adathalmaz nézeten töltöm be és előnézem az adatot. Az előfeldolgozás nézeten követem a tisztítást, a felosztást és a skálázást. A modellek nézeten futtatom és összehasonlítom a Masked DAE-t és a NeuTraL AD-t. Az anomáliák nézeten szűröm a listát és exportálom az eredményeket. Ez tervezett felület; az alkalmazás a 2. félévben készül el.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** UI — User Interface — felhasználói felület · Streamlit — gyors Python felületkészítő
+- **3. ÁTVEZETÉS:** Nézzük a második féléves megvalósítás lépéseit.
+
+---
+
+## 15. dia — A megvalósítás lépései
+
+- **1. ELMONDANDÓ SZÖVEG:** A második félévben négy nagy lépésben dolgozom. Először előkészítem az adatokat. Ezután megvalósítom és betanítom a két modellt. Harmadikként elvégzem a tudományos kiértékelést. Végül véglegesítem az alkalmazást, az integrációt és a dokumentációt. Pontos naptári határidőket most nem találok ki; a részletes M1–M6 ütemterv a roadmap dokumentumban van.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** POC — Proof of Concept — működési elvet igazoló prototípus
+- **3. ÁTVEZETÉS:** Zárásként a kockázatokat és a projekt célját foglalom össze.
 
 ---
 
 ## 16. dia — Kockázatok és összefoglalás
 
-- **ELMONDANDÓ SZÖVEG:** A fő kockázatokat már most kezelem a tervben: az adatminőséget auditálással, a szivárgást független felosztással, a téves riasztásokat validációs küszöbbel, a gyenge általánosítást külön támadásértékeléssel, a számítást pedig méret- és időméréssel. A specifikáció és a technikai terv elkészült. A szintetikus POC a működési elvet igazolta. A teljes CIC-IDS2017 kísérlet és a felhasználói felület a 2. félév feladata. Köszönöm a figyelmet.
-- **FOGALMAK ÉS RÖVIDÍTÉSEK:** POC — Proof of Concept — működési elvet igazoló prototípus · FPR — False Positive Rate — téves pozitív arány
-- **ÁTVEZETÉS:** Várom a kérdéseket.
+- **1. ELMONDANDÓ SZÖVEG:** A fő kockázatokat már a tervben kezelem: az adatminőséget ellenőrzéssel, a szivárgást elkülönített halmazokkal, a téves riasztásokat validációs küszöbbel, az erőforrásigényt méréssel, az ismeretlen támadásokat pedig általánosítási vizsgálattal. A projektem célja egy működő hálózati anomáliafelismerő alkalmazás, két önfelügyelt modell tudományos összehasonlításával. Győztest nem hirdetek előre. Köszönöm a figyelmet.
+- **2. FOGALMAK ÉS RÖVIDÍTÉSEK:** FPR — False Positive Rate — téves pozitív arány · SSL — Self-Supervised Learning — önfelügyelt tanulás
+- **3. ÁTVEZETÉS:** Várom a kérdéseket.

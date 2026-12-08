@@ -1,8 +1,10 @@
-# Presentation 2 — 16 fejezetes technikai tananyag
+# Presentation 2 — 16 fejezetes technikai tananyag (vizuális P2 sorrend)
 
  > P2 a HOGYAN / MIÉRT / HOGYAN ELLENŐRZÖM szint. A diák érthetőek maradnak; a mélység itt van.
 
 > **CIC keretezés a prezentációban:** a CIC-IDS2017-et saját primer benchmark választásként mutatom. A történeti ADR/decision-log rekordok változatlanok.
+
+> **Sorrend:** a fejezetek a végleges 16 dia sorrendjét követik. A mélyebb magyarázatok (SSL, DAE, NeuTraL, MSE, DCL, metrikák, architektúra, UI) megmaradtak; a 07–10. fejezeteknél a diacímhez igazítottam a keretet, a korábbi részletes anyag a megfelelő modell/metrika szakaszokban elérhető.
 
 > Diák: [`../00-project/04-presentation-2.md`](../00-project/04-presentation-2.md) · Script: [`complete-presentation-2-script.md`](complete-presentation-2-script.md) · Matek: [`mathematical-foundations.md`](mathematical-foundations.md)
 
@@ -44,7 +46,7 @@ Nincs képlet.
 
 ---
 
-## 02. fejezet — Változások az első előadás óta
+## 02. fejezet — A funkcionális tervtől a technikai megvalósításig
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -80,7 +82,7 @@ Nincs képlet.
 
 ---
 
-## 03. fejezet — Aktualizált specifikáció
+## 03. fejezet — Követelmények és megvalósításuk
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -116,7 +118,7 @@ Nincs képlet.
 
 ---
 
-## 04. fejezet — Technikai adatfeldolgozási folyamat
+## 04. fejezet — Adathalmaz és előfeldolgozás
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -152,7 +154,7 @@ RobustScaler medián/IQR; paraméterek csak normál tanítóadatból.
 
 ---
 
-## 05. fejezet — Önfelügyelt tanulás
+## 05. fejezet — Önfelügyelt tanulás a projektben
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -188,7 +190,7 @@ Nincs képlet a dián.
 
 ---
 
-## 06. fejezet — Masked Denoising Autoencoder
+## 06. fejezet — Masked Denoising Autoencoder – Felépítés
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -224,11 +226,11 @@ MSE példa: ha eltérések kicsik, alacsony pontszám; ha nagyok, magas.
 
 ---
 
-## 07. fejezet — NeuTraL AD
+## 07. fejezet — Masked DAE – Működés számpéldával
 
 ### 1. SZINT — Kezdő magyarázat
 
-Eredeti → tanult átalakítások → közös enkóder → reprezentációk → hasonlóság → pontszám.
+A Masked DAE számpéldája: eredeti [12, 80, 34], maszkolt bemenet, helyreállított [13, 78, 33], MSE = 2. Tanításkor rontott a bemenet; következtetéskor teljes. A NeuTraL részletek a 08–09. fejezetben vannak (az alábbi 2–7. szint egy része a korábbi NeuTraL anyagot őrzi).
 
 ### 2. SZINT — Hétköznapi hasonlat
 
@@ -260,11 +262,11 @@ Teljes DCL képlet a matek guide-ban.
 
 ---
 
-## 08. fejezet — Modellválasztás
+## 08. fejezet — NeuTraL AD – Felépítés
 
 ### 1. SZINT — Kezdő magyarázat
 
-Összehasonlító tábla: cél, pontszám, magyarázhatóság, költség, korlát.
+NeuTraL AD: eredeti adat → változatlan + tanult átalakítások → közös kódoló → összehasonlítás → anomáliapontszám. Nem rekonstrukciós autoenkóder.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
@@ -296,11 +298,11 @@ Nincs képlet.
 
 ---
 
-## 09. fejezet — CIC-IDS2017 és konkrét adatok
+## 09. fejezet — NeuTraL AD – Működés példával
 
 ### 1. SZINT — Kezdő magyarázat
 
-Illusztratív flow-tábla + RobustScaler csak train_normal-on.
+Példa: eredeti [10, 20, 30], átalakítások [11, 18, 30] és [8, 24, 27], majd kódolás és összehasonlítás. A 0,15 / 1,80 pontszám két külön esemény lehetséges kimenete, nem a megjelenített vektorokból számolt érték.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
@@ -332,11 +334,11 @@ Skálázási intuíció: különböző mértékegységek összevethetővé téte
 
 ---
 
-## 10. fejezet — Anomáliapontszám és küszöb
+## 10. fejezet — Modellek összehasonlítása és kiértékelése
 
 ### 1. SZINT — Kezdő magyarázat
 
-Illusztratív A/B/C és 0.50 küszöb; C megjelölve.
+Tanítás (normális adatok) → validáció (küszöb) → teszt (vegyes adatok). Metrikák: Recall, FPR, AUROC/AP, teljesítmény. Modellenként külön küszöb, közös módszertan.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
@@ -368,11 +370,11 @@ Kvantilis-küszöb részlete a matek guide-ban.
 
 ---
 
-## 11. fejezet — Tudományos kiértékelés
+## 11. fejezet — Az alkalmazás technikai felépítése
 
 ### 1. SZINT — Kezdő magyarázat
 
-Tanítás / küszöbkalibrálás / független teszt.
+Három réteg: adatkezelés (pandas/NumPy/Parquet/scikit-learn), gépi tanulás (PyTorch + két SSL modell), megjelenítés (Streamlit). A részletes metrikamagyarázat a 10. fejezetben és a matematikai alapokban van.
 
 ### 2. SZINT — Hétköznapi hasonlat
 
@@ -404,7 +406,7 @@ Numerikus példák a matek guide-ban.
 
 ---
 
-## 12. fejezet — Moduláris rendszerarchitektúra
+## 12. fejezet — Rendszerarchitektúra
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -440,7 +442,7 @@ Nincs képlet.
 
 ---
 
-## 13. fejezet — Technológiák
+## 13. fejezet — Technológiai döntések
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -476,7 +478,7 @@ Nincs képlet.
 
 ---
 
-## 14. fejezet — Tényleges felületi vázlat
+## 14. fejezet — Az alkalmazás felületi terve
 
 ### 1. SZINT — Kezdő magyarázat
 
@@ -512,11 +514,11 @@ Nincs képlet.
 
 ---
 
-## 15. fejezet — Második féléves terv
+## 15. fejezet — A megvalósítás lépései
 
 ### 1. SZINT — Kezdő magyarázat
 
-M1–M6 függőségekkel és elvárt deliverable-ekkel.
+Második féléves négy lépés: adatok előkészítése; modellek megvalósítása; tudományos kiértékelés; alkalmazás véglegesítése. A részletes M1–M6 a roadmap dokumentumban marad.
 
 ### 2. SZINT — Hétköznapi hasonlat
 

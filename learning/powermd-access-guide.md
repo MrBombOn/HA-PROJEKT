@@ -43,3 +43,11 @@ Branch-próba (PR előtt): cseréld a `main` részt a feature branch nevére a r
 - [ ] Telefonos remote Approve sikeres, vagy notes.md megvan
 - [ ] PDF tartalék mentve
 - [ ] Nem állítasz kész CIC-eredményt / blokkolást / győztest
+
+## 6. Relatív SVG eszközök (Presentation 2)
+
+A vizuális P2 diagramjai a `00-project/assets/presentation-2/` mappában vannak.
+- **Choose file / helyi megnyitás:** a `04-presentation-2.md` mellett az `assets/` mappának is elérhetőnek kell lennie (relatív útvonal: `assets/presentation-2/...`).
+- **Open from a link (raw GitHub):** a relatív képek a raw Markdown mellett a publikus ágon elérhető SVG-kre hivatkoznak; ha egy nézetben a relatív kép nem töltődik, használd a helyi Choose file módot vagy a validált PNG előnézeteket (`reports/presentation-2-preview/` / store media).
+- A `@note` blokkok a kivetítőn nem jelennek meg; telefonos remote-nál igen.
+
