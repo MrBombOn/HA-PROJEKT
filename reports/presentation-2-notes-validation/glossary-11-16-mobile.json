@@ -1,0 +1,248 @@
+{
+  "viewports": {
+    "360x800": {
+      "summary": {
+        "fog": 6,
+        "overflow": 0,
+        "slides_checked": 6
+      },
+      "slides": [
+        {
+          "slide": 11,
+          "fog_heading": true,
+          "terms_found_approx": 19,
+          "terms_total": 19,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "fog_heading": true,
+          "terms_found_approx": 17,
+          "terms_total": 17,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "fog_heading": true,
+          "terms_found_approx": 15,
+          "terms_total": 15,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "fog_heading": true,
+          "terms_found_approx": 20,
+          "terms_total": 20,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "fog_heading": true,
+          "terms_found_approx": 14,
+          "terms_total": 14,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "fog_heading": true,
+          "terms_found_approx": 16,
+          "terms_total": 16,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "overflowing": []
+          }
+        }
+      ]
+    },
+    "390x844": {
+      "summary": {
+        "fog": 6,
+        "overflow": 0,
+        "slides_checked": 6
+      },
+      "slides": [
+        {
+          "slide": 11,
+          "fog_heading": true,
+          "terms_found_approx": 19,
+          "terms_total": 19,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "fog_heading": true,
+          "terms_found_approx": 17,
+          "terms_total": 17,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "fog_heading": true,
+          "terms_found_approx": 15,
+          "terms_total": 15,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "fog_heading": true,
+          "terms_found_approx": 20,
+          "terms_total": 20,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "fog_heading": true,
+          "terms_found_approx": 14,
+          "terms_total": 14,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "fog_heading": true,
+          "terms_found_approx": 16,
+          "terms_total": 16,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "overflowing": []
+          }
+        }
+      ]
+    },
+    "412x915": {
+      "summary": {
+        "fog": 6,
+        "overflow": 0,
+        "slides_checked": 6
+      },
+      "slides": [
+        {
+          "slide": 11,
+          "fog_heading": true,
+          "terms_found_approx": 19,
+          "terms_total": 19,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 12,
+          "fog_heading": true,
+          "terms_found_approx": 17,
+          "terms_total": 17,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 13,
+          "fog_heading": true,
+          "terms_found_approx": 15,
+          "terms_total": 15,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 14,
+          "fog_heading": true,
+          "terms_found_approx": 20,
+          "terms_total": 20,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 15,
+          "fog_heading": true,
+          "terms_found_approx": 14,
+          "terms_total": 14,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        },
+        {
+          "slide": 16,
+          "fog_heading": true,
+          "terms_found_approx": 16,
+          "terms_total": 16,
+          "horizontal_overflow": false,
+          "metrics": {
+            "scrollWidth": 412,
+            "clientWidth": 412,
+            "overflowing": []
+          }
+        }
+      ]
+    }
+  },
+  "physical_phone": false
+}

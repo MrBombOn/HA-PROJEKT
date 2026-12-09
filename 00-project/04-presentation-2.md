@@ -396,7 +396,20 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 > - Presentation Layer – Megjelenítési réteg.
 > - Modular Architecture – Moduláris rendszerarchitektúra.
 > - User Interface – Felhasználói felület (UI)
->
+> - Python – Általános célú programozási nyelv; az egységes fejlesztési alap.
+> - pandas – Táblázatos adatfeldolgozó Python-könyvtár.
+> - NumPy – Numerikus számításokra és tömbkezelésre szolgáló Python-könyvtár.
+> - Apache Parquet – Oszloporientált, tömöríthető adattárolási formátum.
+> - scikit-learn – Gépi tanulási, előfeldolgozási és kiértékelési könyvtár.
+> - PyTorch – Neurális hálózatok fejlesztésére szolgáló gépi tanulási keretrendszer.
+> - Masked Denoising Autoencoder – Maszkolt, zajmentesítő autoenkóder (Masked DAE)
+> - Neural Transformation Learning for Anomaly Detection – Neurális átalakítások tanulásán alapuló anomáliafelismerés (NeuTraL AD)
+> - Anomaly Score – Anomáliapontszám.
+> - Streamlit – Interaktív webes adatalkalmazások fejlesztésére szolgáló Python-keretrendszer.
+> - GitHub – Git-alapú fejlesztési és verziókezelési platform.
+> - pytest – Automatizált Python-tesztelési keretrendszer.
+> - Feature Scaling – A jellemzők skálázása.
+> - Data Cleaning – Adattisztítás.
 >
 > **KÖVETKEZŐ DIÁK**
 > 12 Architektúra
@@ -424,10 +437,21 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 > **FOGALMAK ÉS RÖVIDÍTÉSEK**
 > - Comma-Separated Values – Vesszővel elválasztott értékek (CSV)
 > - Apache Parquet – Oszloporientált adattárolási formátum.
-> - RobustScaler – Robusztus skálázási módszer.
+> - pandas – Táblázatos adatfeldolgozó Python-könyvtár.
+> - NumPy – Numerikus számításokra és tömbkezelésre szolgáló Python-könyvtár.
+> - RobustScaler – Mediánon és interkvartilis terjedelmen alapuló robusztus skálázó.
+> - Masked Denoising Autoencoder – Maszkolt, zajmentesítő autoenkóder (Masked DAE)
+> - Neural Transformation Learning for Anomaly Detection – Neurális átalakítások tanulásán alapuló anomáliafelismerés (NeuTraL AD)
+> - Self-Supervised Learning – Önfelügyelt tanulás (SSL)
 > - PyTorch – Gépi és mélytanulási keretrendszer.
+> - Anomaly Score – Anomáliapontszám.
+> - Threshold – Döntési küszöbérték.
+> - Evaluation Metrics – Kiértékelési mérőszámok.
+> - Streamlit – Interaktív webes adatalkalmazások fejlesztésére szolgáló Python-keretrendszer.
 > - User Interface – Felhasználói felület (UI)
->
+> - Python – Általános célú programozási nyelv.
+> - GitHub – Git-alapú fejlesztési és verziókezelési platform.
+> - pytest – Automatizált Python-tesztelési keretrendszer.
 >
 > **KÖVETKEZŐ DIÁK**
 > 13 Technológiák
@@ -460,15 +484,18 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 > - Python – Általános célú programozási nyelv.
 > - pandas – Táblázatos adatfeldolgozó könyvtár.
 > - NumPy – Numerikus számításokra és tömbkezelésre szolgáló könyvtár.
+> - Comma-Separated Values – Vesszővel elválasztott értékek (CSV)
+> - Apache Parquet – Oszloporientált adattárolási formátum.
 > - RobustScaler – Medián és interkvartilis terjedelem alapú skálázó.
 > - scikit-learn – Gépi tanulási, előfeldolgozási és kiértékelési könyvtár.
 > - PyTorch – Neurális hálózatok fejlesztésére szolgáló keretrendszer.
+> - Neural Network – Neurális hálózat.
 > - Streamlit – Interaktív webes adatalkalmazások fejlesztésére szolgáló keretrendszer.
 > - pytest – Automatizált Python-tesztelési keretrendszer.
 > - GitHub – Git-alapú fejlesztési és verziókezelési platform.
+> - Version Control – Verziókezelés.
 > - Graphics Processing Unit – Grafikus feldolgozóegység (GPU)
 > - Central Processing Unit – Központi feldolgozóegység (CPU)
->
 >
 > **KÖVETKEZŐ DIÁK**
 > 14 Felület
@@ -501,7 +528,21 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 > - Dashboard – Elemző- és áttekintőfelület.
 > - Wireframe – Felületi drótváz.
 > - Data Visualization – Adatvizualizáció.
->
+> - Streamlit – Interaktív webes adatalkalmazások fejlesztésére szolgáló Python-keretrendszer.
+> - Comma-Separated Values – Vesszővel elválasztott értékek (CSV)
+> - Apache Parquet – Oszloporientált adattárolási formátum.
+> - CIC Intrusion Detection Evaluation Dataset 2017 – A CIC 2017-es behatolásérzékelési adathalmaza (CIC-IDS2017)
+> - Network Flow – Összetartozó hálózati csomagokból képzett forgalmi adatfolyam.
+> - Data Cleaning – Adattisztítás.
+> - Data Splitting – Adatok felosztása (train / val / test).
+> - Feature Scaling – A jellemzők skálázása.
+> - Training Set – Tanítóhalmaz.
+> - Validation Set – Validációs halmaz.
+> - Test Set – Teszthalmaz.
+> - Masked Denoising Autoencoder – Maszkolt, zajmentesítő autoenkóder (Masked DAE)
+> - Neural Transformation Learning for Anomaly Detection – Neurális átalakítások tanulásán alapuló anomáliafelismerés (NeuTraL AD)
+> - Anomaly Score – Anomáliapontszám.
+> - Label – Címke (normál vagy támadás).
 >
 > **KÖVETKEZŐ DIÁK**
 > 15 Megvalósítás
@@ -533,7 +574,14 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 > - System Integration – Rendszerintegráció.
 > - User Interface – Felhasználói felület (UI)
 > - User Experience – Felhasználói élmény (UX)
->
+> - Data Cleaning – Adattisztítás.
+> - Data Splitting – Adatok felosztása.
+> - Feature Scaling – A jellemzők skálázása.
+> - Self-Supervised Learning – Önfelügyelt tanulás (SSL)
+> - Masked Denoising Autoencoder – Maszkolt, zajmentesítő autoenkóder (Masked DAE)
+> - Neural Transformation Learning for Anomaly Detection – Neurális átalakítások tanulásán alapuló anomáliafelismerés (NeuTraL AD)
+> - Evaluation Metrics – Kiértékelési mérőszámok.
+> - Documentation – Dokumentáció.
 >
 > **KÖVETKEZŐ DIÁK**
 > 16 Kockázatok
@@ -565,9 +613,18 @@ title: "Presentation 2 — Kezdeti technikai javaslat (2026-ST-02)"
 >
 > **FOGALMAK ÉS RÖVIDÍTÉSEK**
 > - Data Quality – Adatminőség.
+> - Data Cleaning – Adattisztítás.
 > - Data Leakage – Adatszivárgás, a tanításhoz nem megengedett információ felhasználása.
+> - Training Set – Tanítóhalmaz.
+> - Validation Set – Validációs halmaz.
+> - Test Set – Teszthalmaz.
+> - False Positive – Téves riasztás (FP)
 > - False Positive Rate – Téves pozitív arány (FPR)
+> - Threshold – Döntési küszöbérték.
 > - Threshold Calibration – Küszöbérték meghatározása.
 > - Generalization – Általánosítási képesség.
 > - Optimization – Optimalizálás.
 > - Self-Supervised Learning – Önfelügyelt tanulás (SSL)
+> - Machine Learning – Gépi tanulás (ML)
+> - Anomaly Detection – Anomáliafelismerés.
+> - Network Anomaly Detection Application – Hálózati anomáliafelismerő alkalmazás.
